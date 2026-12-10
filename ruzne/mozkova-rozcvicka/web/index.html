@@ -23,12 +23,58 @@ const byId=id=>games.find(g=>g.id===id); const chooseRandom=()=>games[Math.floor
 const root=document.getElementById('root');const params=new URLSearchParams(location.search);const isStudent=params.get('mode')==='student';let mode=isStudent?'student':'class', current=null, selected=null, shareBase='';
 const $=id=>document.getElementById(id); const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function footer(){return '<footer class="footer">Původní herní kód Brain Juice (Digital Chocolate), webové prostředí FreeJ2ME-web + CheerpJ. Zkušební školní sestavení; vnitřní obrazovky jsou původní a anglické. Bez registrace v naší školní stránce. <a href="LICENSE-FreeJ2ME.txt">Licence emulátoru</a>.</footer>'}
-function home(){root.className='';current=null;root.innerHTML=`<header><div class="brand" aria-hidden="true">🧠</div><div><div class="eyebrow">Školní rozcvička · 12 disciplín</div><h1>Mozková rozcvička</h1></div></header><div class="modebar" ${isStudent?'hidden':''}><button class="mode" id="class" aria-pressed="${mode==='class'}"><span>▣</span><div>TŘÍDA<small>Hraní na interaktivní tabuli</small></div></button><button class="mode" id="student" aria-pressed="${mode==='share'}"><span>▦</span><div>ŽÁK<small>QR kód pro mobilní telefony</small></div></button></div><p class="muted">${mode==='share'?'Vyber disciplínu a zobraz QR kód na tabuli.':'Vyber libovolnou disciplínu nebo si jednu vylosuj.'}</p><button id="random" class="primary random">🎲 Náhodná disciplína</button>${[['attention','Postřeh'],['memory','Paměť'],['math','Matematika']].map(([key,title])=>`<h2 class="section-title ${key}"><span></span>${title}</h2><div class="cards">${games.filter(g=>g.kind===key).map(g=>`<button class="tile ${key}" data-game="${g.id}"><span class="symbol" aria-hidden="true">${g.icon}</span><span>${g.name}</span><span class="arrow">›</span></button>`).join('')}</div>`).join('')}<div class="preview">Zkušební verze: výběr a QR kódy jsou připravené. Samotné spuštění původní hry je nutné ověřit na webu s dostupným CheerpJ.</div>${footer()}`;
+function home(){root.className='';current=null;root.innerHTML=`<header><div class="brand" aria-hidden="true">🧠</div><div><div class="eyebrow">Školní rozcvička · 12 disciplín</div><h1>Mozková rozcvička</h1></div></header><div class="modebar" ${isStudent?'hidden':''}><button class="mode" id="class" aria-pressed="${mode==='class'}"><span>▣</span><div>TŘÍDA<small>Hraní na interaktivní tabuli</small></div></button><button class="mode" id="student" aria-pressed="${mode==='share'}"><span>▦</span><div>ŽÁK<small>QR kód pro mobilní telefony</small></div></button></div><p class="muted">${mode==='share'?'Vyber disciplínu a zobraz QR kód na tabuli.':'Vyber libovolnou disciplínu nebo si jednu vylosuj.'}</p><button id="random" class="primary random">🎲 Náhodná disciplína</button>${[['attention','Postřeh'],['memory','Paměť'],['math','Matematika']].map(([key,title])=>`<h2 class="section-title ${key}"><span></span>${title}</h2><div class="cards">${games.filter(g=>g.kind===key).map(g=>`<button class="tile ${key}" data-game="${g.id}"><span class="symbol" aria-hidden="true">${g.icon}</span><span>${g.name}</span><span class="arrow">›</span></button>`).join('')}</div>`).join('')}${footer()}`;
  $('class').onclick=()=>{mode='class';home()};$('student').onclick=()=>{mode='share';home()};$('random').onclick=()=>select('random');root.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>select(b.dataset.game));}
 function select(id){if(mode==='share'){selected=id;showQR();}else{play(id==='random'?chooseRandom():byId(id));}}
-function play(g){if(!g){home();return;} current=g;root.className='game';root.innerHTML=`<div class="top"><button id="back">‹ Výběr</button><h2>${g.name}</h2><div class="actions"><button id="retry">↻ Znovu</button><button id="full">⛶ Celá obrazovka</button></div></div><iframe title="${g.name} – originální hra" id="frame" allow="autoplay; fullscreen" allowfullscreen></iframe><p class="note">${esc(g.desc)}${g.id==='stack'?' Klepni na chybějící barvu.':g.id==='colors'?' Odpověz klepnutím na číslo.':g.id==='ascending'?' Použij číslice pod hrou.':' L = levé tlačítko, R = pravé, OK = potvrzení.'} Obrazovky hry jsou původní.</p>`;const frame=$('frame');const link=new URL('run.html',location.href);link.searchParams.set('app','brain-school-v1-'+g.id);link.searchParams.set('mobile','1');link.searchParams.set('fractionScale','1');if(['stack','colors','ascending'].includes(g.id))link.searchParams.set('v','6');frame.src=link.href;$('back').onclick=home;$('retry').onclick=()=>{frame.src=link.href};$('full').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else{await root.requestFullscreen()}}catch{ $('full').textContent='Celá obrazovka není dostupná'}};}
+function returnToMenu(){
+  const url=new URL(location.href);
+  if(url.searchParams.has('game')){
+    url.searchParams.delete('game');
+    history.replaceState(null,'',url);
+  }
+  home();
+}
+function showResult(correct,total,score){
+  current=null;
+  root.className='';
+  const scoreLine=Number.isFinite(score)?`<p>Skóre: <strong>${score.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})} BW</strong></p>`:'';
+  root.innerHTML=`<section class="panel student-intro center" aria-labelledby="round-result"><h1 id="round-result">Výsledek</h1><p>Správné odpovědi: <strong>${correct} / ${total}</strong></p>${scoreLine}<button id="result-ok" class="primary start">OK</button></section>`;
+  $('result-ok').onclick=returnToMenu;
+  $('result-ok').focus();
+}
+function play(g){
+  if(!g){home();return;}
+  current=g;
+  root.className='game';
+  const controls=g.id==='stack'?' Klepni na chybějící barvu.':g.id==='colors'?' Odpověz klepnutím na číslo.':g.id==='ascending'?' Použij číslice pod hrou.':' L = levé tlačítko, R = pravé, OK = potvrzení.';
+  root.innerHTML=`<div class="top"><button id="back">‹ Výběr</button><h2>${g.name}</h2><div class="actions"><button id="retry">↻ Znovu</button><button id="full">⛶ Celá obrazovka</button></div></div><iframe title="${g.name} – originální hra" id="frame" allow="autoplay; fullscreen" allowfullscreen></iframe><p class="note">${esc(g.desc)}${controls} Obrazovky hry jsou původní.</p>`;
+  const frame=$('frame');
+  const link=new URL('run.html',location.href);
+  link.searchParams.set('app','brain-school-v1-'+g.id);
+  link.searchParams.set('mobile','1');
+  link.searchParams.set('fractionScale','1');
+  link.searchParams.set('schoolRound','1');
+  link.searchParams.set('v','7');
+  frame.src=link.href;
+  $('back').onclick=returnToMenu;
+  $('retry').onclick=()=>{frame.src=link.href};
+  $('full').onclick=async()=>{
+    try{
+      if(document.fullscreenElement){await document.exitFullscreen();}
+      else{await root.requestFullscreen();}
+    }catch{ $('full').textContent='Celá obrazovka není dostupná'; }
+  };
+}
+window.addEventListener('message',event=>{
+  const frame=$('frame');
+  if(!frame||event.origin!==location.origin||event.source!==frame.contentWindow)return;
+  const {type,correct,total,score}=event.data||{};
+  if(type==='school-round-result'&&Number.isInteger(correct)&&Number.isInteger(total)&&correct>=0&&correct<=total){
+    showResult(correct,total,score);
+  }
+});
 function showQR(){root.className='';let label=selected==='random'?'Náhodná disciplína':byId(selected).name;root.innerHTML=`<div class="top"><button id="back">‹ Výběr</button><h2>Režim ŽÁK</h2></div><div class="panel qr-layout"><div><div class="eyebrow">Připojení mobilů</div><h1>${esc(label)}</h1><p>${selected==='random'?'Každý žák si po otevření odkazu vylosuje vlastní disciplínu.':'Všichni žáci dostanou stejnou disciplínu.'}</p><label for="address">Webová adresa této hry</label><input id="address" type="url" placeholder="https://skola.cz/rozcvicka/" autocomplete="url"><button id="generate" class="primary" style="padding:12px;width:100%">Vytvořit QR kód</button><p class="hint">Telefony musí mít přístup na tuto adresu a k internetu. Místní soubor z disku nefunguje jako odkaz pro žáky.</p></div><div id="qr-result" class="center"><p class="muted">Zadej webovou adresu hry.</p></div></div>${footer()}`;$('back').onclick=home;$('generate').onclick=renderQR;$('address').value=shareBase||(/^https?:$/.test(location.protocol)?location.href.split(/[?#]/)[0]:'');if($('address').value)renderQR();}
 function renderQR(){let u;try{u=new URL($('address').value.trim());if(!['http:','https:'].includes(u.protocol)||['localhost','127.0.0.1','[::1]'].includes(u.hostname))throw Error();}catch{$('qr-result').innerHTML='<p class="error">Zadej platnou webovou adresu dostupnou žákům.</p>';return}shareBase=u.href;u.hash='';u.searchParams.set('mode','student');u.searchParams.set('game',selected);try{const qr=new QRLib(-1,1);qr.addData(u.href);qr.make();let n=qr.getModuleCount(),path='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))path+=`M${x+4} ${y+4}h1v1h-1z`;const out=$('qr-result');out.innerHTML=`<svg id="qr" class="qr" viewBox="0 0 ${n+8} ${n+8}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR kód pro spuštění hry"><rect width="100%" height="100%" fill="white"/><path d="${path}" fill="black"/></svg><p><strong>Naskenuj fotoaparátem</strong></p><a id="share-link" class="url" target="_blank" rel="noopener"></a><button id="copy" style="margin-top:12px;padding:8px 16px">Kopírovat odkaz</button>`;const a=$('share-link');a.href=u.href;a.textContent=u.href;$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(u.href);$('copy').textContent='Zkopírováno'}catch{$('copy').textContent='Označ a zkopíruj odkaz ručně'}};}catch(err){console.error(err);$('qr-result').innerHTML='<p class="error">QR kód nelze vytvořit. Zkus kratší adresu.</p>'}}
-function studentEntry(id){const g=id==='random'?chooseRandom():byId(id);if(!g){home();return;}root.className='';root.innerHTML=`<div class="panel student-intro center"><div class="eyebrow">Mozková rozcvička · žák</div><h1>${g.name}</h1><p>${esc(g.desc)}</p><p class="muted">Hra se načte v prohlížeči. Poprvé může načítání chvíli trvat.</p><button id="start" class="primary start">Spustit hru</button><p><button id="other" style="padding:8px 16px">Výběr jiné disciplíny</button></p></div>`;$('start').onclick=()=>play(g);$('other').onclick=home;}
+function studentEntry(id){play(id==='random'?chooseRandom():byId(id));}
 if(isStudent&&params.has('game'))studentEntry(params.get('game'));else home();
 </script></body></html>

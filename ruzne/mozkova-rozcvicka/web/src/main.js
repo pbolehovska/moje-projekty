@@ -17,6 +17,7 @@ const evtQueue = new EventQueue();
 const sp = new URLSearchParams(location.search);
 const usesColorControls = sp.get('app') === 'brain-school-v1-stack';
 const usesNumberControls = ['brain-school-v1-colors', 'brain-school-v1-ascending'].includes(sp.get('app'));
+const schoolRound = sp.get('schoolRound') === '1' && window.parent !== window;
 
 const cheerpjWebRoot = '/app'+location.pathname.replace(/\/[^/]*$/,'');
 
@@ -27,6 +28,9 @@ let screenCtx = null;
 
 let fractionScale = sp.get('fractionScale') || (localStorage && localStorage.getItem("pl.zb3.freej2me.fractionScale") === "true");
 let scaleSet = false;
+let waitingForRound = schoolRound;
+let roundResult = null;
+let resultSent = false;
 
 const keyRepeatManager = new KeyRepeatManager();
 
@@ -87,12 +91,17 @@ const colorStackTargets = [
     {key: 'ArrowDown', left: .44, right: .56, top: .82, bottom: .84},
 ];
 
-function setListeners() {
-    function sendKey(isDown, key) {
-        const symbol = key.startsWith('Digit') ? key.charCodeAt(5) : 0;
-        keyRepeatManager.post(isDown, key, {symbol, ctrlKey: false, shiftKey: false});
-    }
+function sendKey(isDown, key) {
+    const symbol = key.startsWith('Digit') ? key.charCodeAt(5) : 0;
+    keyRepeatManager.post(isDown, key, {symbol, ctrlKey: false, shiftKey: false});
+}
 
+function tapKey(key) {
+    sendKey(true, key);
+    sendKey(false, key);
+}
+
+function setListeners() {
     setKbdHandler(sendKey);
 
     function handleKeyEvent(e) {
@@ -136,10 +145,7 @@ function setListeners() {
             const target = targets.find(({left, right, top, bottom}) =>
                 x >= left && x < right && y >= top && y < bottom
             );
-            if (target) {
-                sendKey(true, target.key);
-                sendKey(false, target.key);
-            }
+            if (target) tapKey(target.key);
         });
     } else {
         setPointerListeners();
@@ -161,6 +167,35 @@ function setListeners() {
     window.addEventListener('resize', autoscale);
 
     initKbdListeners();
+}
+
+function observeRoundText(text) {
+    if (!schoolRound || resultSent || typeof text !== 'string') return;
+
+    if (waitingForRound && text.trim() === 'Press OK to start.') {
+        waitingForRound = false;
+        // Let the game finish drawing the instructions before delivering OK.
+        setTimeout(() => tapKey('F1'), 100);
+        setTimeout(() => document.getElementById('round-loading')?.remove(), 250);
+    }
+
+    const answers = text.match(/^Correct Answers:\s*(\d+)\s*\/\s*(\d+)\s*$/i);
+    if (answers && !roundResult) {
+        roundResult = {correct: Number(answers[1]), total: Number(answers[2])};
+        setTimeout(sendRoundResult, 350);
+    }
+
+    const score = text.match(/^Score:\s*(\d+(?:\.\d+)?)\s*BW\s*$/i);
+    if (score && roundResult) {
+        roundResult.score = Number(score[1]);
+        sendRoundResult();
+    }
+}
+
+function sendRoundResult() {
+    if (resultSent) return;
+    resultSent = true;
+    window.parent.postMessage({type: 'school-round-result', ...roundResult}, location.origin);
 }
 
 function setPointerListeners() {
@@ -283,6 +318,12 @@ async function init() {
     display = document.getElementById('display');
     screenCtx = display.getContext('2d');
 
+    if (schoolRound) {
+        const loadingCover = document.getElementById('round-loading');
+        loadingCover.hidden = false;
+        // Keep the original controls available if the game presents an unexpected screen.
+        setTimeout(() => loadingCover.remove(), 22000);
+    }
     setListeners();
 
     window.libmidi = new LibMidi(createUnlockingAudioContext());
@@ -306,6 +347,10 @@ async function init() {
             ...jsReferenceNatives,
             ...mediaBridgeNatives,
             ...midiBridgeNatives,
+            async Java_pl_zb3_freej2me_bridge_graphics_CanvasGraphics_drawText(lib, ctx, text, x, y) {
+                await canvasGraphicsNatives.Java_pl_zb3_freej2me_bridge_graphics_CanvasGraphics_drawText(lib, ctx, text, x, y);
+                observeRoundText(text);
+            },
             async Java_pl_zb3_freej2me_bridge_shell_Shell_setTitle(lib, title) {
                 document.title = title;
             },
@@ -395,6 +440,7 @@ async function init() {
 
 init().catch(err => {
     console.error(err);
+    document.getElementById('round-loading')?.remove();
     const loading = document.getElementById('loading');
     loading.hidden = false;
     loading.textContent = 'Hru se nepodařilo načíst. Ověř internet, HTTPS a dostupnost CheerpJ. Zkus znovu načíst stránku.';
