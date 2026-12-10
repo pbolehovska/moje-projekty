@@ -16,13 +16,13 @@
 'use strict';
 const games=[
  {id:'arithmetic',name:'Aritmetika',original:'Arithmetics',kind:'math',icon:'+',desc:'Vyřeš padající příklady a zadej výsledek.'},
- {id:'operators',name:'Operátory',original:'Operators',kind:'math',icon:'±',desc:'Klepni na chybějící matematické znaménko.'},
+ {id:'operators',name:'Operátory',original:'Operators',kind:'math',icon:'±',desc:'Klepni na šipku se správným početním znaménkem přímo ve hře.'},
  {id:'pyramid',name:'Matematická pyramida',original:'Pyramid Math',kind:'math',icon:'△',desc:'Zapamatuj si mezivýsledky a zadej konečný výsledek.'},
  {id:'sequence',name:'Opakování čísel',original:'Sequence Memory',kind:'memory',icon:'123',desc:'Zapamatuj si a zopakuj posloupnost číslic.'},
  {id:'digits',name:'Počítání číslic',original:'Digit Count',kind:'memory',icon:'#',desc:'Sleduj zobrazené číslice a odpověz na otázku.'},
  {id:'path',name:'Paměť cesty',original:'Path Memory',kind:'memory',icon:'↗',desc:'Zapamatuj si trasu a zopakuj ji klepáním na modré šipky přímo ve hře.'},
  {id:'elevator',name:'Výtah',original:'Elevator',kind:'memory',icon:'↕',desc:'Sleduj osoby ve výtahu a odpověz na otázku.'},
- {id:'stack',name:'Chybějící barva',original:'Colour Stack',kind:'attention',icon:'◩',desc:'Vyber barvu, která v bloku chybí.'},
+ {id:'stack',name:'Chybějící barva',original:'Colour Stack',kind:'attention',icon:'◩',desc:'Klepni přímo ve hře na šipku s barvou, která v bloku chybí.'},
  {id:'colors',name:'Počítání barev',original:'Colour Count',kind:'attention',icon:'●',desc:'Spočítej požadované barevné útvary.'},
  {id:'ascending',name:'Vzestupná čísla',original:'Ascending Numbers',kind:'attention',icon:'1↗',desc:'Zadávej čísla od nejmenšího.'},
  {id:'color-memory',name:'Barevná paměť',original:'Colour Memory',kind:'memory',icon:'◆',desc:'Zapamatuj si pořadí barevných útvarů a odstraň je ve správném pořadí.'},
@@ -89,7 +89,7 @@ function play(g){
   current=g;
   root.className='game';
   const numericGames=['colors','ascending','sequence','digits','elevator','color-memory','arithmetic','pyramid','color-math'];
-  const controls=g.id==='stack'?' Klepni na chybějící barvu.':numericGames.includes(g.id)?' Použij číslice pod hrou.':'';
+  const controls=numericGames.includes(g.id)?' Použij číslice pod hrou.':'';
   root.innerHTML=`<div class="top"><button id="back">‹ Výběr</button><h2>${g.name}</h2><div class="actions"><button id="retry">↻ Znovu</button><button id="full">⛶ Celá obrazovka</button></div></div><iframe title="${g.name} – originální hra" id="frame" allow="autoplay; fullscreen" allowfullscreen></iframe><p class="note">${esc(g.desc)}${controls} Obrazovky hry jsou původní.</p>`;
   const frame=$('frame');
   const link=new URL('run.html',location.href);
@@ -97,7 +97,7 @@ function play(g){
   link.searchParams.set('mobile','1');
   link.searchParams.set('fractionScale','1');
   link.searchParams.set('schoolRound','1');
-  link.searchParams.set('v','11');
+  link.searchParams.set('v','12');
   frame.src=link.href;
   $('back').onclick=returnToMenu;
   $('retry').onclick=()=>{frame.src=link.href};

@@ -194,20 +194,7 @@ body{background:#e8eef5;overflow:hidden;touch-action:none}
 .key{background:#fff;color:#203658;border:1px solid #b5c5d8;border-radius:10px;box-shadow:0 2px 3px #132a4e19;touch-action:none}
 .key span{color:#58708c}.key.active{background:#154f83;color:white}.key.active span{color:white}
 
-    .choice-keypad {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        display: none;
-        padding: 6px 8px 8px;
-        background: #dce7f1;
-    }
-
     body[data-answer-controls] #screen-area { bottom: var(--answer-controls-height); }
-    body[data-answer-controls="color-controls"] #color-controls,
-    body[data-answer-controls="operator-controls"] #operator-controls { display: block; }
-
     body[data-answer-controls="left-keys"] #left-keys {
         display: block;
         width: 100%;
@@ -236,39 +223,6 @@ body{background:#e8eef5;overflow:hidden;touch-action:none}
         body[data-answer-controls="left-keys"] .left-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
     }
 
-    .choice-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 5px;
-        max-width: 520px;
-        margin: 0 auto;
-    }
-
-    .choice-keypad button {
-        min-height: 44px;
-        border: 1px solid #29385a;
-        border-radius: 8px;
-        padding: 4px 1px;
-        font: 700 clamp(10px, 3.2vw, 16px) system-ui, sans-serif;
-        cursor: pointer;
-    }
-
-    #color-start {
-        display: block;
-        margin: 0 auto 5px;
-        min-width: 128px;
-        background: white;
-        color: #203658;
-    }
-
-    .choice-keypad button:active { filter: brightness(.8); }
-
-    .choice-keypad .symbol-key {
-        background: #fff;
-        color: #203658;
-        border-color: #b5c5d8;
-        font-size: 24px;
-    }
 </style>
 <body>
     <div id="round-loading" role="status" hidden>Připravuji kolo…</div>
@@ -305,24 +259,7 @@ body{background:#e8eef5;overflow:hidden;touch-action:none}
             <button data-key="Maximize" class="key small-key small-key-right" aria-label="Maximize">⛶</button>
         </div>
     </div>
-    <div id="color-controls" class="choice-keypad">
-        <button type="button" id="color-start" data-key="F1">Spustit kolo</button>
-        <div class="choice-grid" role="group" aria-label="Vyber chybějící barvu">
-            <button type="button" data-key="ArrowLeft" style="background:#cf2727;color:#fff">Červená</button>
-            <button type="button" data-key="ArrowUp" style="background:#50d747;color:#122511">Zelená</button>
-            <button type="button" data-key="ArrowRight" style="background:#2068c9;color:#fff">Modrá</button>
-            <button type="button" data-key="ArrowDown" style="background:#242025;color:#fff">Černá</button>
-        </div>
-    </div>
-    <div id="operator-controls" class="choice-keypad">
-        <div class="choice-grid" role="group" aria-label="Početní znaménka">
-            <button type="button" class="symbol-key" data-key="ArrowUp" aria-label="Plus">+</button>
-            <button type="button" class="symbol-key" data-key="ArrowDown" aria-label="Mínus">−</button>
-            <button type="button" class="symbol-key" data-key="ArrowLeft" aria-label="Krát">×</button>
-            <button type="button" class="symbol-key" data-key="ArrowRight" aria-label="Děleno">÷</button>
-        </div>
-    </div>
     <script src="https://cjrtnc.leaningtech.com/20260317_2978/loader.js"></script>
-    <script type="module" src="src/main.js?v=11"></script>
+    <script type="module" src="src/main.js?v=12"></script>
 </body>
 </html>
