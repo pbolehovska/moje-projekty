@@ -77,6 +77,7 @@ const colorStackTargets = [
     {key: 'ArrowLeft', left: .32, right: .44, top: .78, bottom: .88},
     {key: 'ArrowRight', left: .56, right: .68, top: .78, bottom: .88},
     {key: 'ArrowUp', left: .44, right: .56, top: .74, bottom: .82},
+    {key: 'ArrowUp', left: .44, right: .56, top: .26, bottom: .33},
     {key: 'ArrowDown', left: .44, right: .56, top: .82, bottom: .92},
 ];
 
