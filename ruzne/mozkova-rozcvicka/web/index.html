@@ -25,7 +25,7 @@
 .board-option{display:flex;align-items:flex-start;gap:10px;margin-top:16px}
 .board-option input{display:inline-block;width:20px;min-height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
 .board-option-hint{margin-left:30px}
-</style><script src="qr.js"></script><script src="leaderboard.js?v=1"></script></head><body><main id="root"></main>
+</style><script src="qr.js"></script><script src="leaderboard.js?v=2"></script></head><body><main id="root"></main>
 <script>
 'use strict';
 const games=[
@@ -116,7 +116,7 @@ function submitResult(result){
       await SchoolLeaderboard.publish(roomSecret,result);
       status.textContent='Výsledek odeslán.';
     }catch{
-      status.textContent='Výsledek se nepodařilo odeslat.';
+      status.textContent='Výsledek se nepodařilo odeslat. Ověř, že je na tabuli zapnuté pořadí.';
       retry.hidden=false;
     }
   };
