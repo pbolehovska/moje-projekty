@@ -87,6 +87,13 @@ function handleTouchEnd(e) {
 }
 
 export function initKbdListeners() {
+    document.querySelectorAll('#color-controls button').forEach(button => {
+        button.addEventListener('click', () => {
+            handleKey(true, button.dataset.key);
+            handleKey(false, button.dataset.key);
+        });
+    });
+
     // Add touch event listeners to keypad areas
     const keypads = document.querySelectorAll('.keypad-part');
     keypads.forEach(keypad => {

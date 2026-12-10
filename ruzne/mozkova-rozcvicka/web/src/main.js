@@ -15,6 +15,7 @@ import midiBridgeNatives from "../libjs/libmidibridge.js";
 
 const evtQueue = new EventQueue();
 const sp = new URLSearchParams(location.search);
+const usesColorControls = sp.get('app') === 'brain-school-v1-stack';
 
 const cheerpjWebRoot = '/app'+location.pathname.replace(/\/[^/]*$/,'');
 
@@ -36,7 +37,13 @@ function autoscale() {
     let screenWidth = window.innerWidth;
     let screenHeight = window.innerHeight;
 
-    if (isMobile) {
+    if (usesColorControls) {
+        document.body.classList.add('kbd-colors');
+        const controlsHeight = document.getElementById('color-controls').offsetHeight;
+        document.body.style.setProperty('--color-controls-height', `${controlsHeight}px`);
+        screenWidth -= 8;
+        screenHeight -= controlsHeight + 8;
+    } else if (isMobile) {
         document.getElementById('left-keys').style.display = '';
         document.getElementById('right-keys').style.display = '';
 

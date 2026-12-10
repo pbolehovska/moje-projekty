@@ -192,6 +192,46 @@ body{background:#e8eef5;overflow:hidden;touch-action:none}
 .keypad-part{background:#dce7f1; padding:8px;touch-action:none}
 .key{background:#fff;color:#203658;border:1px solid #b5c5d8;border-radius:10px;box-shadow:0 2px 3px #132a4e19;touch-action:none}
 .key span{color:#58708c}.key.active{background:#154f83;color:white}.key.active span{color:white}
+
+    #color-controls {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 6px 8px 8px;
+        background: #dce7f1;
+    }
+
+    body.kbd-colors #screen-area { bottom: var(--color-controls-height); }
+    body.kbd-colors #color-controls { display: block; }
+
+    .color-choices {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    #color-controls button {
+        min-height: 44px;
+        border: 1px solid #29385a;
+        border-radius: 8px;
+        padding: 4px 1px;
+        font: 700 clamp(10px, 3.2vw, 16px) system-ui, sans-serif;
+        cursor: pointer;
+    }
+
+    #color-start {
+        display: block;
+        margin: 0 auto 5px;
+        min-width: 128px;
+        background: white;
+        color: #203658;
+    }
+
+    #color-controls button:active { filter: brightness(.8); }
 </style>
 <body>
     <div id="screen-area">
@@ -225,6 +265,15 @@ body{background:#e8eef5;overflow:hidden;touch-action:none}
             <button data-key="Escape" class="key small-key small-key-left">Menu</button>
             <button data-key="ArrowDown" class="key arrow-key" aria-label="Down">↓</button>
             <button data-key="Maximize" class="key small-key small-key-right" aria-label="Maximize">⛶</button>
+        </div>
+    </div>
+    <div id="color-controls">
+        <button type="button" id="color-start" data-key="F1">Spustit kolo</button>
+        <div class="color-choices" role="group" aria-label="Vyber chybějící barvu">
+            <button type="button" data-key="ArrowLeft" style="background:#cf2727;color:#fff">Červená</button>
+            <button type="button" data-key="ArrowUp" style="background:#50d747;color:#122511">Zelená</button>
+            <button type="button" data-key="ArrowRight" style="background:#2068c9;color:#fff">Modrá</button>
+            <button type="button" data-key="ArrowDown" style="background:#242025;color:#fff">Černá</button>
         </div>
     </div>
     <script src="https://cjrtnc.leaningtech.com/20260317_2978/loader.js"></script>
