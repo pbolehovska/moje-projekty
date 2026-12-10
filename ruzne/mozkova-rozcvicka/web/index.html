@@ -2,6 +2,15 @@
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light"><title>Mozková rozcvička</title>
 <style>
 :root{--ink:#172a43;--muted:#52647a;--blue:#245ba1;--bg:#edf3f8;--line:#cbd9e7;--white:#fff}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:17px/1.45 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation;min-height:48px;color:var(--ink);border:1px solid var(--line);border-radius:13px;background:var(--white);font-weight:650}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1977d2;outline-offset:3px}button:hover{border-color:var(--blue)}button:active{transform:translateY(1px)}main{max-width:1220px;margin:auto;padding:clamp(16px,4vw,36px)}header{display:flex;align-items:center;gap:14px;margin-bottom:24px}.brand{display:grid;place-items:center;width:52px;height:52px;flex-shrink:0;border-radius:15px;background:#d9e8f6;font-size:30px}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:#426387}h1{font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.04em;margin:4px 0 0}h2{font-size:clamp(20px,3vw,26px);margin:26px 0 12px}p{margin:10px 0}.muted{color:var(--muted);font-size:15px}.modebar{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mode{padding:16px;text-align:left;display:flex;gap:12px;align-items:center;min-height:90px;font-size:19px}.mode span{font-size:27px}.mode small{display:block;color:var(--muted);font-size:13px;font-weight:500}.mode[aria-pressed=true]{border:2px solid var(--blue);background:#dcebf9}.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:#1b477d}.random{width:100%;margin-top:22px;font-size:clamp(18px,3vw,25px);padding:16px}.section-title{display:flex;gap:9px;align-items:center}.section-title span{width:10px;height:10px;border-radius:50%;background:#35817a}.section-title.memory span{background:#9465ac}.section-title.math span{background:#d38a37}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{min-height:78px;text-align:left;padding:13px;display:flex;align-items:center;gap:13px;font-size:clamp(15px,2vw,20px)}.tile .symbol{font-weight:750;display:grid;place-items:center;flex:0 0 44px;height:44px;background:#e6f0ed;border-radius:11px;color:#22685e;font-size:20px}.tile.memory .symbol{background:#eee7f6;color:#74518d}.tile.math .symbol{background:#fff1df;color:#905b20}.tile .arrow{margin-left:auto;color:#73869b}.footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:28px;padding-top:15px}.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:15px}.top button{padding:8px 13px}.top h2{margin:0;font-size:clamp(17px,3vw,24px)}.actions{display:flex;gap:8px;flex-wrap:wrap}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,32px)}.qr-layout{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}.qr{display:block;width:min(100%,440px);margin:12px auto;background:#fff}.url{display:block;overflow-wrap:anywhere;font-size:13px;color:var(--blue)}input{display:block;width:100%;min-height:48px;border:1px solid #9db1c7;padding:12px;border-radius:9px;margin:9px 0 12px}label{font-weight:650}.hint{background:#f0f5fb;border-radius:10px;padding:12px;font-size:14px}.game{height:100dvh;display:flex;flex-direction:column;max-width:none;padding:8px 12px}.game .top{margin:0 0 8px;flex:0 0 auto}.game iframe{border:1px solid #c3d3e2;border-radius:15px;width:100%;height:100%;flex:1;min-height:0;background:#e8eef5}.game .note{font-size:12px;margin:4px 0;color:var(--muted);flex:0 0 auto}.game .top button{min-height:40px}.game h2{flex:1;min-width:120px}.game button:disabled{opacity:.55}.center{text-align:center}.start{padding:14px 28px;font-size:22px}.preview{font-size:14px;color:#53657c;background:#fff6e2;padding:10px 14px;border:1px solid #e8d5a5;border-radius:10px;margin-top:18px}.error{color:#9e2b2b}.tiny{font-size:12px}.student-intro{max-width:580px;margin:10vh auto}.student-intro h1{margin-bottom:20px}@media(max-width:730px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.qr-layout{grid-template-columns:1fr}.mode{padding:11px;font-size:16px;min-height:75px}.tile{min-height:69px;gap:8px;padding:10px}.tile .symbol{flex-basis:34px;height:36px;font-size:17px}.tile .arrow{display:none}.game .top button{font-size:14px}.game .note{display:none}}@media(max-width:375px){.cards{grid-template-columns:1fr}.mode small{font-size:12px}}
+.roulette{max-width:620px;margin:0 auto;text-align:center}
+.roulette h1{font-size:clamp(26px,5vw,36px);margin:0 0 18px}
+.wheel-stage{position:relative;width:min(100%,430px);margin:0 auto;padding-top:12px}
+.wheel-stage::before{content:"";position:absolute;z-index:1;top:0;left:50%;transform:translateX(-50%);border:13px solid transparent;border-top:24px solid var(--ink);border-bottom:0}
+.wheel{position:relative;container-type:inline-size;aspect-ratio:1;border:3px solid var(--ink);border-radius:50%;overflow:hidden}
+.wheel::after{content:"";position:absolute;top:50%;left:50%;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--ink);border-radius:50%;background:#fff}
+.wheel-label{position:absolute;width:20%;transform:translate(-50%,-50%) rotate(var(--angle));color:white;font-size:clamp(7px,2.4cqw,12px);font-weight:750;line-height:1.1;overflow-wrap:break-word}
+.roulette-result{display:grid;place-items:center;min-height:3em;margin:10px 0;font-size:clamp(18px,4vw,25px);font-weight:750}
+.roulette button:disabled{opacity:.55;cursor:default}
 </style><script src="qr.js"></script></head><body><main id="root"></main>
 <script>
 'use strict';
@@ -25,7 +34,40 @@ const $=id=>document.getElementById(id); const esc=s=>String(s).replace(/[&<>"']
 function footer(){return '<footer class="footer">Původní herní kód Brain Juice (Digital Chocolate), webové prostředí FreeJ2ME-web + CheerpJ. Zkušební školní sestavení; vnitřní obrazovky jsou původní a anglické. Bez registrace v naší školní stránce. <a href="LICENSE-FreeJ2ME.txt">Licence emulátoru</a>.</footer>'}
 function home(){root.className='';current=null;root.innerHTML=`<header><div class="brand" aria-hidden="true">🧠</div><div><div class="eyebrow">Školní rozcvička · 12 disciplín</div><h1>Mozková rozcvička</h1></div></header><div class="modebar" ${isStudent?'hidden':''}><button class="mode" id="class" aria-pressed="${mode==='class'}"><span>▣</span><div>TŘÍDA<small>Hraní na interaktivní tabuli</small></div></button><button class="mode" id="student" aria-pressed="${mode==='share'}"><span>▦</span><div>ŽÁK<small>QR kód pro mobilní telefony</small></div></button></div><p class="muted">${mode==='share'?'Vyber disciplínu a zobraz QR kód na tabuli.':'Vyber libovolnou disciplínu nebo si jednu vylosuj.'}</p><button id="random" class="primary random">🎲 Náhodná disciplína</button>${[['attention','Postřeh'],['memory','Paměť'],['math','Matematika']].map(([key,title])=>`<h2 class="section-title ${key}"><span></span>${title}</h2><div class="cards">${games.filter(g=>g.kind===key).map(g=>`<button class="tile ${key}" data-game="${g.id}"><span class="symbol" aria-hidden="true">${g.icon}</span><span>${g.name}</span><span class="arrow">›</span></button>`).join('')}</div>`).join('')}${footer()}`;
  $('class').onclick=()=>{mode='class';home()};$('student').onclick=()=>{mode='share';home()};$('random').onclick=()=>select('random');root.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>select(b.dataset.game));}
-function select(id){if(mode==='share'){selected=id;showQR();}else{play(id==='random'?chooseRandom():byId(id));}}
+function select(id){
+  if(mode==='share'){selected=id;showQR();}
+  else if(id==='random'){showRandomWheel();}
+  else{play(byId(id));}
+}
+async function showRandomWheel(){
+  const winner=chooseRandom();
+  const slice=360/games.length;
+  const palette=['#245b91','#396a55','#654b91','#8c4c39','#315674','#804361'];
+  const segments=games.map((_,i)=>`${palette[i%palette.length]} ${i*slice}deg ${(i+1)*slice}deg`);
+  const labels=games.map((g,i)=>{
+    const angle=i*slice;
+    const radians=angle*Math.PI/180;
+    const left=50+36*Math.sin(radians);
+    const top=50-36*Math.cos(radians);
+    return `<span class="wheel-label" style="left:${left}%;top:${top}%;--angle:${angle}deg">${esc(g.name)}</span>`;
+  }).join('');
+  root.className='';
+  current=null;
+  root.innerHTML=`<div class="top"><button id="back">‹ Výběr</button></div><section class="panel roulette" aria-labelledby="wheel-title"><h1 id="wheel-title" tabindex="-1">Náhodná disciplína</h1><div class="wheel-stage"><div id="wheel" class="wheel" aria-label="Kolo s dvanácti disciplínami" style="background:conic-gradient(from ${-slice/2}deg,${segments.join(',')})">${labels}</div></div><p id="wheel-result" class="roulette-result" role="status">Losuji…</p><button id="wheel-start" class="primary start" disabled>Start</button></section>`;
+  const start=$('wheel-start');
+  const result=$('wheel-result');
+  const rotation=5*360+(360-games.indexOf(winner)*slice)%360;
+  const animation=$('wheel').animate(
+    [{transform:'rotate(0deg)'},{transform:`rotate(${rotation}deg)`}],
+    {duration:3000,easing:matchMedia('(prefers-reduced-motion: reduce)').matches?'steps(1,end)':'cubic-bezier(.12,.65,.16,1)',fill:'forwards'}
+  );
+  $('back').onclick=()=>{animation.cancel();returnToMenu();};
+  start.onclick=()=>play(winner);
+  $('wheel-title').focus();
+  try{await animation.finished;}catch{return;}
+  result.textContent=winner.name;
+  start.disabled=false;
+}
 function returnToMenu(){
   const url=new URL(location.href);
   if(url.searchParams.has('game')){
@@ -76,6 +118,6 @@ window.addEventListener('message',event=>{
 });
 function showQR(){root.className='';let label=selected==='random'?'Náhodná disciplína':byId(selected).name;root.innerHTML=`<div class="top"><button id="back">‹ Výběr</button><h2>Režim ŽÁK</h2></div><div class="panel qr-layout"><div><div class="eyebrow">Připojení mobilů</div><h1>${esc(label)}</h1><p>${selected==='random'?'Každý žák si po otevření odkazu vylosuje vlastní disciplínu.':'Všichni žáci dostanou stejnou disciplínu.'}</p><label for="address">Webová adresa této hry</label><input id="address" type="url" placeholder="https://skola.cz/rozcvicka/" autocomplete="url"><button id="generate" class="primary" style="padding:12px;width:100%">Vytvořit QR kód</button><p class="hint">Telefony musí mít přístup na tuto adresu a k internetu. Místní soubor z disku nefunguje jako odkaz pro žáky.</p></div><div id="qr-result" class="center"><p class="muted">Zadej webovou adresu hry.</p></div></div>${footer()}`;$('back').onclick=home;$('generate').onclick=renderQR;$('address').value=shareBase||(/^https?:$/.test(location.protocol)?location.href.split(/[?#]/)[0]:'');if($('address').value)renderQR();}
 function renderQR(){let u;try{u=new URL($('address').value.trim());if(!['http:','https:'].includes(u.protocol)||['localhost','127.0.0.1','[::1]'].includes(u.hostname))throw Error();}catch{$('qr-result').innerHTML='<p class="error">Zadej platnou webovou adresu dostupnou žákům.</p>';return}shareBase=u.href;u.hash='';u.searchParams.set('mode','student');u.searchParams.set('game',selected);try{const qr=new QRLib(-1,1);qr.addData(u.href);qr.make();let n=qr.getModuleCount(),path='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))path+=`M${x+4} ${y+4}h1v1h-1z`;const out=$('qr-result');out.innerHTML=`<svg id="qr" class="qr" viewBox="0 0 ${n+8} ${n+8}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR kód pro spuštění hry"><rect width="100%" height="100%" fill="white"/><path d="${path}" fill="black"/></svg><p><strong>Naskenuj fotoaparátem</strong></p><a id="share-link" class="url" target="_blank" rel="noopener"></a><button id="copy" style="margin-top:12px;padding:8px 16px">Kopírovat odkaz</button>`;const a=$('share-link');a.href=u.href;a.textContent=u.href;$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(u.href);$('copy').textContent='Zkopírováno'}catch{$('copy').textContent='Označ a zkopíruj odkaz ručně'}};}catch(err){console.error(err);$('qr-result').innerHTML='<p class="error">QR kód nelze vytvořit. Zkus kratší adresu.</p>'}}
-function studentEntry(id){play(id==='random'?chooseRandom():byId(id));}
+function studentEntry(id){if(id==='random'){showRandomWheel();}else{play(byId(id));}}
 if(isStudent&&params.has('game'))studentEntry(params.get('game'));else home();
 </script></body></html>
