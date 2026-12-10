@@ -206,7 +206,6 @@ body{background:#e8eef5;overflow:hidden;touch-action:none}
 
     body[data-answer-controls] #screen-area { bottom: var(--answer-controls-height); }
     body[data-answer-controls="color-controls"] #color-controls,
-    body[data-answer-controls="direction-controls"] #direction-controls,
     body[data-answer-controls="operator-controls"] #operator-controls { display: block; }
 
     body[data-answer-controls="left-keys"] #left-keys {
@@ -315,14 +314,6 @@ body{background:#e8eef5;overflow:hidden;touch-action:none}
             <button type="button" data-key="ArrowDown" style="background:#242025;color:#fff">Černá</button>
         </div>
     </div>
-    <div id="direction-controls" class="choice-keypad">
-        <div class="choice-grid" role="group" aria-label="Směrové šipky">
-            <button type="button" class="symbol-key" data-key="ArrowLeft" aria-label="Doleva">←</button>
-            <button type="button" class="symbol-key" data-key="ArrowUp" aria-label="Nahoru">↑</button>
-            <button type="button" class="symbol-key" data-key="ArrowDown" aria-label="Dolů">↓</button>
-            <button type="button" class="symbol-key" data-key="ArrowRight" aria-label="Doprava">→</button>
-        </div>
-    </div>
     <div id="operator-controls" class="choice-keypad">
         <div class="choice-grid" role="group" aria-label="Početní znaménka">
             <button type="button" class="symbol-key" data-key="ArrowUp" aria-label="Plus">+</button>
@@ -332,6 +323,6 @@ body{background:#e8eef5;overflow:hidden;touch-action:none}
         </div>
     </div>
     <script src="https://cjrtnc.leaningtech.com/20260317_2978/loader.js"></script>
-    <script type="module" src="src/main.js?v=10"></script>
+    <script type="module" src="src/main.js?v=11"></script>
 </body>
 </html>

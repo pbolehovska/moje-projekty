@@ -22,10 +22,10 @@ const numberControlGames = [
 ];
 const choiceControlPanels = new Map([
     ['stack', 'color-controls'],
-    ['path', 'direction-controls'],
     ['operators', 'operator-controls'],
 ]);
 const answerPanel = choiceControlPanels.get(gameId) ?? (numberControlGames.includes(gameId) ? 'left-keys' : null);
+const usesCanvasArrows = gameId === 'stack' || gameId === 'path';
 const schoolRound = sp.get('schoolRound') === '1' && window.parent !== window;
 
 const cheerpjWebRoot = '/app'+location.pathname.replace(/\/[^/]*$/,'');
@@ -58,7 +58,7 @@ function autoscale() {
         document.body.style.setProperty('--answer-controls-height', `${controlsHeight}px`);
         screenWidth -= 8;
         screenHeight -= controlsHeight + 8;
-    } else if (isMobile) {
+    } else if (isMobile && !usesCanvasArrows) {
         document.getElementById('left-keys').style.display = '';
         document.getElementById('right-keys').style.display = '';
 
@@ -92,7 +92,7 @@ const canvasButtonTargets = [
     {key: 'ArrowUp', left: .44, right: .56, top: .26, bottom: .33},
     {key: 'ArrowDown', left: .44, right: .56, top: .84, bottom: .92},
 ];
-const colorStackTargets = [
+const canvasArrowTargets = [
     ...canvasButtonTargets,
     {key: 'ArrowLeft', left: .32, right: .44, top: .78, bottom: .88},
     {key: 'ArrowRight', left: .56, right: .68, top: .78, bottom: .88},
@@ -145,8 +145,8 @@ function setListeners() {
         }
     });
 
-    if (answerPanel) {
-        const targets = gameId === 'stack' ? colorStackTargets : canvasButtonTargets;
+    if (answerPanel || usesCanvasArrows) {
+        const targets = usesCanvasArrows ? canvasArrowTargets : canvasButtonTargets;
         display.addEventListener('click', event => {
             const bounds = display.getBoundingClientRect();
             const x = (event.clientX - bounds.left) / bounds.width;
