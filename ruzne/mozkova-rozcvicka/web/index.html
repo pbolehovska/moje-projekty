@@ -22,6 +22,9 @@
 .result-status{min-height:1.5em}
 .nickname-form{text-align:left}
 .nickname-form .start{display:block;width:100%;margin-top:14px}
+.board-option{display:flex;align-items:flex-start;gap:10px;margin-top:16px}
+.board-option input{display:inline-block;width:20px;min-height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+.board-option-hint{margin-left:30px}
 </style><script src="qr.js"></script><script src="leaderboard.js?v=1"></script></head><body><main id="root"></main>
 <script>
 'use strict';
@@ -153,19 +156,35 @@ window.addEventListener('message',event=>{
   }
 });
 function showQR(){
-  const session={secret:SchoolLeaderboard.newSecret(),game:selected,rankings:new Map(),stop:null};
-  board=session;
   root.className='';
   const label=selected==='random'?'Náhodná disciplína':byId(selected).name;
-  root.innerHTML=`<div class="top"><button id="back">‹ Výběr</button><h2>Režim ŽÁK</h2></div><div class="panel qr-layout"><div><div class="eyebrow">Připojení mobilů</div><h1>${esc(label)}</h1><p>${selected==='random'?'Každý žák si po otevření odkazu vylosuje vlastní disciplínu.':'Všichni žáci dostanou stejnou disciplínu.'}</p><label for="address">Webová adresa této hry</label><input id="address" type="url" placeholder="https://skola.cz/rozcvicka/" autocomplete="url"><button id="generate" class="primary" style="padding:12px;width:100%">Vytvořit QR kód</button><p class="hint">Nech tuto stránku otevřenou, aby se na tabuli zobrazovaly nové výsledky.</p></div><div id="qr-result" class="center"><p class="muted">Zadej webovou adresu hry.</p></div></div><section class="panel leaderboard" aria-labelledby="leaderboard-title"><h2 id="leaderboard-title">Pět nejlepších</h2><p id="board-status" class="muted" role="status">Připojuji žebříček…</p><div id="rankings" class="rankings" aria-live="polite"></div></section>${footer()}`;
+  root.innerHTML=`<div class="top"><button id="back">‹ Výběr</button><h2>Režim ŽÁK</h2></div><div class="panel qr-layout"><div><div class="eyebrow">Připojení mobilů</div><h1>${esc(label)}</h1><p>${selected==='random'?'Každý žák si po otevření odkazu vylosuje vlastní disciplínu.':'Všichni žáci dostanou stejnou disciplínu.'}</p><label for="address">Webová adresa této hry</label><input id="address" type="url" placeholder="https://skola.cz/rozcvicka/" autocomplete="url"><button id="generate" class="primary" style="padding:12px;width:100%">Vytvořit QR kód</button><label class="board-option"><input id="enable-board" type="checkbox" autocomplete="off" aria-describedby="board-option-hint">Zapnout živý žebříček přes ntfy.sh</label><p id="board-option-hint" class="muted board-option-hint">Přezdívky a výsledky se zašifrují v prohlížeči a předají přes ntfy.sh bez ukládání zpráv u služby.</p></div><div id="qr-result" class="center"><p class="muted">Zadej webovou adresu hry.</p></div></div><section id="board-panel" class="panel leaderboard" aria-labelledby="leaderboard-title" hidden><h2 id="leaderboard-title">Pět nejlepších</h2><p id="board-status" class="muted" role="status"></p><div id="rankings" class="rankings" aria-live="polite"></div></section>${footer()}`;
   $('back').onclick=()=>{
-    session.stop?.();
-    board=null;
+    stopBoard();
     home();
   };
   $('generate').onclick=renderQR;
+  $('enable-board').checked=false;
+  $('enable-board').onchange=event=>toggleBoard(event.target.checked);
   $('address').value=shareBase||(/^https?:$/.test(location.protocol)?location.href.split(/[?#]/)[0]:'');
   if($('address').value)renderQR();
+}
+function stopBoard(){
+  board?.stop?.();
+  board=null;
+}
+function toggleBoard(enabled){
+  if(!enabled){
+    stopBoard();
+    $('board-panel').hidden=true;
+    renderQR();
+    return;
+  }
+  const session={secret:SchoolLeaderboard.newSecret(),game:selected,rankings:new Map(),stop:null};
+  board=session;
+  $('board-panel').hidden=false;
+  $('board-status').textContent='Připojuji žebříček…';
+  renderQR();
   renderRankings(session);
   connectBoard(session);
 }
@@ -199,7 +218,7 @@ function renderRankings(session){
     return `<section>${title}${items?`<ol class="ranking-list">${items}</ol>`:'<p class="muted">Zatím žádný výsledek.</p>'}</section>`;
   }).join('')||'<p class="muted">Po dohrání se zobrazí samostatné pořadí pro každou vylosovanou disciplínu.</p>';
 }
-function renderQR(){let u;try{u=new URL($('address').value.trim());if(u.protocol!=='https:'||['localhost','127.0.0.1','[::1]'].includes(u.hostname))throw Error();}catch{$('qr-result').innerHTML='<p class="error">Zadej platnou adresu HTTPS dostupnou žákům.</p>';return}shareBase=u.href;u.hash='room='+board.secret;u.searchParams.set('mode','student');u.searchParams.set('game',board.game);u.searchParams.set('v','13');try{const qr=new QRLib(-1,1);qr.addData(u.href);qr.make();let n=qr.getModuleCount(),path='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))path+=`M${x+4} ${y+4}h1v1h-1z`;const out=$('qr-result');out.innerHTML=`<svg id="qr" class="qr" viewBox="0 0 ${n+8} ${n+8}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR kód pro spuštění hry"><rect width="100%" height="100%" fill="white"/><path d="${path}" fill="black"/></svg><p><strong>Naskenuj fotoaparátem</strong></p><a id="share-link" class="url" target="_blank" rel="noopener"></a><button id="copy" style="margin-top:12px;padding:8px 16px">Kopírovat odkaz</button>`;const a=$('share-link');a.href=u.href;a.textContent=u.href;$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(u.href);$('copy').textContent='Zkopírováno'}catch{$('copy').textContent='Označ a zkopíruj odkaz ručně'}};}catch(err){console.error(err);$('qr-result').innerHTML='<p class="error">QR kód nelze vytvořit. Zkus kratší adresu.</p>'}}
+function renderQR(){let u;try{u=new URL($('address').value.trim());const protocols=board?['https:']:['http:','https:'];if(!protocols.includes(u.protocol)||['localhost','127.0.0.1','[::1]'].includes(u.hostname))throw Error();}catch{$('qr-result').innerHTML=board?'<p class="error">Pro živý žebříček zadej adresu HTTPS dostupnou žákům.</p>':'<p class="error">Zadej platnou webovou adresu dostupnou žákům.</p>';return}shareBase=u.href;u.hash=board?'room='+board.secret:'';u.searchParams.set('mode','student');u.searchParams.set('game',selected);u.searchParams.set('v','13');try{const qr=new QRLib(-1,1);qr.addData(u.href);qr.make();let n=qr.getModuleCount(),path='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))path+=`M${x+4} ${y+4}h1v1h-1z`;const out=$('qr-result');out.innerHTML=`<svg id="qr" class="qr" viewBox="0 0 ${n+8} ${n+8}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR kód pro spuštění hry"><rect width="100%" height="100%" fill="white"/><path d="${path}" fill="black"/></svg><p><strong>Naskenuj fotoaparátem</strong></p><a id="share-link" class="url" target="_blank" rel="noopener"></a><button id="copy" style="margin-top:12px;padding:8px 16px">Kopírovat odkaz</button>`;const a=$('share-link');a.href=u.href;a.textContent=u.href;$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(u.href);$('copy').textContent='Zkopírováno'}catch{$('copy').textContent='Označ a zkopíruj odkaz ručně'}};}catch(err){console.error(err);$('qr-result').innerHTML='<p class="error">QR kód nelze vytvořit. Zkus kratší adresu.</p>'}}
 function studentEntry(id){
   const game=byId(id);
   const begin=()=>{if(id==='random')showRandomWheel();else play(game);};
