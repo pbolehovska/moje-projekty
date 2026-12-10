@@ -16,6 +16,7 @@ import midiBridgeNatives from "../libjs/libmidibridge.js";
 const evtQueue = new EventQueue();
 const sp = new URLSearchParams(location.search);
 const usesColorControls = sp.get('app') === 'brain-school-v1-stack';
+const usesNumberControls = sp.get('app') === 'brain-school-v1-colors';
 
 const cheerpjWebRoot = '/app'+location.pathname.replace(/\/[^/]*$/,'');
 
@@ -37,10 +38,11 @@ function autoscale() {
     let screenWidth = window.innerWidth;
     let screenHeight = window.innerHeight;
 
-    if (usesColorControls) {
-        document.body.classList.add('kbd-colors');
-        const controlsHeight = document.getElementById('color-controls').offsetHeight;
-        document.body.style.setProperty('--color-controls-height', `${controlsHeight}px`);
+    if (usesColorControls || usesNumberControls) {
+        document.body.classList.add(usesColorControls ? 'kbd-colors' : 'kbd-numbers');
+        const controls = document.getElementById(usesColorControls ? 'color-controls' : 'left-keys');
+        const controlsHeight = controls.offsetHeight;
+        document.body.style.setProperty('--answer-controls-height', `${controlsHeight}px`);
         screenWidth -= 8;
         screenHeight -= controlsHeight + 8;
     } else if (isMobile) {
@@ -70,15 +72,19 @@ function autoscale() {
     display.style.zoom = scale;
 }
 
-// Hit areas follow the original Colour Stack screen, independently of canvas zoom.
-const colorStackTargets = [
+// Coordinates use fractions of the original canvas, independently of zoom.
+const canvasButtonTargets = [
     {key: 'F1', left: 0, right: .29, top: .92, bottom: 1},
     {key: 'F2', left: .71, right: 1, top: .92, bottom: 1},
+    {key: 'ArrowUp', left: .44, right: .56, top: .26, bottom: .33},
+    {key: 'ArrowDown', left: .44, right: .56, top: .84, bottom: .92},
+];
+const colorStackTargets = [
+    ...canvasButtonTargets,
     {key: 'ArrowLeft', left: .32, right: .44, top: .78, bottom: .88},
     {key: 'ArrowRight', left: .56, right: .68, top: .78, bottom: .88},
     {key: 'ArrowUp', left: .44, right: .56, top: .74, bottom: .82},
-    {key: 'ArrowUp', left: .44, right: .56, top: .26, bottom: .33},
-    {key: 'ArrowDown', left: .44, right: .56, top: .82, bottom: .92},
+    {key: 'ArrowDown', left: .44, right: .56, top: .82, bottom: .84},
 ];
 
 function setListeners() {
@@ -121,12 +127,13 @@ function setListeners() {
         }
     });
 
-    if (usesColorControls) {
+    if (usesColorControls || usesNumberControls) {
+        const targets = usesColorControls ? colorStackTargets : canvasButtonTargets;
         display.addEventListener('click', event => {
             const bounds = display.getBoundingClientRect();
             const x = (event.clientX - bounds.left) / bounds.width;
             const y = (event.clientY - bounds.top) / bounds.height;
-            const target = colorStackTargets.find(({left, right, top, bottom}) =>
+            const target = targets.find(({left, right, top, bottom}) =>
                 x >= left && x < right && y >= top && y < bottom
             );
             if (target) {

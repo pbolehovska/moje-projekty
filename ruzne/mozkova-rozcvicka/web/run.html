@@ -203,8 +203,37 @@ body{background:#e8eef5;overflow:hidden;touch-action:none}
         background: #dce7f1;
     }
 
-    body.kbd-colors #screen-area { bottom: var(--color-controls-height); }
+    body.kbd-colors #screen-area,
+    body.kbd-numbers #screen-area { bottom: var(--answer-controls-height); }
     body.kbd-colors #color-controls { display: block; }
+
+    body.kbd-numbers #left-keys {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    body.kbd-numbers .left-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-rows: none;
+        gap: 5px;
+        width: 100%;
+        height: auto;
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    body.kbd-numbers .left-grid button {
+        min-height: 44px;
+        font-size: 19px;
+    }
+
+    body.kbd-numbers .left-grid button:not([data-key^="Digit"]),
+    body.kbd-numbers .left-grid button span { display: none; }
+
+    @media (min-width: 550px) {
+        body.kbd-numbers .left-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    }
 
     .color-choices {
         display: grid;
@@ -277,6 +306,6 @@ body{background:#e8eef5;overflow:hidden;touch-action:none}
         </div>
     </div>
     <script src="https://cjrtnc.leaningtech.com/20260317_2978/loader.js"></script>
-    <script type="module" src="src/main.js?v=4"></script>
+    <script type="module" src="src/main.js?v=5"></script>
 </body>
 </html>
