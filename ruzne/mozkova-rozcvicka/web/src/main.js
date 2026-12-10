@@ -2,7 +2,7 @@ import { LibMedia } from "../libmedia/libmedia.js";
 import { LibMidi, createUnlockingAudioContext } from "../libmidi/libmidi.js";
 import { codeMap, KeyRepeatManager } from "./key.js";
 import { EventQueue } from "./eventqueue.js";
-import { initKbdListeners, setKbdHandler, kbdWidth, kbdHeight } from "./screenKbd.js?v=2";
+import { initKbdListeners, setKbdHandler, kbdWidth, kbdHeight } from "./screenKbd.js?v=10";
 
 // we need to import natives here, don't use System.loadLibrary
 // since CheerpJ fails to load them in firefox and we can't set breakpoints
@@ -15,12 +15,17 @@ import midiBridgeNatives from "../libjs/libmidibridge.js";
 
 const evtQueue = new EventQueue();
 const sp = new URLSearchParams(location.search);
-const usesColorControls = sp.get('app') === 'brain-school-v1-stack';
+const gameId = sp.get('app')?.replace(/^brain-school-v1-/, '');
 const numberControlGames = [
     'colors', 'ascending', 'sequence', 'digits', 'elevator', 'color-memory',
     'arithmetic', 'pyramid', 'color-math',
 ];
-const usesNumberControls = numberControlGames.some(game => sp.get('app') === `brain-school-v1-${game}`);
+const choiceControlPanels = new Map([
+    ['stack', 'color-controls'],
+    ['path', 'direction-controls'],
+    ['operators', 'operator-controls'],
+]);
+const answerPanel = choiceControlPanels.get(gameId) ?? (numberControlGames.includes(gameId) ? 'left-keys' : null);
 const schoolRound = sp.get('schoolRound') === '1' && window.parent !== window;
 
 const cheerpjWebRoot = '/app'+location.pathname.replace(/\/[^/]*$/,'');
@@ -46,9 +51,9 @@ function autoscale() {
     let screenWidth = window.innerWidth;
     let screenHeight = window.innerHeight;
 
-    if (usesColorControls || usesNumberControls) {
-        document.body.classList.add(usesColorControls ? 'kbd-colors' : 'kbd-numbers');
-        const controls = document.getElementById(usesColorControls ? 'color-controls' : 'left-keys');
+    if (answerPanel) {
+        document.body.dataset.answerControls = answerPanel;
+        const controls = document.getElementById(answerPanel);
         const controlsHeight = controls.offsetHeight;
         document.body.style.setProperty('--answer-controls-height', `${controlsHeight}px`);
         screenWidth -= 8;
@@ -140,8 +145,8 @@ function setListeners() {
         }
     });
 
-    if (usesColorControls || usesNumberControls) {
-        const targets = usesColorControls ? colorStackTargets : canvasButtonTargets;
+    if (answerPanel) {
+        const targets = gameId === 'stack' ? colorStackTargets : canvasButtonTargets;
         display.addEventListener('click', event => {
             const bounds = display.getBoundingClientRect();
             const x = (event.clientX - bounds.left) / bounds.width;

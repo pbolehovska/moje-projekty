@@ -87,7 +87,7 @@ function handleTouchEnd(e) {
 }
 
 export function initKbdListeners() {
-    document.querySelectorAll('#color-controls button').forEach(button => {
+    document.querySelectorAll('.choice-keypad button').forEach(button => {
         button.addEventListener('click', () => {
             handleKey(true, button.dataset.key);
             handleKey(false, button.dataset.key);

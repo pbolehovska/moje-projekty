@@ -7,7 +7,7 @@
 'use strict';
 const games=[
  {id:'arithmetic',name:'Aritmetika',original:'Arithmetics',kind:'math',icon:'+',desc:'Vyřeš padající příklady a zadej výsledek.'},
- {id:'operators',name:'Operátory',original:'Operators',kind:'math',icon:'±',desc:'Vyber chybějící matematické znaménko. Šipky nebo 2, 4, 6, 8.'},
+ {id:'operators',name:'Operátory',original:'Operators',kind:'math',icon:'±',desc:'Klepni na chybějící matematické znaménko.'},
  {id:'pyramid',name:'Matematická pyramida',original:'Pyramid Math',kind:'math',icon:'△',desc:'Zapamatuj si mezivýsledky a zadej konečný výsledek.'},
  {id:'sequence',name:'Opakování čísel',original:'Sequence Memory',kind:'memory',icon:'123',desc:'Zapamatuj si a zopakuj posloupnost číslic.'},
  {id:'digits',name:'Počítání číslic',original:'Digit Count',kind:'memory',icon:'#',desc:'Sleduj zobrazené číslice a odpověz na otázku.'},
@@ -47,7 +47,7 @@ function play(g){
   current=g;
   root.className='game';
   const numericGames=['colors','ascending','sequence','digits','elevator','color-memory','arithmetic','pyramid','color-math'];
-  const controls=g.id==='stack'?' Klepni na chybějící barvu.':numericGames.includes(g.id)?' Použij číslice pod hrou.':' L = levé tlačítko, R = pravé, OK = potvrzení.';
+  const controls=g.id==='stack'?' Klepni na chybějící barvu.':numericGames.includes(g.id)?' Použij číslice pod hrou.':'';
   root.innerHTML=`<div class="top"><button id="back">‹ Výběr</button><h2>${g.name}</h2><div class="actions"><button id="retry">↻ Znovu</button><button id="full">⛶ Celá obrazovka</button></div></div><iframe title="${g.name} – originální hra" id="frame" allow="autoplay; fullscreen" allowfullscreen></iframe><p class="note">${esc(g.desc)}${controls} Obrazovky hry jsou původní.</p>`;
   const frame=$('frame');
   const link=new URL('run.html',location.href);
@@ -55,7 +55,7 @@ function play(g){
   link.searchParams.set('mobile','1');
   link.searchParams.set('fractionScale','1');
   link.searchParams.set('schoolRound','1');
-  link.searchParams.set('v','9');
+  link.searchParams.set('v','10');
   frame.src=link.href;
   $('back').onclick=returnToMenu;
   $('retry').onclick=()=>{frame.src=link.href};
