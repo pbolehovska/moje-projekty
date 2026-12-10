@@ -16,7 +16,10 @@ import midiBridgeNatives from "../libjs/libmidibridge.js";
 const evtQueue = new EventQueue();
 const sp = new URLSearchParams(location.search);
 const usesColorControls = sp.get('app') === 'brain-school-v1-stack';
-const numberControlGames = ['colors', 'ascending', 'sequence', 'digits', 'elevator', 'color-memory'];
+const numberControlGames = [
+    'colors', 'ascending', 'sequence', 'digits', 'elevator', 'color-memory',
+    'arithmetic', 'pyramid', 'color-math',
+];
 const usesNumberControls = numberControlGames.some(game => sp.get('app') === `brain-school-v1-${game}`);
 const schoolRound = sp.get('schoolRound') === '1' && window.parent !== window;
 

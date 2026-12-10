@@ -46,7 +46,7 @@ function play(g){
   if(!g){home();return;}
   current=g;
   root.className='game';
-  const numericGames=['colors','ascending','sequence','digits','elevator','color-memory'];
+  const numericGames=['colors','ascending','sequence','digits','elevator','color-memory','arithmetic','pyramid','color-math'];
   const controls=g.id==='stack'?' Klepni na chybějící barvu.':numericGames.includes(g.id)?' Použij číslice pod hrou.':' L = levé tlačítko, R = pravé, OK = potvrzení.';
   root.innerHTML=`<div class="top"><button id="back">‹ Výběr</button><h2>${g.name}</h2><div class="actions"><button id="retry">↻ Znovu</button><button id="full">⛶ Celá obrazovka</button></div></div><iframe title="${g.name} – originální hra" id="frame" allow="autoplay; fullscreen" allowfullscreen></iframe><p class="note">${esc(g.desc)}${controls} Obrazovky hry jsou původní.</p>`;
   const frame=$('frame');
@@ -55,7 +55,7 @@ function play(g){
   link.searchParams.set('mobile','1');
   link.searchParams.set('fractionScale','1');
   link.searchParams.set('schoolRound','1');
-  link.searchParams.set('v','8');
+  link.searchParams.set('v','9');
   frame.src=link.href;
   $('back').onclick=returnToMenu;
   $('retry').onclick=()=>{frame.src=link.href};
