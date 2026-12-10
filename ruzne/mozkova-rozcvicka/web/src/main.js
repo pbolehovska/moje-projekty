@@ -16,7 +16,8 @@ import midiBridgeNatives from "../libjs/libmidibridge.js";
 const evtQueue = new EventQueue();
 const sp = new URLSearchParams(location.search);
 const usesColorControls = sp.get('app') === 'brain-school-v1-stack';
-const usesNumberControls = ['brain-school-v1-colors', 'brain-school-v1-ascending'].includes(sp.get('app'));
+const numberControlGames = ['colors', 'ascending', 'sequence', 'digits', 'elevator', 'color-memory'];
+const usesNumberControls = numberControlGames.some(game => sp.get('app') === `brain-school-v1-${game}`);
 const schoolRound = sp.get('schoolRound') === '1' && window.parent !== window;
 
 const cheerpjWebRoot = '/app'+location.pathname.replace(/\/[^/]*$/,'');
