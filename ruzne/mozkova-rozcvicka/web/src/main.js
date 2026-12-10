@@ -70,14 +70,23 @@ function autoscale() {
     display.style.zoom = scale;
 }
 
-function setListeners() {
-    let mouseDown = false;
-    let noMouse = false;
+// Hit areas follow the original Colour Stack screen, independently of canvas zoom.
+const colorStackTargets = [
+    {key: 'F1', left: 0, right: .29, top: .92, bottom: 1},
+    {key: 'F2', left: .71, right: 1, top: .92, bottom: 1},
+    {key: 'ArrowLeft', left: .32, right: .44, top: .78, bottom: .88},
+    {key: 'ArrowRight', left: .56, right: .68, top: .78, bottom: .88},
+    {key: 'ArrowUp', left: .44, right: .56, top: .74, bottom: .82},
+    {key: 'ArrowDown', left: .44, right: .56, top: .82, bottom: .92},
+];
 
-    setKbdHandler((isDown, key) => {
+function setListeners() {
+    function sendKey(isDown, key) {
         const symbol = key.startsWith('Digit') ? key.charCodeAt(5) : 0;
         keyRepeatManager.post(isDown, key, {symbol, ctrlKey: false, shiftKey: false});
-    });
+    }
+
+    setKbdHandler(sendKey);
 
     function handleKeyEvent(e) {
         const isDown = e.type === 'keydown';
@@ -110,6 +119,45 @@ function setListeners() {
             });
         }
     });
+
+    if (usesColorControls) {
+        display.addEventListener('click', event => {
+            const bounds = display.getBoundingClientRect();
+            const x = (event.clientX - bounds.left) / bounds.width;
+            const y = (event.clientY - bounds.top) / bounds.height;
+            const target = colorStackTargets.find(({left, right, top, bottom}) =>
+                x >= left && x < right && y >= top && y < bottom
+            );
+            if (target) {
+                sendKey(true, target.key);
+                sendKey(false, target.key);
+            }
+        });
+    } else {
+        setPointerListeners();
+    }
+
+    document.addEventListener('mousedown', e => {
+        console.log('refocus');
+        setTimeout(() => display.focus(), 20);
+        ;
+    });
+
+    display.addEventListener('blur', e => {
+        console.log('refocus');
+        // it doesn't work without any timeout
+        setTimeout(() => display.focus(), 10);
+        ;
+    });
+
+    window.addEventListener('resize', autoscale);
+
+    initKbdListeners();
+}
+
+function setPointerListeners() {
+    let mouseDown = false;
+    let noMouse = false;
 
     display.addEventListener('mousedown', async e => {
         display.focus();
@@ -191,23 +239,6 @@ function setListeners() {
 
         e.preventDefault();
     });
-
-    document.addEventListener('mousedown', e => {
-        console.log('refocus');
-        setTimeout(() => display.focus(), 20);
-        ;
-    });
-
-    display.addEventListener('blur', e => {
-        console.log('refocus');
-        // it doesn't work without any timeout
-        setTimeout(() => display.focus(), 10);
-        ;
-    });
-
-    window.addEventListener('resize', autoscale);
-
-    initKbdListeners();
 }
 
 function setFaviconFromBuffer(arrayBuffer) {
