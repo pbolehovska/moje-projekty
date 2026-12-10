@@ -1,0 +1,12 @@
+MOZKOVÁ ROZCVIČKA — zkušební školní web
+
+1. Rozbalte ZIP. Na webový server nahrajte celý obsah složky web/ (včetně podsložek), nikoli jen index.html. Složka zdroje/ slouží k archivaci zdrojů, na web ji nahrávat nemusíte.
+2. Otevřete adresu index.html přes HTTPS. Server musí podporovat HTTP Range požadavky. Internet je nutný pro načtení CheerpJ z CDN Leaning Technologies. Při prvním spuštění může načítání trvat déle.
+3. TŘÍDA: vyberte disciplínu nebo náhodný výběr. Hru ovládejte dotykovými tlačítky; L/R odpovídají softwarovým tlačítkům původního mobilu. Zpět a Znovu jsou v horní liště.
+4. ŽÁK: vyberte disciplínu nebo náhodný výběr. Zkontrolujte adresu školy a zobrazte QR. Žák otevře odkaz a zvolí Spustit hru. U náhodného výběru losuje každý žák zvlášť.
+
+STAV OVĚŘENÍ
+Školní rozhraní: test 12 přímých voleb, náhodného výběru, obou QR odkazů a mobilního rozložení v Chromium s náhradou samotného emulátoru. Skutečné hraní v prohlížeči zatím neověřeno: v testovacím prostředí není dostupné CDN CheerpJ. Grafika a text uvnitř hry jsou původní (anglické). Upraven je pouze startovací kód DCHead, jenž vybírá původní tréninkovou disciplínu, jazyk a přeskočí úvodní volbu zvuku. Ostatní položky JAR jsou bitově shodné s dodaným souborem BRAINJUCE-4.jar (1.2.12). Výsledky kola zobrazuje původní hra; ostatní původní obrazovky mohou být dosažitelné z jejího menu. Návrat do školní nabídky horním tlačítkem Výběr.
+
+LICENCE
+FreeJ2ME-web: dodaný zdrojový archiv a licence GPL jsou přiloženy. Upravené webové JS a HTML jsou přímo ve web/. Patch.java dokumentuje změnu startu hry. Brain Juice je původní proprietární hra Digital Chocolate dodaná uživatelkou; před zveřejněním na školním webu ověřte oprávnění k jejímu sdílení a aktuální licenční podmínky CheerpJ pro zamýšlený způsob použití.
