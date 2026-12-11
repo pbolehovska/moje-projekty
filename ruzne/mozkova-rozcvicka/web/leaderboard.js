@@ -140,5 +140,5 @@ const SchoolLeaderboard = (() => {
         return [...previous.filter(entry => entry !== existing), result].sort(compare).slice(0, 5);
     }
 
-    return {newSecret, secretPattern, nickname, publish, subscribe, topFive};
+    return {newSecret, secretPattern, nickname, validScore, compare, publish, subscribe, topFive};
 })();

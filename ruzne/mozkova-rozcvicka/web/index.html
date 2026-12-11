@@ -22,11 +22,16 @@
 .result-status{min-height:1.5em}
 .nickname-form{text-align:left}
 .nickname-form .start{display:block;width:100%;margin-top:14px}
+.local-results{max-width:740px;margin:0 auto}
+.local-results select{display:block;width:100%;margin:8px 0 16px;padding:10px;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px}
+.local-results button,.board-results-link{padding:8px 14px}
+.board-results-link{margin-top:12px}
+.local-save{margin:18px 0}
 .qr-card{max-width:560px;margin:0 auto}
 .qr-link{display:block;width:fit-content;max-width:100%;margin:auto}
 .board-option{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;min-height:44px;cursor:pointer}
 .board-option input{display:inline-block;width:20px;min-height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
-</style><script src="qr.js"></script><script src="leaderboard.js?v=2"></script></head><body><main id="root"></main>
+</style><script src="qr.js"></script><script src="leaderboard.js?v=3"></script><script src="board-results.js?v=1"></script></head><body><main id="root"></main>
 <script>
 'use strict';
 const games=[
@@ -52,7 +57,12 @@ let board=null;
 const $=id=>document.getElementById(id); const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function footer(){return '<footer class="footer">Původní herní kód Brain Juice (Digital Chocolate), webové prostředí FreeJ2ME-web + CheerpJ. Zkušební školní sestavení; vnitřní obrazovky jsou původní a anglické. Bez registrace v naší školní stránce. <a href="LICENSE-FreeJ2ME.txt">Licence emulátoru</a>.</footer>'}
 function home(){root.className='';current=null;root.innerHTML=`<header><div class="brand" aria-hidden="true">🧠</div><div><div class="eyebrow">Školní rozcvička · 12 disciplín</div><h1>Mozková rozcvička</h1></div></header><div class="modebar" ${isStudent?'hidden':''}><button class="mode" id="class" aria-pressed="${mode==='class'}"><span>▣</span><div>TŘÍDA<small>Hraní na interaktivní tabuli</small></div></button><button class="mode" id="student" aria-pressed="${mode==='share'}"><span>▦</span><div>ŽÁK<small>QR kód pro mobilní telefony</small></div></button></div><p class="muted">${mode==='share'?'Vyber disciplínu a zobraz QR kód na tabuli.':'Vyber libovolnou disciplínu nebo si jednu vylosuj.'}</p><button id="random" class="primary random">🎲 Náhodná disciplína</button>${[['attention','Postřeh'],['memory','Paměť'],['math','Matematika']].map(([key,title])=>`<h2 class="section-title ${key}"><span></span>${title}</h2><div class="cards">${games.filter(g=>g.kind===key).map(g=>`<button class="tile ${key}" data-game="${g.id}"><span class="symbol" aria-hidden="true">${g.icon}</span><span>${g.name}</span><span class="arrow">›</span></button>`).join('')}</div>`).join('')}${footer()}`;
- $('class').onclick=()=>{mode='class';home()};$('student').onclick=()=>{mode='share';home()};$('random').onclick=()=>select('random');root.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>select(b.dataset.game));}
+ $('class').onclick=()=>{mode='class';home()};$('student').onclick=()=>{mode='share';home()};$('random').onclick=()=>select('random');root.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>select(b.dataset.game));
+ if(!isStudent&&mode==='class'){
+   $('random').insertAdjacentHTML('beforebegin','<button id="board-results" class="board-results-link">Pořadí na tabuli</button>');
+   $('board-results').onclick=showBoardResults;
+ }
+}
 function select(id){
   if(mode==='share'){selected=id;showQR();}
   else if(id==='random'){showRandomWheel();}
@@ -99,13 +109,83 @@ function returnToMenu(){
 function showResult(correct,total,score){
   const game=current?.id;
   const submit=studentNickname&&(roomGame==='random'||roomGame===game)&&game;
+  const canSave=!isStudent&&mode==='class'&&game;
+  const result={game,correct,total,score:Number.isFinite(score)?score:null};
   current=null;
   root.className='';
   const scoreLine=Number.isFinite(score)?`<p>Skóre: <strong>${score.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})} BW</strong></p>`:'';
-  root.innerHTML=`<section class="panel student-intro center" aria-labelledby="round-result"><h1 id="round-result">Výsledek</h1><p>Správné odpovědi: <strong>${correct} / ${total}</strong></p>${scoreLine}${submit?'<p id="result-status" class="muted result-status" role="status"></p><p><button id="result-retry" hidden>Zkusit odeslat znovu</button></p>':''}<button id="result-ok" class="primary start">OK</button></section>`;
+  root.innerHTML=`<section class="panel student-intro center" aria-labelledby="round-result"><h1 id="round-result">Výsledek</h1><p>Správné odpovědi: <strong>${correct} / ${total}</strong></p>${scoreLine}${submit?'<p id="result-status" class="muted result-status" role="status"></p><p><button id="result-retry" hidden>Zkusit odeslat znovu</button></p>':''}${canSave?'<form id="board-save" class="nickname-form local-save"><label for="board-player">Jméno nebo přezdívka</label><input id="board-player" name="player" maxlength="24" required autocomplete="off"><button type="submit" class="primary start">Uložit do pořadí</button></form><p id="board-save-status" class="muted" role="status"></p>':''}<button id="result-ok" class="primary start">OK</button></section>`;
   $('result-ok').onclick=returnToMenu;
   $('result-ok').focus();
-  if(submit)submitResult({game,nickname:studentNickname,correct,total,score:Number.isFinite(score)?score:null});
+  if(submit)submitResult({...result,nickname:studentNickname});
+  if(canSave){
+    const form=$('board-save');
+    const input=$('board-player');
+    input.oninput=()=>input.setCustomValidity('');
+    form.onsubmit=event=>{
+      event.preventDefault();
+      const nickname=SchoolLeaderboard.nickname(input.value);
+      if(!nickname||nickname.length>24){
+        input.setCustomValidity('Zadej jméno nebo přezdívku o délce 1 až 24 znaků.');
+        input.reportValidity();
+        return;
+      }
+      try{
+        BoardResults.save([{...result,nickname}],byId);
+        form.hidden=true;
+        $('board-save-status').textContent='Pořadí na tabuli bylo aktualizováno.';
+        $('result-ok').focus();
+      }catch{
+        $('board-save-status').textContent='Výsledek se v tomto prohlížeči nepodařilo uložit.';
+      }
+    };
+  }
+}
+function showBoardResults(){
+  root.className='';
+  root.innerHTML=`<div class="top"><button id="back">‹ Výběr</button></div><section class="panel local-results"><h1>Pořadí na tabuli</h1><p class="muted">Nejlepší pokus každého žáka v této disciplíně. Výsledky jsou uložené v tomto prohlížeči.</p><label for="board-game">Disciplína</label><select id="board-game">${games.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select><div id="local-rankings" aria-live="polite"></div><p class="actions"><button id="export-board">Stáhnout zálohu</button><button id="import-board">Načíst zálohu</button></p><input id="board-file" type="file" accept=".json,application/json" hidden><p id="backup-status" class="muted" role="status"></p></section>`;
+  $('back').onclick=home;
+  $('board-game').onchange=renderBoardResults;
+  $('export-board').onclick=()=>{
+    try{
+      const data=BoardResults.exportData(BoardResults.read(byId));
+      const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+      const link=document.createElement('a');
+      link.href=url;
+      link.download='mozkova-rozcvicka-poradi.json';
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }catch{
+      $('backup-status').textContent='Zálohu se nepodařilo stáhnout.';
+    }
+  };
+  $('import-board').onclick=()=>$('board-file').click();
+  $('board-file').onchange=async event=>{
+    const input=event.currentTarget;
+    const [file]=input.files;
+    if(!file)return;
+    try{
+      BoardResults.save(BoardResults.parse(await file.text(),byId),byId);
+      if(!input.isConnected)return;
+      $('backup-status').textContent='Záloha je načtená. U každého žáka zůstal nejlepší pokus.';
+      renderBoardResults();
+    }catch{
+      if(input.isConnected)$('backup-status').textContent='Tuto zálohu se nepodařilo načíst.';
+    }finally{
+      input.value='';
+    }
+  };
+  renderBoardResults();
+}
+function renderBoardResults(){
+  const out=$('local-rankings');
+  try{
+    const game=$('board-game').value;
+    const rows=BoardResults.read(byId).filter(result=>result.game===game).sort(SchoolLeaderboard.compare);
+    out.innerHTML=rankingList(rows);
+  }catch{
+    out.textContent='Výsledky v tomto prohlížeči se nepodařilo načíst.';
+  }
 }
 function submitResult(result){
   const status=$('result-status');
@@ -208,20 +288,24 @@ function renderRankings(session){
   const featured=session.game==='random'?games.filter(g=>session.rankings.has(g.id)):[byId(session.game)];
   $('rankings').innerHTML=featured.map(g=>{
     const rows=session.rankings.get(g.id)||[];
-    const items=rows.map(({nickname,score,correct,total})=>{
-      const value=score===null?`${correct} / ${total}`:`${score.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})} BW`;
-      return `<li><div class="ranking-row"><span>${esc(nickname)}</span><strong class="ranking-score">${value}</strong></div></li>`;
-    }).join('');
     const title=session.game==='random'?`<h3>${esc(g.name)}</h3>`:'';
-    return `<section>${title}${items?`<ol class="ranking-list">${items}</ol>`:'<p class="muted">Zatím žádný výsledek.</p>'}</section>`;
+    return `<section>${title}${rankingList(rows)}</section>`;
   }).join('')||'<p class="muted">Po dohrání se zobrazí samostatné pořadí pro každou vylosovanou disciplínu.</p>';
+}
+function rankingList(rows){
+  if(!rows.length)return '<p class="muted">Zatím žádný výsledek.</p>';
+  const items=rows.map(({nickname,score,correct,total})=>{
+    const value=score===null?`${correct} / ${total}`:`${score.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})} BW`;
+    return `<li><div class="ranking-row"><span>${esc(nickname)}</span><strong class="ranking-score">${value}</strong></div></li>`;
+  }).join('');
+  return `<ol class="ranking-list">${items}</ol>`;
 }
 function renderQR(){
   const url=new URL(location.pathname,location.origin);
   url.hash=board?'room='+board.secret:'';
   url.searchParams.set('mode','student');
   url.searchParams.set('game',selected);
-  url.searchParams.set('v','14');
+  url.searchParams.set('v','15');
   const out=$('qr-result');
   try{
     const qr=new QRLib(-1,1);
