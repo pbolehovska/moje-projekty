@@ -19,7 +19,7 @@ const BoardResults = (() => {
     function merge(existing, incoming) {
         const records = new Map();
         for (const result of [...existing, ...incoming]) {
-            const key = `${result.game}:${result.nickname.toLocaleLowerCase('cs-CZ')}`;
+            const key = resultKey(result);
             const previous = records.get(key);
             if (!previous || SchoolLeaderboard.compare(result, previous) < 0) {
                 const {game, nickname, correct, total, score} = result;
@@ -27,6 +27,10 @@ const BoardResults = (() => {
             }
         }
         return [...records.values()];
+    }
+
+    function resultKey(result) {
+        return `${result.game}:${result.nickname.toLocaleLowerCase('cs-CZ')}`;
     }
 
     function read(validGame) {
@@ -40,5 +44,15 @@ const BoardResults = (() => {
         return merged;
     }
 
-    return {read, save, parse, exportData};
+    function remove(result, validGame) {
+        const key = resultKey(result);
+        const records = read(validGame);
+        const index = records.findIndex(entry => resultKey(entry) === key);
+        if (index < 0) return null;
+        const [removed] = records.splice(index, 1);
+        localStorage.setItem(storageKey, exportData(records));
+        return removed;
+    }
+
+    return {read, save, remove, parse, exportData};
 })();

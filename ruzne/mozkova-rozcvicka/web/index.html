@@ -25,13 +25,15 @@
 .local-results{max-width:740px;margin:0 auto}
 .local-results select{display:block;width:100%;margin:8px 0 16px;padding:10px;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px}
 .local-results button,.board-results-link{padding:8px 14px}
+.ranking-row .remove-result{min-height:36px;padding:4px 9px;font-size:14px;color:#8d2b2b;white-space:nowrap}
+.ranking-row .ranking-score{margin-left:auto}
 .board-results-link{margin-top:12px}
 .local-save{margin:18px 0}
 .qr-card{max-width:560px;margin:0 auto}
 .qr-link{display:block;width:fit-content;max-width:100%;margin:auto}
 .board-option{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;min-height:44px;cursor:pointer}
 .board-option input{display:inline-block;width:20px;min-height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
-</style><script src="qr.js"></script><script src="leaderboard.js?v=3"></script><script src="board-results.js?v=1"></script></head><body><main id="root"></main>
+</style><script src="qr.js"></script><script src="leaderboard.js?v=3"></script><script src="board-results.js?v=2"></script></head><body><main id="root"></main>
 <script>
 'use strict';
 const games=[
@@ -143,7 +145,7 @@ function showResult(correct,total,score){
 }
 function showBoardResults(){
   root.className='';
-  root.innerHTML=`<div class="top"><button id="back">‹ Výběr</button></div><section class="panel local-results"><h1>Pořadí na tabuli</h1><p class="muted">Nejlepší pokus každého žáka v této disciplíně. Výsledky jsou uložené v tomto prohlížeči.</p><label for="board-game">Disciplína</label><select id="board-game">${games.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select><div id="local-rankings" aria-live="polite"></div><p class="actions"><button id="export-board">Stáhnout zálohu</button><button id="import-board">Načíst zálohu</button></p><input id="board-file" type="file" accept=".json,application/json" hidden><p id="backup-status" class="muted" role="status"></p></section>`;
+  root.innerHTML=`<div class="top"><button id="back">‹ Výběr</button></div><section class="panel local-results"><h1>Pořadí na tabuli</h1><p class="muted">Nejlepší pokus každého žáka v této disciplíně. Výsledky jsou uložené v tomto prohlížeči.</p><label for="board-game">Disciplína</label><select id="board-game">${games.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select><div id="local-rankings" aria-live="polite"></div><p id="remove-status" class="muted" role="status"></p><button id="undo-remove" hidden>Vrátit smazání</button><p class="actions"><button id="export-board">Stáhnout zálohu</button><button id="import-board">Načíst zálohu</button></p><input id="board-file" type="file" accept=".json,application/json" hidden><p id="backup-status" class="muted" role="status"></p></section>`;
   $('back').onclick=home;
   $('board-game').onchange=renderBoardResults;
   $('export-board').onclick=()=>{
@@ -182,9 +184,39 @@ function renderBoardResults(){
   try{
     const game=$('board-game').value;
     const rows=BoardResults.read(byId).filter(result=>result.game===game).sort(SchoolLeaderboard.compare);
-    out.innerHTML=rankingList(rows);
+    out.innerHTML=rankingList(rows,true);
+    out.onclick=event=>{
+      const button=event.target.closest('button[data-remove]');
+      if(button)removeBoardResult(rows[Number(button.dataset.remove)]);
+    };
   }catch{
     out.textContent='Výsledky v tomto prohlížeči se nepodařilo načíst.';
+  }
+}
+function removeBoardResult(result){
+  if(!result)return;
+  const status=$('remove-status');
+  const undo=$('undo-remove');
+  try{
+    const removed=BoardResults.remove(result,byId);
+    renderBoardResults();
+    if(!removed)return;
+    status.textContent=`Smazáno: ${removed.nickname} (${byId(removed.game).name}).`;
+    undo.onclick=()=>{
+      try{
+        BoardResults.save([removed],byId);
+        status.textContent='Výsledek byl vrácen do pořadí.';
+        undo.hidden=true;
+        renderBoardResults();
+        $('board-game').focus();
+      }catch{
+        status.textContent='Výsledek se nepodařilo vrátit.';
+      }
+    };
+    undo.hidden=false;
+    undo.focus();
+  }catch{
+    status.textContent='Výsledek se nepodařilo smazat.';
   }
 }
 function submitResult(result){
@@ -292,11 +324,12 @@ function renderRankings(session){
     return `<section>${title}${rankingList(rows)}</section>`;
   }).join('')||'<p class="muted">Po dohrání se zobrazí samostatné pořadí pro každou vylosovanou disciplínu.</p>';
 }
-function rankingList(rows){
+function rankingList(rows, removable=false){
   if(!rows.length)return '<p class="muted">Zatím žádný výsledek.</p>';
-  const items=rows.map(({nickname,score,correct,total})=>{
+  const items=rows.map(({nickname,score,correct,total},index)=>{
     const value=score===null?`${correct} / ${total}`:`${score.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})} BW`;
-    return `<li><div class="ranking-row"><span>${esc(nickname)}</span><strong class="ranking-score">${value}</strong></div></li>`;
+    const remove=removable?`<button type="button" class="remove-result" data-remove="${index}" aria-label="Smazat výsledek: ${esc(nickname)}">Smazat</button>`:'';
+    return `<li><div class="ranking-row"><span>${esc(nickname)}</span><strong class="ranking-score">${value}</strong>${remove}</div></li>`;
   }).join('');
   return `<ol class="ranking-list">${items}</ol>`;
 }
@@ -305,7 +338,7 @@ function renderQR(){
   url.hash=board?'room='+board.secret:'';
   url.searchParams.set('mode','student');
   url.searchParams.set('game',selected);
-  url.searchParams.set('v','15');
+  url.searchParams.set('v','16');
   const out=$('qr-result');
   try{
     const qr=new QRLib(-1,1);
