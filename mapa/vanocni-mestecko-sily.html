@@ -699,26 +699,24 @@ $('mapPin2').onclick=()=>{if(teacherMode||(phase1===2&&phase2<2))$('station2Intr
 const palette=[{name:'Žlutá',hex:'#ffcf56'},{name:'Červená',hex:'#ff6467'},{name:'Modrá',hex:'#66aaff'}];
 const requiredLengths=[4,5,6,7];
 
-function easyPieces(reserve){
+function chainSet(reserve){
  const pieces=[];
- for(let color=0;color<3;color++){
-  [1,2,2,3,3,3].forEach((len,i)=>{
-   const rate=[600,450,650,400,500,600][i];
-   pieces.push({id:pieces.length,color,len,grams:Math.floor(len*rate*reserve/1100)*100});
-  });
- }
+ const weights=[[700,800,1300,1200,1500],[700,1000,1100,1200,2000],[500,1000,1500,1200,2000]];
+ weights.forEach((row,color)=>[1,2,2,3,3].forEach((len,i)=>{
+  pieces.push({id:pieces.length,color,len,grams:Math.round(row[i]*reserve/11)});
+ }));
  return pieces;
 }
-const basePieces=easyPieces(11);
+const basePieces=chainSet(11);
 function generateLoad(previous){
  let worker,star;do{worker=rand(55,95)}while(previous&&worker===previous.worker);do{star=rand(2,7)}while(previous&&star===previous.star);
- return {version:6,worker,star,reserve:11,pieces:easyPieces(11)};
+ return {version:7,worker,star,reserve:11,pieces:chainSet(11)};
 }
-if(phase2===1&&[4,5].includes(station2Load?.version)){
- station2Load={...station2Load,version:6,pieces:easyPieces(station2Load.reserve)};
+if(phase2===1&&[4,5,6].includes(station2Load?.version)){
+ station2Load={...station2Load,version:7,pieces:chainSet(station2Load.reserve)};
  store();
 }
-if(phase2===1&&station2Load?.version!==6){phase2=0;chosenPlatform=null;station2Load=null;store()}
+if(phase2===1&&station2Load?.version!==7){phase2=0;chosenPlatform=null;station2Load=null;store()}
 let chainPieces=station2Load?.pieces||basePieces;
 let assignments=Array.from({length:4},()=>[]),selectedTier=0,chainDone=false;
 function clearChainState(){assignments=Array.from({length:4},()=>[]);selectedTier=0;chainDone=false;}
