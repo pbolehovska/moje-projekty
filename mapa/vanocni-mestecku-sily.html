@@ -692,31 +692,48 @@ const baseLoad=()=>station2Load.worker+station2Load.star;
 const fullLoad=()=>baseLoad()+station2Load.reserve;
 function platformFits(c){return [c.h>=platformTreeHeight,c.n>=fullLoad()*10,(c.mass+fullLoad())*10<=townPavement]}
 function makePlatforms(){const limit=Math.floor((townPavement/10-fullLoad())/100)*100;return shuffle([[1,1,1],[0,1,1],[1,0,1],[1,1,0],[0,0,1],[0,1,0],[1,0,0],[0,0,0]]).map((p,i)=>({i,h:platformTreeHeight+(p[0]?rand(0,3):-rand(1,3)),n:fullLoad()*10-(p[1]?0:rand(1,12)*10),mass:limit+(p[2]?-rand(0,24)*100:rand(1,12)*100)}))}
-function newPlatform(regenerate=true){if(!townPavement){townPavement=task?.pavement||80000;store()}platformLocked=false;if(regenerate||!platformTask||!station2Load){station2Load=generateLoad(station2Load);chainPieces=station2Load.pieces;clearChainState();platformTask=makePlatforms();}$('workerMass').textContent=station2Load.worker+' kg';$('starMass').textContent=station2Load.star+' kg';$('chainReserve').textContent=station2Load.reserve+' kg';$('platformHeight').textContent=platformTreeHeight+' m';$('platformPavement').textContent=townPavement.toLocaleString('cs-CZ')+' N';$('platformFeedback').hidden=true;$('platforms').replaceChildren();platformTask.forEach(c=>{const b=document.createElement('button');b.className='crane';b.innerHTML=`<div class="pic">${platformGraphic(c,c.i)}</div><div class="specs"><div class="spec" data-spec="0"><span>Výška zdvihu</span><b>${c.h} m</b></div><div class="spec" data-spec="1"><span>Nosnost</span><b>${c.n} N</b></div><div class="spec" data-spec="2"><span>Hmotnost</span><b>${c.mass.toLocaleString('cs-CZ')} kg</b></div><span class="choose">Vybrat P${c.i+1}</span></div>`;b.onclick=()=>choosePlatform(c,b);const slot=document.createElement('div');slot.className='crane-slot';const toggle=document.createElement('button');toggle.type='button';toggle.className='eliminate';toggle.textContent='P'+(c.i+1);toggle.setAttribute('aria-pressed','false');toggle.setAttribute('aria-label','Vyřadit plošinu P'+(c.i+1));toggle.title='Vyřadit / vrátit plošinu';toggle.onclick=()=>{if(platformLocked)return;const excluded=slot.classList.toggle('excluded');toggle.setAttribute('aria-pressed',String(excluded));toggle.setAttribute('aria-label',(excluded?'Vrátit':'Vyřadit')+' plošinu P'+(c.i+1));b.disabled=excluded;b.querySelector('.choose').textContent=excluded?'Vyřazena':'Vybrat P'+(c.i+1)};slot.append(b,toggle);$('platforms').append(slot)})}
-function choosePlatform(c,b){if(platformLocked||b.disabled)return;platformLocked=true;const checks=platformFits(c),ok=checks.every(Boolean);for(const x of $('platforms').querySelectorAll('button')){x.disabled=true;if(x.classList.contains('crane')&&x!==b)x.classList.add('faded')}b.classList.add(ok?'correct':'wrong');checks.forEach((v,i)=>b.querySelector(`[data-spec="${i}"]`).classList.add(v?'pass':'fail'));const f=$('platformFeedback');f.hidden=false;f.className='feedback '+(ok?'good':'bad');f.innerHTML=`<h3>${ok?'✓ Správně!':'Plošina nevyhovuje.'}</h3><p class="reason ${checks[0]?'good':''}">${checks[0]?'✓':'✕'} Výška: ${c.h} m / ${platformTreeHeight} m</p><p class="reason ${checks[1]?'good':''}">${checks[1]?'✓':'✕'} Nosnost: ${c.n} N / (${station2Load.worker} + ${station2Load.star} + ${station2Load.reserve}) × 10 = ${fullLoad()*10} N</p><p class="reason ${checks[2]?'good':''}">${checks[2]?'✓':'✕'} Dlažba: (${c.mass} + ${fullLoad()}) × 10 = ${(c.mass+fullLoad())*10} N; limit ${townPavement} N.</p><button id="platformNext" class="btn primary block">${ok?'Ozdobit strom':'Nová nabídka'}</button>`;if(ok){chosenPlatform=c;phase2=1;store();updateResetButton()}$('platformNext').onclick=()=>{if(ok){clearChainState();renderChains();show('chainScreen')}else{newPlatform();window.scrollTo(0,0)}};f.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function newPlatform(regenerate=true){if(!townPavement){townPavement=task?.pavement||80000;store()}platformLocked=false;if(regenerate||!platformTask||!station2Load){station2Load=generateLoad(station2Load);chainPieces=station2Load.pieces;clearChainState();platformTask=makePlatforms();if(!platformTask.some(c=>hasChainSolution(station2Load,c))){const load=fullLoad();platformTask[0]={i:0,h:platformTreeHeight,n:load*10,mass:Math.floor((townPavement/10-load)/100)*100}}}$('workerMass').textContent=station2Load.worker+' kg';$('starMass').textContent=station2Load.star+' kg';$('chainReserve').textContent=station2Load.reserve+' kg';$('platformHeight').textContent=platformTreeHeight+' m';$('platformPavement').textContent=townPavement.toLocaleString('cs-CZ')+' N';$('platformFeedback').hidden=true;$('platforms').replaceChildren();platformTask.forEach(c=>{const b=document.createElement('button');b.className='crane';b.innerHTML=`<div class="pic">${platformGraphic(c,c.i)}</div><div class="specs"><div class="spec" data-spec="0"><span>Výška zdvihu</span><b>${c.h} m</b></div><div class="spec" data-spec="1"><span>Nosnost</span><b>${c.n} N</b></div><div class="spec" data-spec="2"><span>Hmotnost</span><b>${c.mass.toLocaleString('cs-CZ')} kg</b></div><span class="choose">Vybrat P${c.i+1}</span></div>`;b.onclick=()=>choosePlatform(c,b);const slot=document.createElement('div');slot.className='crane-slot';const toggle=document.createElement('button');toggle.type='button';toggle.className='eliminate';toggle.textContent='P'+(c.i+1);toggle.setAttribute('aria-pressed','false');toggle.setAttribute('aria-label','Vyřadit plošinu P'+(c.i+1));toggle.title='Vyřadit / vrátit plošinu';toggle.onclick=()=>{if(platformLocked)return;const excluded=slot.classList.toggle('excluded');toggle.setAttribute('aria-pressed',String(excluded));toggle.setAttribute('aria-label',(excluded?'Vrátit':'Vyřadit')+' plošinu P'+(c.i+1));b.disabled=excluded;b.querySelector('.choose').textContent=excluded?'Vyřazena':'Vybrat P'+(c.i+1)};slot.append(b,toggle);$('platforms').append(slot)})}
+function choosePlatform(c,b){if(platformLocked||b.disabled)return;platformLocked=true;const checks=platformFits(c),ok=checks.every(Boolean)&&hasChainSolution(station2Load,c);for(const x of $('platforms').querySelectorAll('button')){x.disabled=true;if(x.classList.contains('crane')&&x!==b)x.classList.add('faded')}b.classList.add(ok?'correct':'wrong');checks.forEach((v,i)=>b.querySelector(`[data-spec="${i}"]`).classList.add(v?'pass':'fail'));const f=$('platformFeedback');f.hidden=false;f.className='feedback '+(ok?'good':'bad');f.innerHTML=`<h3>${ok?'✓ Správně!':'Plošina nevyhovuje.'}</h3><p class="reason ${checks[0]?'good':''}">${checks[0]?'✓':'✕'} Výška: ${c.h} m / ${platformTreeHeight} m</p><p class="reason ${checks[1]?'good':''}">${checks[1]?'✓':'✕'} Nosnost: ${c.n} N / (${station2Load.worker} + ${station2Load.star} + ${station2Load.reserve}) × 10 = ${fullLoad()*10} N</p><p class="reason ${checks[2]?'good':''}">${checks[2]?'✓':'✕'} Dlažba: (${c.mass} + ${fullLoad()}) × 10 = ${(c.mass+fullLoad())*10} N; limit ${townPavement} N.</p><button id="platformNext" class="btn primary block">${ok?'Ozdobit strom':'Nová nabídka'}</button>`;if(ok){chosenPlatform=c;phase2=1;store();updateResetButton()}$('platformNext').onclick=()=>{if(ok){clearChainState();renderChains();show('chainScreen')}else{newPlatform();window.scrollTo(0,0)}};f.scrollIntoView({block:'nearest',behavior:'smooth'})}
 $('mapPin2').onclick=()=>{if(teacherMode||(phase1===2&&phase2<2))$('station2Intro').hidden=false};$('intro2Cancel').onclick=()=>{$('station2Intro').hidden=true};$('intro2Go').onclick=()=>{$('station2Intro').hidden=true;if(phase2===1){renderChains();show('chainScreen')}else{if(phase2===2){phase2=0;chosenPlatform=null;finalColors=[];clearChainState();store()}platformTreeHeight=treeHeight||10;newPlatform();show('platformScreen')}};
 // Each piece is unique and can be used once; all arithmetic is integer grams.
 const palette=[{name:'Žlutá',hex:'#ffcf56'},{name:'Červená',hex:'#ff6467'},{name:'Modrá',hex:'#66aaff'}];
 const requiredLengths=[4,5,6,7];
 
 function chainSet(reserve){
- const pieces=[];
- const weights=[[700,800,1300,1200,1500],[700,1000,1100,1200,2000],[500,1000,1500,1200,2000]];
- weights.forEach((row,color)=>[1,2,2,3,3].forEach((len,i)=>{
-  pieces.push({id:pieces.length,color,len,grams:Math.round(row[i]*reserve/11)});
- }));
- return pieces;
+ const lengths=[1,2,2,3,3,3,3,3,2,2,3,3,3,3,3,3,2,2,3,3,3,3,3,3];
+ const weights=[10,9,17,11,12,13,19,20,8,15,10,13,16,17,19,21,7,11,10,15,16,17,18,21];
+ return lengths.map((len,id)=>({id,color:Math.floor(id/8),len,grams:Math.floor(weights[id]*100*reserve/11)}));
 }
 const basePieces=chainSet(11);
 function generateLoad(previous){
  let worker,star;do{worker=rand(55,95)}while(previous&&worker===previous.worker);do{star=rand(2,7)}while(previous&&star===previous.star);
- return {version:7,worker,star,reserve:11,pieces:chainSet(11)};
+ return {version:8,worker,star,reserve:11,pieces:chainSet(11)};
 }
-if(phase2===1&&[4,5,6].includes(station2Load?.version)){
- station2Load={...station2Load,version:7,pieces:chainSet(station2Load.reserve)};
+// Check one complete arrangement against the actual platform and pavement.
+function hasChainSolution(load,platform){
+ if(!load||!platform||!Number.isSafeInteger(load.reserve)||load.reserve<1||load.pieces.length!==24||!platformFits(platform).every(Boolean))return false;
+ const used=new Set();
+ let grams=0,last=-1;
+ const tiers=[[0,3],[8,10],[4,5],[16,17,18]];
+ for(const [i,ids] of tiers.entries()){
+  let length=0,color=load.pieces[ids[0]]?.color;
+  if(color===last)return false;
+  for(const id of ids){
+   const p=load.pieces[id];
+   if(!p||used.has(id)||p.id!==id||p.color!==color||!(p.grams>0))return false;
+   used.add(id);grams+=p.grams;length+=p.len;
+  }
+  if(length!==requiredLengths[i])return false;
+  last=color;
+ }
+ const force=(baseLoad()*1000+grams)/100;
+ return grams<=load.reserve*1000&&force<=platform.n&&platform.mass*10+force<=townPavement;
+}
+if(phase2===1){
+ if(station2Load)station2Load={...station2Load,version:8,pieces:chainSet(station2Load.reserve)};
+ if(!hasChainSolution(station2Load,chosenPlatform)){phase2=0;chosenPlatform=null;station2Load=null}
  store();
 }
-if(phase2===1&&station2Load?.version!==7){phase2=0;chosenPlatform=null;station2Load=null;store()}
 let chainPieces=station2Load?.pieces||basePieces;
 let assignments=Array.from({length:4},()=>[]),selectedTier=0,chainDone=false;
 function clearChainState(){assignments=Array.from({length:4},()=>[]);selectedTier=0;chainDone=false;}
