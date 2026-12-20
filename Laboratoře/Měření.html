@@ -489,6 +489,79 @@ body.library-mode:before{content:"";position:fixed;inset:-10px;z-index:-1;backgr
 #readEnd{text-align:center;padding:24px}
 #testMenu .moreTest{border-top:1px solid #c7ac7a;padding-top:14px;margin-top:15px}
 @media(max-width:600px){.readLayout{grid-template-columns:41% minmax(0,1fr);padding:7px;gap:7px}.readLabel{font-size:14px}.readFields input{width:4.15em}.readBook{width:33px;height:32px}.readFigure{top:8px}#readSvg{height:auto}.readHint{font-size:14px}.readFields label{font-size:14px}#readForm h2{font-size:17px}}
+#gravityLoad{margin:12px auto 0;max-width:510px}
+#loadShelf{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+#loadShelf button{background:linear-gradient(#fff9e9,#ebd6ae);color:#4b321f;border:1px solid #aa8652;box-shadow:0 2px 0 #825c37;padding:4px 1px;font-size:14px;touch-action:manipulation}
+#loadShelf svg{display:block;width:100%;height:44px;margin:0 auto 2px;pointer-events:none}
+#loadShelf button:hover,#loadShelf button:focus-visible{outline:2px solid #287168}
+#loadShelf button:active{transform:translateY(2px)}
+#loadShelf button.returned{animation:returnedLoad .55s ease}
+@keyframes returnedLoad{50%{background:#ffdf80;box-shadow:0 0 0 3px #906320}}
+#forceArt [data-piece]{cursor:pointer;touch-action:manipulation}
+#forceArt [data-piece]:hover,#forceArt [data-piece]:focus-visible{filter:drop-shadow(0 0 3px #fff)}
+#loadList{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:8px}
+#loadList button{padding:5px 8px;color:#23483f;background:#f9f4e3;border:1px solid #92afa3;font-size:14px}
+@media(max-width:550px){#loadShelf{grid-template-columns:repeat(3,1fr)}#loadShelf svg{height:36px}}
+#forceTable .bonus td{border-top:2px solid #967349}
+#forceStrip.frictionList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(3,auto)}
+#lengthLab{max-width:1180px;margin:auto;color:#204542}
+.lenCard{margin-top:10px;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr);background:#fcf4df;border:3px ridge #c19a5f;border-radius:16px;box-shadow:0 10px 24px #25180728;overflow:hidden}
+.lenStage{background:linear-gradient(140deg,#c8ded5,#f4f4e3);min-width:0;padding:10px;align-self:stretch}
+#lenSvg{touch-action:none;width:100%;display:block;max-height:64vh;user-select:none;-webkit-user-select:none}
+#lenSvg [data-move]{touch-action:none;cursor:grab}
+#lenSvg [data-move]:active{cursor:grabbing}
+#lenControls{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;padding:6px 0}
+#lenControls button{padding:9px 13px;background:#fff9e9;border:1px solid #aa8555;color:#50321a;touch-action:manipulation}
+#lenControls button[aria-pressed=true]{background:#20584f;color:white}
+#lenControls button:hover{border-color:#235b55}
+#lenControls input{accent-color:#206d61;max-width:48%}
+.lenPanel{padding:clamp(14px,2vw,24px)}
+.lenHead{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.lenHead h2{font:700 clamp(21px,2.1vw,30px) Georgia;line-height:1.15;margin:10px 0}
+#lenPrompt{margin:4px 0 14px}
+#lenField{font-weight:bold;display:block}
+.lenInput{display:flex;gap:6px;align-items:center;margin:6px 0 12px}
+#lenValue{width:5.7em;font-size:18px;border:1px solid #779b90;border-radius:7px;padding:9px;text-align:right}
+.lenPanel .primary{width:100%;padding:12px}
+#lenHelp,#lenRecorded:not(:empty),#lenMessage:not(:empty){border-radius:6px;margin:12px 0;padding:10px 13px}
+#lenRecorded:not(:empty),#lenMessage:not(:empty){background:#e2edde;border-left:3px solid #438069;font-weight:600;white-space:pre-line}
+#lenMessage.error:not(:empty){background:#fff0d6;color:#813821;border-color:#cd7c2d}
+@media(max-width:800px) and (orientation:portrait){body.length-mode .page{padding:8px}.lenCard{grid-template-columns:1fr}.lenStage{padding:4px}#lenControls button{padding:7px;font-size:14px}.lenPanel{padding:12px}#lenSvg{max-height:none}}
+@media(max-height:540px) and (orientation:landscape){body.length-mode header{display:none}body.length-mode .page{padding:5px}.lenCard{grid-template-columns:minmax(0,1.6fr) minmax(210px,1fr);overflow:visible}.lenStage{position:sticky;top:0;align-self:start;padding:4px}.lenPanel{padding:10px;font-size:14px}#lenControls button{font-size:13px;padding:5px 7px}#lenSvg{max-height:68dvh}}
+#forceLab{max-width:1180px;margin:auto;color:#22463e}
+.forceGrid{display:grid;grid-template-columns:1.2fr 1fr;background:#fbf4df;border:3px ridge #bb9157;border-radius:16px;box-shadow:0 12px 32px #24190427;overflow:hidden;margin-top:8px}
+.forceLeft,.forceRight{padding:clamp(12px,2vw,24px);min-width:0}
+.forceLeft{background:linear-gradient(145deg,#c5ded5,#edf3e6);align-self:stretch}
+#meterZoom{display:block;margin:4px auto;padding:6px 12px;font-size:14px}#forceArt svg{width:100%;display:block;max-height:58vh;margin:auto}
+#forceArt svg.vertical{height:clamp(340px,56vh,590px)}
+.forceStrip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.forceStrip button,#forceEnd button{padding:9px 11px;background:#fff9eb;border:1px solid #aa895a;color:#533314;font-size:15px}
+.forceStrip button.primary,.forceStrip button[aria-pressed=true],#forceEnd button.primary{background:#1b625b;color:#fff;border-color:#1b625b}
+.forceStrip button.measured:before{content:'✓ '}
+#forceTitle{font:700 clamp(22px,2.4vw,32px) Georgia;margin:6px 0}
+#forceInstruction{margin:8px 0 14px}
+#forceForm,#forceFields{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#forceFields label{display:flex;align-items:center;gap:5px;font-weight:bold}
+#forceFields input{width:4.7em;padding:8px 5px;text-align:right;font-size:17px;border-radius:6px;border:1px solid #719a89}
+#forceTable{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+#forceTable td,#forceTable th{padding:6px;text-align:center;border-bottom:1px solid #d5c6ab}
+#forceTable tr>*:first-child{text-align:left}
+#forceTable th{background:#e5ddc3}
+#forceTable tr.current{background:#fff0bd}
+#forceEnd:not(:empty),#forceNote:not(:empty){padding:10px 12px;background:#e5eddd;border-left:3px solid #527d61;margin-top:12px}
+#forceNote.error{background:#f9e3ce;border-color:#ab5228;color:#843916}
+#forceEnd button{display:block;width:100%;margin:7px 0;text-align:left}
+#forceEnd .frictionSummary{line-height:1.45}
+.frictionSummary h3{margin:0 0 7px;font:700 21px Georgia;color:#204e45}
+.frictionSummary p{font-weight:700;margin:0 0 12px}
+.frictionSummary section{background:#f8fcf6;border-left:4px solid #347563;border-radius:4px;padding:8px 12px;margin:8px 0}
+.frictionSummary section:last-child{background:#fff5df;border-color:#bc662b}
+.frictionSummary b{color:#185645}
+.frictionSummary section:last-child b{color:#853912}
+.frictionSummary ul{margin:4px 0 0;padding-left:20px}
+#forceEnd strong{display:block;white-space:pre-line}#forceEnd .gravitySummary{line-height:1.75}#forceEnd .gravityFormula{display:inline-block;color:#862e14;background:#fff0c9;border:2px solid #b75a24;border-radius:8px;padding:5px 17px;margin:2px 0 8px;font-size:1.4em;line-height:1.35;white-space:nowrap}
+@media(max-width:850px){.forceGrid{grid-template-columns:1fr}#forceArt svg.vertical{height:360px}.forceRight,.forceLeft{padding:12px}#forceTable{font-size:14px}.forceStrip button{font-size:14px;padding:8px}}
+@media(max-height:520px) and (orientation:landscape){.forceGrid{grid-template-columns:1fr 1fr;overflow:visible}.forceLeft{position:sticky;top:8px;align-self:start;padding:7px}#forceArt svg.vertical{height:60vh;min-height:0}.forceStrip{margin-top:5px;gap:4px}.forceStrip button{padding:5px;font-size:13px}}
 #measuredTick{font-weight:750;color:#21423b;background:#e6efe2;border-left:3px solid #47755c;padding:7px 10px;border-radius:4px}#studyQuestion mark{background:#ffe29a;color:#53330c;font-weight:800;border-radius:.15em;padding:0 .09em}
 /* Keep the room and its percentage-based controls on one canvas. */
 @media (pointer:coarse), (max-width:900px), (max-height:520px){
@@ -517,7 +590,7 @@ body.library-mode:before{content:"";position:fixed;inset:-10px;z-index:-1;backgr
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="mark">▧</span> Laboratoř měření</div><div class="headright"><span class="score" id="headerScore"></span><button class="headerbtn" id="homeBtn">Knihovna</button><button class="headerbtn" id="measurementQrBtn" hidden>Žák · QR</button><button class="headerbtn" id="teacherBtn">Pro učitele</button></div></header>
+<header><div class="brand"><span class="mark">▧</span> Laboratoř měření</div><div class="headright"><button class="headerbtn" id="homeBtn">Knihovna</button><button class="headerbtn" id="measurementQrBtn" hidden>Žák · QR</button><button class="headerbtn" id="teacherBtn">Pro učitele</button></div></header>
 <main class="page">
 <section id="library" class="view">
 <div class="shelf-shell" aria-label="Knihovna fyziky"><aside class="physics-poster" id="physicsPoster" aria-label="Fyzikální plakát">
@@ -598,6 +671,23 @@ body.library-mode:before{content:"";position:fixed;inset:-10px;z-index:-1;backgr
 <button class="room-hotspot instrument-hotspot" id="bellHotspot" aria-label="Prozkoumat skleněný zvon"></button>
 <button class="room-hotspot instrument-hotspot" id="thermoHotspot" aria-label="Prozkoumat nástěnný teploměr" title="Nástěnný teploměr"><span class="thermo-glass"></span><span class="thermo-scale"></span></button>
 
+<div id="deskPlate" hidden style="position:absolute;left:45%;top:68%;width:18%;z-index:2;pointer-events:none;filter:drop-shadow(2px 3px 2px #32160499)">
+<svg viewBox="0 0 180 72" role="img" aria-label="Kus plechu na stole" style="display:block;width:100%">
+<defs><linearGradient id="plateMetal" x1="0" y1="0" x2="1" y2=".35"><stop stop-color="#637277"/><stop offset=".24" stop-color="#acb8b8"/><stop offset=".41" stop-color="#f6f1dc"/><stop offset=".63" stop-color="#a1afb1"/><stop offset=".92" stop-color="#718184"/><stop offset="1" stop-color="#bcc5c0"/></linearGradient>
+<pattern id="plateBrush" width="32" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-5)"><path d="M0 1H32M6 3H21" stroke="#fff" opacity=".23" stroke-width=".6"/><path d="M12 2H32" stroke="#314049" opacity=".14" stroke-width=".5"/></pattern></defs>
+<path id="plateEdge" d="M3 15L144 3L177 49L28 63Z" fill="#435052" stroke="#33312b"/>
+<path d="M3 15L144 3L177 49L28 63Z" fill="url(#plateMetal)" stroke="#d6dbd3"/>
+<path d="M3 15L144 3L177 49L28 63Z" fill="url(#plateBrush)"/>
+<path d="M28 63L177 49" stroke="#fff6da" stroke-width="1.4"/></svg></div>
+<div id="deskCoin" hidden style="position:absolute;left:46%;top:71%;z-index:3;pointer-events:none;filter:drop-shadow(2px 3px 2px #321604aa)">
+<svg viewBox="0 0 100 68" role="img" aria-label="Mince na stole" style="display:block;width:100%">
+<defs><linearGradient id="coinFace" x2=".8" y2="1"><stop stop-color="#b7792c"/><stop offset=".42" stop-color="#ffebaa"/><stop offset="1" stop-color="#c88a38"/></linearGradient></defs>
+<ellipse cx="50" cy="36" rx="48" ry="29" fill="#93531e" stroke="#542f15" stroke-width="2"/>
+<g transform="translate(50 30) scale(1 .60) rotate(-12)">
+<circle r="48" fill="url(#coinFace)" stroke="#ffdc8a" stroke-width="2"/>
+<circle r="42" fill="none" stroke="#a56a26" stroke-width="2.5" stroke-dasharray="2 3"/>
+<g text-anchor="middle" fill="#8a4818" stroke="#fff1b7" stroke-width="1.5" paint-order="stroke" font-family="Georgia" font-weight="bold"><text y="12" font-size="54">1</text><text y="30" font-size="12">★ ★ ★</text></g></g></svg></div>
+<div id="rectangleSheet" hidden style="position:absolute;left:43%;top:66.5%;width:24%;height:13%;z-index:2;pointer-events:none;transform:rotate(3deg) skewX(9deg);background:linear-gradient(155deg,#efe0bc,#fff8e4 55%,#ebd9b6);border:1px solid #c5ac82;box-shadow:1px 2px 1px #754a27,3px 4px 5px #26100099"><svg role="img" aria-label="List s narýsovaným obdélníkem" viewBox="0 0 22 14" preserveAspectRatio="none" width="100%" height="100%"><rect id="deskRectangle" fill="none" stroke="#264360" stroke-width=".27"/></svg></div>
 <button id="taskPaper" class="task-paper" aria-label="Přečíst úkol a zapsat výsledek"><strong id="taskPaperNumber">Úkol 1</strong><span id="taskPaperText">Změřit objem čaje v hrnku.</span></button>
 <button id="teaMug" class="mug-prop" aria-label="Hrnek s čajem"><svg viewBox="0 0 140 100" aria-hidden="true">
 <defs>
@@ -687,13 +777,13 @@ body.library-mode:before{content:"";position:fixed;inset:-10px;z-index:-1;backgr
 <button class="primary">Odemknout</button></form>
 <div id="testMenu" hidden><strong>Pravidla měření v odměrném válci</strong><div>12 otázek</div>
 <button id="boardTest" class="primary">Spustit na tabuli</button>
-<button id="shareTest" class="secondary">QR kód pro žáky</button><div class="moreTest"><strong>Odečet z odměrných válců</strong><div>10 válců</div><button id="boardReading" class="primary">Spustit na tabuli</button><button id="shareReading" class="secondary">QR kód pro žáky</button></div></div></dialog>
+<button id="shareTest" class="secondary">QR kód pro žáky</button><div class="moreTest"><strong>Odečet z odměrných válců</strong><div>10 válců</div><button id="boardReading" class="primary">Spustit na tabuli</button><button id="shareReading" class="secondary">QR kód pro žáky</button></div><div id="practiceMenu" hidden></div></div></dialog>
 <section class="view" id="readingTest" hidden>
 <div class="readWrap">
 <button id="readBack" class="ghost">← Zpět k testům</button>
 <div class="card readLayout">
 <div class="readFigure"><svg id="readSvg" viewBox="0 0 220 530" role="img" aria-label="Odměrný válec s kapalinou a stupnicí v ml"></svg></div>
-<form id="readForm" autocomplete="off">
+<form id="readForm" autocomplete="off"><div id="gravityRule" hidden>Počítej s g ≈ 10 N/kg.</div>
 
 
 <div id="readGroups"></div>
@@ -703,7 +793,55 @@ body.library-mode:before{content:"";position:fixed;inset:-10px;z-index:-1;backgr
 </div>
 <div class="card" id="readEnd" hidden></div></div></section>
 <section id="quiz" class="view" hidden><div class="quiz"><button class="ghost" id="quizBack">← Zpět do knihovny</button><div class="card quizcard"><p class="eyebrow" id="quizChapter"></p><div id="quizPlay"><div class="row"><span class="pill" id="quizCounter"></span><span class="small muted" id="quizScore"></span></div><div class="progress"><div id="quizBar"></div></div><h2 id="question"></h2><div class="choices"><button class="choice" data-choice="true">✓ Pravda</button><button class="choice" data-choice="false">✕ Nepravda</button></div><div class="message" id="quizFeedback" aria-live="polite"></div><button class="primary" id="quizNext" style="margin-top:16px;width:100%" hidden>Další otázka</button></div><div id="quizEnd" hidden></div></div></div></section>
-<section id="teacher" class="view" hidden><div class="teacher"><button class="ghost" id="teacherBack">← Zpět do knihovny</button><h1>Pro učitele</h1><p class="muted">Zde si můžete upravit otázky závěrečného testu. Změny se ukládají do tohoto prohlížeče.</p><div class="card"><label for="editChapter">Vyberte knihu</label><select id="editChapter"><option value="length">Měření délky</option><option value="volume">Měření objemu</option></select><label for="questions">Otázky testu</label><p class="small muted">Každý řádek: tvrzení | ano/ne | vysvětlení. Žáci zvolí Pravda nebo Nepravda.</p><textarea id="questions" spellcheck="true"></textarea><div class="actions"><button class="primary" id="saveQuestions">Uložit otázky</button><button class="secondary" id="defaultQuestions">Obnovit výchozí</button></div><div class="message" id="teacherFeedback" aria-live="polite">Výchozí otázky můžete libovolně změnit.</div></div><div class="card" style="margin-top:18px"><h3>Nový žák</h3><p class="muted">Vymaže dokončená měření a výsledky testů v tomto zařízení. Otázky zůstanou zachované.</p><button class="secondary" id="resetProgress">Vymazat postup hry</button></div></div></section>
+<section id="teacher" class="view" hidden><div class="teacher"><button class="ghost" id="teacherBack">← Zpět do knihovny</button><h1>Pro učitele</h1><p class="muted">Zde si můžete upravit otázky závěrečného testu. Změny se ukládají do tohoto prohlížeče.</p><div class="card"><label for="editChapter">Vyberte knihu</label><select id="editChapter"><option value="length">Měření délky</option><option value="volume">Měření objemu</option></select><label for="questions">Otázky testu</label><p class="small muted">Každý řádek: tvrzení | ano/ne | vysvětlení. Žáci zvolí Pravda nebo Nepravda.</p><textarea id="questions" spellcheck="true"></textarea><div class="actions"><button class="primary" id="saveQuestions">Uložit otázky</button><button class="secondary" id="defaultQuestions">Obnovit výchozí</button></div><div class="message" id="teacherFeedback" aria-live="polite">Výchozí otázky můžete libovolně změnit.</div></div></div></section>
+<section class="view" id="forceLab" hidden>
+<button class="ghost" id="forceBack">← Zpět ke stolu</button>
+<div class="forceGrid">
+<div class="forceLeft">
+<div id="forceArt"></div><button id="meterZoom" class="secondary" type="button" aria-pressed="false">Zvětšit stupnici</button>
+<div id="gravityLoad" hidden><div id="loadShelf" role="group" aria-label="Předměty k zavěšení"></div><div id="loadList" aria-label="Zavěšené předměty"></div></div>
+<div class="forceStrip" id="forceStrip"></div>
+<div class="forceStrip" id="extraForce"></div>
+</div>
+<div class="forceRight">
+<div class="eyebrow" id="forceNum"></div><h2 id="forceTitle"></h2>
+<p id="forceInstruction"></p>
+<form id="forceForm" autocomplete="off">
+<div id="forceFields"></div><button class="primary" id="forceWrite">Zapsat měření</button>
+</form>
+<div id="forceNote" aria-live="polite"></div>
+<table id="forceTable"></table>
+<div id="forceEnd"></div>
+</div></div></section>
+<section class="view" id="practiceResults" hidden>
+<div class="card" style="max-width:620px;margin:5vh auto;text-align:center;padding:clamp(16px,4vw,36px)">
+<div class="eyebrow">Vyhodnocení testu</div>
+<h2 id="practiceTitle" tabindex="-1"></h2>
+<div id="practiceScore" style="font-size:clamp(22px,4vw,32px);font-weight:bold;color:#17675e"></div>
+<p id="practiceErrors"></p>
+<div class="actions" style="justify-content:center;flex-wrap:wrap">
+<button id="practiceExit" class="primary">Zpět k testům</button>
+<button id="practiceRepeat" class="secondary">Zopakovat test</button>
+</div></div></section>
+<section class="view" id="lengthLab" hidden>
+<button id="lenBack" class="ghost">← Zpět ke stolu</button>
+<div class="lenCard">
+<div class="lenStage"><svg id="lenSvg" viewBox="0 0 760 510" aria-label="Měření délky" role="group"></svg>
+<div id="lenControls"></div></div>
+<div class="lenPanel">
+<div id="lenOrder" class="eyebrow"></div>
+<div class="lenHead"><h2 id="lenTitle"></h2><button id="lenBook" class="readBook" aria-label="Nápověda" aria-expanded="false"></button></div>
+<p id="lenPrompt"></p>
+<div id="lenHelp" class="readHint" hidden><div id="lenHelpText"></div><button id="lenHelpNext"></button></div>
+<div id="lenRecorded"></div>
+<form id="lenForm" autocomplete="off">
+<label id="lenField" for="lenValue"></label>
+<div class="lenInput"><input required inputmode="decimal" maxlength="8" id="lenValue"><b id="lenUnit"></b></div>
+<button class="primary">Zapsat měření</button>
+</form>
+<p id="lenMessage" aria-live="polite"></p>
+<button id="lenFinish" class="primary" hidden>Zpět ke stolu</button>
+</div></div></section>
 </main>
 <div class="modal" id="modal" hidden><div class="card"><p class="eyebrow">Další kapitola</p><h2 id="modalTitle"></h2><p class="muted" id="modalText"></p><button class="primary" id="closeModal" style="margin-top:12px;width:100%">Zpět do knihovny</button></div></div>
 
@@ -762,7 +900,7 @@ function openQr(id){
  if(isStudent||!qrCodes[id])return;
  qrReturnFocus=document.activeElement;
  $('chapterQr').src=qrCodes[id];
- $('chapterQr').alt=id==='stupnice'?'QR kód pro odečet z odměrných válců':id==='valec'?'QR kód pro test měření v odměrném válci':'QR kód: '+(topics.find(t=>t.id===id)?.title||'Měření');
+ $('chapterQr').alt=id==='mince2'?'QR kód pro test – Posuvné měřítko':id==='mikrometr'?'QR kód pro test – Mikrometr':id==='delka'?'QR kód pro test měření délky':id==='sila'?'QR kód pro test o síle':id==='silomer'?'QR kód pro odečet ze siloměru':id==='stupnice'?'QR kód pro odečet z odměrných válců':id==='valec'?'QR kód pro test měření v odměrném válci':'QR kód: '+(topics.find(t=>t.id===id)?.title||'Měření');
  $('qrModal').hidden=false;document.body.classList.toggle('show-qr',true);$('qrModal').focus();
 }
 function closeQr(){$('qrModal').hidden=true;document.body.classList.toggle('show-qr',false);qrReturnFocus?.focus?.()}
@@ -782,12 +920,12 @@ $('classroomBtn').onclick=async()=>{setMode('classroom');show('library');try{if(
 document.addEventListener('fullscreenchange',()=>{$('classroomBtn').title=document.fullscreenElement?'Ukončit celou obrazovku':'Společná práce na interaktivní tabuli'});
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
-let progress=read('laborator-progress-v1',{}),customQuiz=read('laborator-quiz-v1',{});
+let customQuiz=read('laborator-quiz-v1',{});
 const topics=[
- {id:'length',title:'Měření délky',color:'#227a74',symbol:'↔',ready:true},
+ {id:'length',title:'Měření délky',color:'#227a74',symbol:'↔'},
  {id:'area',title:'Měření plochy',color:'#886eb0',symbol:'▦',desc:'Počítání čtverců, měření rozměrů a výpočet obsahu.'},
- {id:'volume',title:'Měření objemu',color:'#3275a5',symbol:'◒',ready:true},
- {id:'force',title:'Měření síly',color:'#a75848',symbol:'↕',desc:'Výběr siloměru, zavěšení předmětu a čtení stupnice.'},
+ {id:'volume',title:'Měření objemu',color:'#3275a5',symbol:'◒'},
+ {id:'force',title:'Měření síly',color:'#a75848',symbol:'↕'},
  {id:'mass',title:'Měření hmotnosti',color:'#b38535',symbol:'⚖',desc:'Použití vah, vynulování a porovnávání hmotností.'},
  {id:'time',title:'Měření času',color:'#526d97',symbol:'◷',desc:'Práce se stopkami a měření doby děje.'},
  {id:'temperature',title:'Měření teploty',color:'#527c4f',symbol:'°C',desc:'Volba teploměru a odečet teploty.'},
@@ -796,12 +934,14 @@ const topics=[
 const toolInfo={
  ruler:['▥','Pravítko (30 cm)'],tape:['◉','Svinovací metr'],scale:['⚖','Váha'],thermo:['°C','Teploměr'],c100:['▯','Válec 10–100 ml'],c250:['▯','Válec 25–250 ml'],c500:['▯','Válec 50–500 ml'],cup:['◫','Odměrka 300 ml'],force:['↕','Siloměr']
 };
+const lengthSeries=[
+ {title:'Rozměry obdélníku',prompt:'Změř obě strany obdélníku. Vyber nejvhodnější měřidlo.',correct:'ruler',unit:'cm'},
+ {title:'Výška lavice',prompt:'Změř výšku lavice. Vyber nejvhodnější měřidlo.',correct:'tape',unit:'cm'},
+ {title:'Průměr mince',prompt:'Změř průměr mince. Vyber nejvhodnější měřidlo.',correct:'caliper',unit:'mm'},
+ {title:'Tloušťka plechu',prompt:'Změř tloušťku plechu. Vyber nejvhodnější měřidlo.',correct:'micrometer',unit:'mm'}
+]
 const sessions={
- length:[
-  {title:'Šířka zápisníku',subtitle:'Změř kratší stranu zápisníku.',text:'Najdi vhodné měřidlo. Přesuň ho myší nebo prstem tak, aby přesně začínalo na kraji zápisníku. Odečti hodnotu na druhém konci.',kind:'measure',object:'notebook',goal:{x:335,y:105,a:0},tools:['scale','ruler','tape','thermo'],correct:'ruler',value:14,unit:'cm',label:'Šířka zápisníku',hint:'Vyber pravítko. Pozor: jeho fyzický okraj není na značce nula. Nulu zarovnej s levým horním rohem a pravítko polož vodorovně podél horní hrany.'},
-  {title:'Délka zápisníku',subtitle:'Teď změř delší stranu téhož zápisníku.',text:'Použij měřidlo znovu, tentokrát ho otoč a přilož podél pravé hrany zápisníku.',kind:'measure',object:'notebook',goal:{x:545,y:105,a:90},tools:['ruler','scale','tape','thermo'],correct:'ruler',value:21,unit:'cm',label:'Délka zápisníku',hint:'Otoč pravítko o 90° a nulu přilož k pravému hornímu rohu. Hodnotu přečti u spodního rohu.'},
-  {title:'Výška židle',subtitle:'Změř výšku od podlahy k horní části opěradla.',text:'Vyber měřidlo s dostatečným rozsahem. Rozviň a přilož ho svisle od horní části opěradla k podlaze.',kind:'measure',object:'chair',goal:{x:606,y:90,a:90},tools:['ruler','thermo','tape','scale'],correct:'tape',value:84,unit:'cm',label:'Výška židle',hint:'Pravítko 30 cm je příliš krátké pro jedno přímé měření. Použij svinovací metr, otoč ho a umísti nulu do výšky horního okraje opěradla.'}
- ],
+ length:lengthSeries,
  volume:[
   {title:'Objem čaje',subtitle:'Kolik čaje je v hrnku?',text:'Vyber odměrný válec s vhodným rozsahem a co nejjemnější stupnicí. Přelij do něj celý čaj a odečti spodní okraj menisku.',kind:'pour',object:'tea',tools:['scale','c100','c250','c500','cup'],correct:'c250',value:235,unit:'ml',label:'Objem čaje',hint:'Podívej se na hladinu v úrovni očí.'},
   {title:'Kapalina ve zkumavce',subtitle:'Změř objem kapaliny ve zkumavce.',text:'Změř objem kapaliny ve zkumavce.',kind:'pour',object:'tube',tools:['scale','c100','c250','c500','cup'],correct:'c100',value:15,unit:'ml',label:'Objem kapaliny ve zkumavce',hint:'Porovnej hladinu s první ryskou.'},
@@ -827,11 +967,9 @@ const defaults={
  ['Objem mouky v mililitrech je totéž co její hmotnost v gramech.',false,'Objem a hmotnost jsou různé veličiny.']
  ]};
 let chapter='length',step=0,task=null,selected=null,pos={x:150,y:455,a:0},aligned=false,done=false,poured=false,overflow=false,showHint=false,drag=null,ghost=null,journal=[],quizIndex=0,quizCorrect=0,quizAnswered=false,quizData=[];
-function show(id){document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);document.body.classList.toggle('library-mode',id==='library');document.body.classList.toggle('scene-mode',id==='volumeScene');$('measurementQrBtn').hidden=isStudent||id!=='lab';window.scrollTo({top:0,behavior:'instant'})}
+function show(id){document.body.classList.toggle('length-mode',id==='lengthLab');document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);document.body.classList.toggle('library-mode',id==='library');document.body.classList.toggle('scene-mode',id==='volumeScene');$('measurementQrBtn').hidden=isStudent||id!=='lab';window.scrollTo({top:0,behavior:'instant'})}
 function updateLibrary(){
- let n=topics.filter(t=>t.ready&&progress[t.id]?.complete).length;
- $('headerScore').textContent=n+' / 2 knih dokončeno';
- $('shelf').replaceChildren();let shelfRow;topics.forEach((t,index)=>{if(index%4===0){shelfRow=document.createElement('div');shelfRow.className='shelf-row';$('shelf').append(shelfRow)}let b=document.createElement('button');b.className='book';b.style.setProperty('--book',t.color);b.innerHTML='<span class="spine-top">'+t.symbol+'</span><span class="spine-title">'+t.title+'</span><span class="spine-status">'+(qrMode?'QR kód':t.ready?(progress[t.id]?.complete?'✓ Hotovo':'Otevřít'):'Výběr')+'</span>';b.addEventListener('click',()=>{if(qrMode)openQr(t.id);else start(t.id)});shelfRow.append(b)})
+ $('shelf').replaceChildren();let shelfRow;topics.forEach((t,index)=>{if(index%4===0){shelfRow=document.createElement('div');shelfRow.className='shelf-row';$('shelf').append(shelfRow)}let b=document.createElement('button');b.className='book';b.style.setProperty('--book',t.color);b.innerHTML='<span class="spine-top">'+t.symbol+'</span><span class="spine-title">'+t.title+'</span>'+(qrMode?'<span class="spine-status">QR kód</span>':'');b.addEventListener('click',()=>{if(qrMode)openQr(t.id);else start(t.id)});shelfRow.append(b)})
 }
 function home(){updateLibrary();show('library')}
 function frameTaskPaper(){
@@ -841,10 +979,13 @@ function frameTaskPaper(){
  viewport.scrollLeft=paper.offsetLeft+(paper.offsetWidth-viewport.clientWidth)/2
 }
 matchMedia('(orientation:portrait)').addEventListener?.('change',e=>{if(e.matches)requestAnimationFrame(frameTaskPaper)})
-function start(id){resetPads(id);resetDrawers();if(id==="volume")newMeasurement();chapter=id;step=0;journal=[];draftChosen=new Set();if(sessions[id])loadTask();else{task=null;done=false}showStationScene();frameTaskPaper()}
+function start(id){cancelAnimationFrame(forceFrame);forceState=null;testOrigin='';study=null;pendingInstrument=null;resetPads(id);resetDrawers();if(id==="volume")newMeasurement();chapter=id;step=0;journal=[];draftChosen=new Set();if(id==='force')newForceTask();if(sessions[id])loadTask();else{task=null;done=false}showStationScene();frameTaskPaper()}
 function feedback(msg,type=''){const e=$('feedback');e.textContent=msg;e.className='message'+(type?' '+type:'')}
 function taskNumber(){return step+1+(chapter==='volume'&&step>=2?1:0)}
 function loadTask(){
+ if(chapter==='length'){
+  task=lengthSeries[step];done=false;selected=null;initLength();return
+ }
  const count=sessions[chapter].length+(chapter==='volume'?1:0),current=taskNumber()-1
  task=sessions[chapter][step];selected=task.kind==='immerse'?'c250':null;pos={x:140,y:451,a:0};aligned=false;done=false;poured=false;overflow=false;showHint=false;drag=null;ghost=null;
  const topic=topics.find(t=>t.id===chapter);
@@ -1037,6 +1178,37 @@ const cylinderQuestions=[
  ['Hladina vody ve skleněném odměrném válci je u stěn výše než uprostřed. Podle které části hladiny odečteš objem?',3,'Prohnuté hladině říkáme meniskus. U vody ve skleněném válci odečítáme jeho spodní okraj.',['Podle nejvyššího místa u stěny.','Podle průměru nejvyššího a nejnižšího místa.','Podle libovolného místa hladiny.','Podle nejnižšího místa prohnuté hladiny.']],
  ['Proč je třeba před odečtením objemu odstranit vzduchové bublinky uvnitř kapaliny?',2,'Vzduch v bublinkách vytlačuje kapalinu vzhůru. Po odstranění bublinek hladina klesne.',['Protože mění barvu kapaliny.','Protože snižují teplotu kapaliny.','Protože také zabírají prostor a naměřený objem by byl větší než skutečný objem kapaliny.','Protože zmenšují objem kapaliny.']]
 ]
+const lengthQuestions=[
+ ['Jaká je základní jednotka délky?',1,'Základní jednotkou délky je metr (m).',['Centimetr','Metr','Milimetr','Kilometr']],
+ ['Jakou značku má fyzikální veličina délka?',2,'Délku označujeme malým písmenem l. Značka metru je m.',['m','dkg','l','cm']],
+ ['Co musíme zjistit před zahájením měření měřidlem se stupnicí?',2,'Potřebujeme znát jednotku, rozsah i hodnotu jednoho dílku.',['Pouze jeho délku','Materiál, ze kterého je vyrobeno','Jednotku, rozsah a velikost nejmenšího dílku','Počet všech číslic na stupnici']],
+ ['Co vyjadřuje rozsah měřidla?',1,'Rozsah určují nejmenší a největší měřitelná hodnota.',['Velikost nejmenšího dílku','Rozmezí hodnot, které můžeme měřidlem měřit','Skutečnou délku měřidla']],
+ ['Které měřidlo umožňuje při správném použití nejpřesnější měření?',2,'Mikrometr z těchto měřidel rozliší nejmenší rozdíl délek.',['Pravítko s dílky po 1 mm','Posuvné měřítko s dílky po 0,1 mm','Mikrometr s dílky po 0,01 mm']],
+ ['Kam přiložíme počáteční bod měřeného úseku při přímém odečítání délky?',1,'Nulová ryska nemusí být na okraji pravítka.',['Na začátek pravítka','K nulové rysce','K první očíslované rysce za nulou']],
+ ['Jak má být pravítko přiloženo k měřenému úseku?',2,'Hrana se stupnicí má těsně sledovat měřený úsek.',['Kolmo k němu','Mírně šikmo','Rovnoběžně a co nejblíže k němu']],
+ ['Jak se správně díváme na stupnici při odečítání naměřené hodnoty?',2,'Při šikmém pohledu se může poloha konce úseku vůči ryskám zdánlivě posunout.',['Šikmo zprava','Šikmo zleva','Kolmo ke stupnici v místě odečtu']],
+ ['Jak musí být veden svinovací metr při měření výšky lavice?',1,'Výšku měříme ve svislém směru od podlahy k horní straně desky.',['Vodorovně','Svisle','Šikmo od podlahy k desce lavice']],
+ ['Jakou hodnotu naměříme, pokud při měření výšky lavice vedeme metr šikmo?',2,'Šikmá vzdálenost mezi podlahou a horní stranou desky je delší než svislá.',['Menší než skutečnou výšku','Stejnou jako skutečnou výšku','Větší než skutečnou výšku']],
+ ['Které měřidlo je nejvhodnější pro přesné změření průměru mince s přesností na desetiny milimetru?',2,'Minci sevřeme mezi vnějšími čelistmi posuvného měřítka.',['Svinovací metr','Školní pravítko','Posuvné měřítko']],
+ ['Jak se nazývá pomocná stupnice na klasickém posuvném měřítku?',1,'Na noniu odečítáme části milimetru.',['Meniskus','Nonius','Ukazatel','Bubínek']],
+ ['Co všechno můžeme měřit běžným posuvným měřítkem vybaveným hloubkoměrem?',2,'Dvě dvojice čelistí slouží k měření vnějších a vnitřních rozměrů. Hloubkoměrem změříme hloubku otvoru.',['Pouze vnější rozměry','Pouze vnitřní rozměry','Vnější rozměry, vnitřní rozměry i hloubku otvorů']],
+ ['Které měřidlo zvolíme pro změření tloušťky tenkého plechu s přesností na setiny milimetru?',2,'Na stupnici použitého mikrometru odečítáme i setiny milimetru.',['Pravítko','Svinovací metr','Mikrometr','Posuvné měřítko s přesností na desetiny milimetru']],
+ ['Proč nesmíme měřený předmět mezi měřicími plochami mikrometru příliš silně stisknout?',2,'Silným stiskem se může tloušťka předmětu změnit.',['Protože by se změnil rozsah měřidla.','Protože by zmizela nulová ryska.','Protože bychom mohli předmět deformovat a získat chybný výsledek.']]
+]
+const forceQuestions=[
+ ['Jakou značku má fyzikální veličina síla?',2,'Sílu označujeme písmenem F. Newton (N) je její jednotka.',['S','N','F','m']],
+ ['Jak se nazývá jednotka síly v soustavě SI?',1,'Jednotkou síly je newton se značkou N.',['Kilogram','Newton','Pascal','Joule']],
+ ['Po kterém významném fyzikovi je pojmenována jednotka síly?',3,'Jednotka síly nese jméno Isaaca Newtona, který formuloval pohybové zákony.',['Albertu Einsteinovi','Galileu Galileim','Archimédovi','Isaacu Newtonovi']],
+ ['Kterým měřidlem měříme velikost síly?',0,'Velikost síly odečítáme na stupnici siloměru.',['Siloměrem','Tlakoměrem','Váhami','Olovnicí']],
+ ['Na jakém principu pracuje pružinový siloměr?',2,'Působením síly se pružina prodlužuje a posouvá ukazatel po stupnici.',['Na změně hmotnosti pružiny.','Na změně teploty pružiny.','Na změně délky pružiny působením síly.','Na změně objemu pružiny.']],
+ ['Co se stane s pružinou siloměru, zvětšíme-li působící sílu v rámci jeho měřicího rozsahu?',1,'Čím větší silou za pružinu táhneme, tím více se prodlouží.',['Její délka se nezmění.','Více se prodlouží.','Zkrátí se.','Zvětší se její hmotnost.']],
+ ['Co musí ukazovat správně nastavený siloměr, pokud jej v poloze připravené k měření nezatěžujeme?',0,'Před měřením zkontrolujeme, že ukazatel nezatíženého siloměru míří na nulu.',['0 N','1 N','10 N','Záleží na jeho měřicím rozsahu.']],
+ ['Co se může stát, překročíme-li měřicí rozsah siloměru?',1,'Přetížená pružina se nemusí vrátit na původní délku. Údaje siloměru pak nemusí být správné.',['Siloměr automaticky zvětší svůj rozsah.','Pružina se může trvale deformovat a siloměr poškodit.','Pružina se vždy vrátí do původního stavu.','Zmenší se velikost měřené síly.']],
+ ['Jakým směrem působí gravitační síla Země na tělesa v blízkosti jejího povrchu?',2,'Země přitahuje tělesa přibližně směrem ke svému středu.',['Vodorovně.','Svisle vzhůru.','Svisle dolů, směrem ke středu Země.','Směrem k severnímu pólu.']],
+ ['Pomocí které pomůcky můžeme určit svislý směr?',1,'Provázek ustálené olovnice má svislý směr.',['Kompasu','Olovnice','Siloměru','Magnetky na hrotu']],
+ ['Jak se nazývá směr kolmý ke směru svislému?',0,'Vodorovný směr svírá se svislým směrem pravý úhel.',['Vodorovný','Svislý','Šikmý']]
+]
+let theoryForce=false
 let cylinderQuiz=[]
 function shuffledCopy(items){
  const copy=items.slice()
@@ -1047,15 +1219,47 @@ function shuffledCopy(items){
  return copy
 }
 function startQuiz(){testOrigin='';$('quizBack').textContent='← Zpět do knihovny';quizData=customQuiz[chapter]?.length?customQuiz[chapter]:defaults[chapter];quizIndex=0;quizCorrect=0;quizAnswered=false;$('quizPlay').hidden=false;$('quizEnd').hidden=true;$('quizChapter').textContent=topics.find(t=>t.id===chapter).title+' · závěrečný test';show('quiz');renderQuiz()}
-function startCylinderQuiz(){
- $('quizBack').textContent=testOrigin==='drawer'?'← Zpět k testům':'← Zpět do knihovny'
- cylinderQuiz=shuffledCopy(cylinderQuestions).map(([question,key,why,choices])=>{
+let theoryLength=false
+function startCylinderQuiz(force=false,lengthTest=false){
+ theoryLength=lengthTest
+ theoryForce=force
+ const pool=lengthTest?shuffledCopy(lengthQuestions):force?[...shuffledCopy(forceQuestions.slice(0,-1)),forceQuestions.at(-1)]:shuffledCopy(cylinderQuestions)
+ $('quizBack').textContent=testOrigin==='lengthDesk'?'← Zpět do laboratoře':testOrigin==='drawer'?'← Zpět k testům':'← Zpět do knihovny'
+ cylinderQuiz=pool.map(([question,key,why,choices])=>{
   const order=shuffledCopy(choices.map((_,i)=>i))
   return [question,order.indexOf(key),why,order.map(i=>choices[i])]
  })
  quizData=cylinderQuiz;quizIndex=0;quizCorrect=0
  $('quizPlay').hidden=false;$('quizEnd').hidden=true
- $('quizChapter').textContent=(testOrigin?'Test':'Úkol 3')+' · Pravidla měření v odměrném válci'
+ $('quizChapter').textContent=lengthTest?(testOrigin==='lengthDesk'?'Úkol 5':'Test 1')+' · Měření délky':force?'Síla a její měření':(testOrigin?'Test':'Úkol 3')+' · Pravidla měření v odměrném válci'
+ show('quiz');renderQuiz()
+}
+let forceIntro
+const lastForcePosition=new Map()
+function mixForceAnswers(question,answer,options){
+ const choices=shuffledCopy(options)
+ const pos=choices.indexOf(answer)
+ if(lastForcePosition.get(question)===pos){
+  const other=(pos+1+Math.floor(Math.random()*(choices.length-1)))%choices.length
+  choices[pos]=choices[other]
+  choices[other]=answer
+ }
+ lastForcePosition.set(question,choices.indexOf(answer))
+ return choices
+}
+function startForceIntro(){
+ const questions=[
+  ['Jakým směrem působí gravitační síla?', 'Svisle dolů, ke středu Země.', 'Vodorovně podél zemského povrchu.', 'Svisle vzhůru, od středu Země.', 'Země přitahuje tělesa směrem ke svému středu.'],
+  ['Čím určíme směr gravitační síly?', 'Olovnicí.', 'Úhloměrem.', 'Kompasem.', 'Provázek olovnice se po ustálení napne ve svislém směru. Závaží ukazuje dolů.'],
+  ['Jaké měřidlo slouží k měření jakékoliv síly?', 'Siloměr.', 'Váhy.', 'Odměrný válec.', 'Velikost síly měříme siloměrem. Jednotkou síly je newton (N).']
+ ]
+ forceIntro=questions.map(([question,answer,b,c,why])=>{
+  const choices=mixForceAnswers(question,answer,[answer,b,c])
+  return [question,choices.indexOf(answer),why,choices]
+ })
+ testOrigin='';quizData=forceIntro;quizIndex=0;quizCorrect=0
+ $('quizPlay').hidden=false;$('quizEnd').hidden=true
+ $('quizBack').textContent='← Zpět do knihovny'
  show('quiz');renderQuiz()
 }
 function renderQuiz(){
@@ -1076,39 +1280,55 @@ function renderQuiz(){
 function answerQuiz(b,value){
  $('quizFeedback').hidden=false
  if(quizAnswered)return
+
  quizAnswered=true
  const correct=value===quizData[quizIndex][1]
- if(quizData===cylinderQuiz){
+ if(quizData===forceIntro&&!correct){
+  const [question,key,why,choices]=quizData[quizIndex]
+  const retry=mixForceAnswers(question,choices[key],choices)
+  forceIntro.push([question,retry.indexOf(choices[key]),why,retry])
+  b.classList.add('missed')
+  for(const button of b.parentElement.children)button.disabled=true
+  $('quizFeedback').className='message wrong'
+  $('quizFeedback').textContent='Odpověď není správná. Tuto otázku si zopakuješ.'
+  $('quizNext').hidden=false
+  $('quizNext').textContent=quizIndex>=2?'Opakovat otázku':'Další otázka'
+  return
+ }
+ if(quizData===cylinderQuiz||quizData===forceIntro){
   b.parentElement.children[quizData[quizIndex][1]].classList.add('right')
   if(!correct)b.classList.add('missed')
  }
- if(correct)quizCorrect++;b.classList.add('selected');document.querySelectorAll('.choice').forEach(x=>x.disabled=true);$('quizFeedback').className='message '+(correct?'good':'wrong');$('quizFeedback').textContent=(correct?'Správně! ':'Ne tak docela. ')+quizData[quizIndex][2];$('quizScore').textContent='Správně: '+quizCorrect;$('quizBar').style.width=((quizIndex+1)/quizData.length*100)+'%';$('quizNext').hidden=false;$('quizNext').textContent=quizIndex+1===quizData.length?'Vyhodnotit test':'Další otázka'}
+ if(correct)quizCorrect++;b.classList.add('selected');document.querySelectorAll('.choice').forEach(x=>x.disabled=true);$('quizFeedback').className='message '+(correct?'good':'wrong');$('quizFeedback').textContent=(correct?'Správně! ':'Ne tak docela. ')+quizData[quizIndex][2];$('quizScore').textContent='Správně: '+quizCorrect;$('quizBar').style.width=((quizIndex+1)/quizData.length*100)+'%';$('quizNext').hidden=false;$('quizNext').textContent=quizIndex+1===quizData.length?(quizData===forceIntro?'Přejít k měření':'Vyhodnotit test'):'Další otázka'}
 $('quizNext').onclick=()=>{if(!quizAnswered)return;if(++quizIndex<quizData.length)renderQuiz();else endQuiz()};
 function endQuiz(){
+ if(quizData===forceIntro){
+  if(quizCorrect!==3){startForceIntro();return}
+  forceState.introPassed=true
+  openForce();return
+ }
  $('quizChapter').hidden=false
  if(quizData===cylinderQuiz){
   $('quizPlay').hidden=true
   $('quizEnd').hidden=false
-  $('quizEnd').innerHTML='<h2 style="text-align:center">Pravidla měření v odměrném válci</h2><div class="quizresult">Počet chyb: '+(quizData.length-quizCorrect)+' z '+quizData.length+'</div><div class="actions" style="justify-content:center"><button class="secondary" id="retryCylinderQuiz">Zopakovat test</button><button class="primary" id="afterCylinderQuiz">Zpět do knihovny</button></div>'
-  $('retryCylinderQuiz').onclick=startCylinderQuiz
+  $('quizEnd').innerHTML='<h2 style="text-align:center">'+(theoryLength?'Délka a její měření':theoryForce?'Síla a její měření':'Pravidla měření v odměrném válci')+'</h2><div class="quizresult">Počet chyb: '+(quizData.length-quizCorrect)+' z '+quizData.length+'</div><div class="actions" style="justify-content:center"><button class="secondary" id="retryCylinderQuiz">Zopakovat test</button><button class="primary" id="afterCylinderQuiz">Zpět do knihovny</button></div>'
+  $('retryCylinderQuiz').onclick=()=>startCylinderQuiz(theoryForce,theoryLength)
   if(testOrigin){
-   $('afterCylinderQuiz').textContent=testOrigin==='drawer'?'Zpět k testům':'Zpět do knihovny'
+   $('afterCylinderQuiz').textContent=testOrigin==='lengthDesk'?'Zpět do laboratoře':testOrigin==='drawer'?'Zpět k testům':'Zpět do knihovny'
    $('afterCylinderQuiz').onclick=leaveTest
   }else{
-   progress.volume={complete:true,score:quizCorrect,total:quizData.length}
-   save('laborator-progress-v1',progress);updateLibrary()
-   $('quizChapter').textContent='Úkol 3 · Měření objemu dokončeno'
+   $('quizChapter').textContent=theoryLength?'Úkol 5 · Měření délky':'Úkol 3 · Měření objemu'
    $('afterCylinderQuiz').onclick=home
   }
   return
  }
- const pass=quizCorrect===quizData.length;progress[chapter]={complete:pass,score:quizCorrect,total:quizData.length};save('laborator-progress-v1',progress);updateLibrary();$('quizPlay').hidden=true;const el=$('quizEnd');el.hidden=false;el.innerHTML='<div class="quizresult">'+quizCorrect+' / '+quizData.length+'</div><h2 style="text-align:center">'+(pass?'Výborně! Kniha dokončena.':'Měření zvládnuto. Ještě procvič test.')+'</h2><p class="muted" style="text-align:center">'+(pass?'Získáváš razítko do laboratorního deníku.':'Pro razítko je třeba odpovědět správně na všechny otázky. Test si můžeš zopakovat.')+'</p><div class="actions" style="justify-content:center"><button class="primary" id="finishHome">Zpět do knihovny</button><button class="secondary" id="repeatQuiz">Zopakovat test</button></div>';$('finishHome').onclick=home;$('repeatQuiz').onclick=startQuiz}
+ $('quizPlay').hidden=true;const el=$('quizEnd');el.hidden=false;el.innerHTML='<div class="quizresult">'+quizCorrect+' / '+quizData.length+'</div><div class="actions" style="justify-content:center"><button class="primary" id="finishHome">Zpět do knihovny</button><button class="secondary" id="repeatQuiz">Zopakovat test</button></div>';$('finishHome').onclick=home;$('repeatQuiz').onclick=startQuiz}
 function editLoad(){const id=$('editChapter').value;const data=customQuiz[id]?.length?customQuiz[id]:defaults[id];$('questions').value=data.map(r=>r[0]+' | '+(r[1]?'ano':'ne')+' | '+r[2]).join('\n')}
 $('teacherBtn').onclick=()=>{show('teacher');editLoad()};
 $('editChapter').onchange=editLoad;
 $('saveQuestions').onclick=()=>{let rows=$('questions').value.split(/\r?\n/).filter(x=>x.trim()).map(x=>x.split('|').map(v=>v.trim()));if(!rows.length||rows.length>30||rows.some(r=>r.length!==3||!r[0]||!r[2]||!['ano','ne'].includes(r[1].toLowerCase()))){$('teacherFeedback').textContent='Zkontrolujte formát: tvrzení | ano/ne | vysvětlení (1–30 otázek).';$('teacherFeedback').className='message wrong';return}customQuiz[$('editChapter').value]=rows.map(r=>[r[0],r[1].toLowerCase()==='ano',r[2]]);save('laborator-quiz-v1',customQuiz);$('teacherFeedback').textContent='Otázky byly uloženy pro tento prohlížeč.';$('teacherFeedback').className='message good'};
 $('defaultQuestions').onclick=()=>{delete customQuiz[$('editChapter').value];save('laborator-quiz-v1',customQuiz);editLoad();$('teacherFeedback').className='message good';$('teacherFeedback').textContent='Výchozí otázky obnoveny.'};
-$('resetProgress').onclick=()=>{if(confirm('Opravdu vymazat postup hry v tomto prohlížeči?')){progress={};save('laborator-progress-v1',progress);updateLibrary();$('teacherFeedback').className='message good';$('teacherFeedback').textContent='Postup byl vymazán.'}};
+
 ['homeBtn','backBtn','quizBack','teacherBack'].forEach(id=>$(id).onclick=home);$('closeModal').onclick=()=>{$('modal').hidden=true};window.addEventListener('keydown',e=>{if(e.key==='Escape'){$('modal').hidden=true;if(!$('qrModal').hidden)closeQr()}});
 
 // Keep one setup for the whole session.
@@ -1483,7 +1703,17 @@ let boxUnlocked=false,middleState='locked',testOrigin=''
 const testDialog=$('testDrawerDialog')
 const testCodes=["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeoAAAHqCAAAAADuBlLmAAAIXUlEQVR4nO3dy5LbNgJAUWoq///LzG6cBY0AAqR26p6zcqnFR/sWeoECwdd90fC/n74BvkXqDKkzpM6QOkPqDKkzpM6QOkPqDKkzpM6QOkPqDKkzpM6QOkPqDKkzpM6QOkPqDKkzpM6QOkPqDKkzpM6QOkPqDKkzpM6QOkPqDKkzpM6QOkPqDKkz/pr94uvI5e4jZ549yz15jfvhe+PPxtcdm72r9fONGdUZUmdInSF1htQZUmdInSF1htQZ07Nlv6y/F+BpVmg8BzV77JkZqtfkvYzvYP33mD12/XxPjOoMqTOkzpA6Q+oMqTOkzpA6Q+qMN2bLzswAra/nWv9sfUbp9XC+8Uzb+jq32Tt4svMGU6M6Q+oMqTOkzpA6Q+oMqTOkzpA6Y2u2bMfsGq+dz8ZXuyfv5emIJ2eeq/wcozpD6gypM6TOkDpD6gypM6TOkDrjx2bLdua+1ufI7iP38mT2Dtaf9jzNqM6QOkPqDKkzpM6QOkPqDKkzpM7Ymi3bmfeZnQ8bHzv+bOe6r8PXmD32c3NpRnWG1BlSZ0idIXWG1BlSZ0idIXXGG7Nln3vi8PQqs8/NoN3L15i9g88xqjOkzpA6Q+oMqTOkzpA6Q+oMqTOmZ8tOr3k6c7715xvvw6vb1o9d/94ZRnWG1BlSZ0idIXWG1BlSZ0idIXXG68y7Gp/Mrr+a3XFsfWXX6d/tPnIvn3uXwZhRnSF1htQZUmdInSF1htQZUmdInTE9W/aPQx4+G88Z/dTuXWdmwX7+GcrZ/90xozpD6gypM6TOkDpD6gypM6TOkDrjjdmyfxz8QyvK1u/gvn56pm1nnuvpLNaW8Vv+gGdInSF1htQZUmdInSF1htQZW7Nljyd8+Oy769fG57uHZ7kO72C2/tMz/39PjOoMqTOkzpA6Q+oMqTOkzpA6Q+qMrX3LdmaAnqzPN11fmMk6fac7e7LtzJsZ1RlSZ0idIXWG1BlSZ0idIXWG1BlvzJadeXbzG89Gzp7lfvjpzk5sO/OEO7OSY0Z1htQZUmdInSF1htQZUmdInSF1xvF9y767d/6ZmbHryCqzM7/lmV3XnhjVGVJnSJ0hdYbUGVJnSJ0hdYbUGX+tH3Jm3/31n46v8XRXT2d+XXPW3zhwf+zY8V3NMqozpM6QOkPqDKkzpM6QOkPqDKkzpmfLXkd+uj5vtrNiazwvdR1+mnL9TmfnzcZHzDKqM6TOkDpD6gypM6TOkDpD6gypM7b2Lfvuk4RndtG/PrZ26+ksO3bexfnEqM6QOkPqDKkzpM6QOkPqDKkzpM6YXls2u07ryZnnL8fnG7uHx555S+WZtWDrq/RmGdUZUmdInSF1htQZUmdInSF1htQZh96JuTPjdXqn/uvwrNW9cez6vXgnJtv8Ac+QOkPqDKkzpM6QOkPqDKkz3lhbNruf/rWxc/363NzTnV5Hjn0Nj/jcWcbHWlvGb/kDniF1htQZUmdInSF1htQZUmdMry17PHhjt7Kd919+7g2SryPXWF/xtv5b2reM3/IHPEPqDKkzpM6QOkPqDKkzpM54Y7ZsZ5XU6f3+16/x2vje6ec+P/cc6ROjOkPqDKkzpM6QOkPqDKkzpM6QOmP6ScxZn3sO8j5y7L1xL2Ofe7vo+NhZRnWG1BlSZ0idIXWG1BlSZ0idIXXGoV3+x0d8bt/9M88ovoZH7MxknT72yexvaVRnSJ0hdYbUGVJnSJ0hdYbUGVJnbM2W7ew+vz4/9Gc+M/p6OGLnuuM7sLaMCf6AZ0idIXWG1BlSZ0idIXWG1BlbT2I+zQ/NrvbaWQt2Lc/X3cNjv7HP2M4+/uMzzzKqM6TOkDpD6gypM6TOkDpD6gypM7beifkvp/7/v05f48wu/9/ddW32e5/rYVRnSJ0hdYbUGVJnSJ0hdYbUGVJnbM2W7bxf8umn1/LKs9Nnfg0/m/XddXOzjOoMqTOkzpA6Q+oMqTOkzpA6Q+qMN/Ytu47sXH9mlm7sPnLsa/nMOzuxfW4/N6M6Q+oMqTOkzpA6Q+oMqTOkzpA64419y2ZnZ9bXh61fd/Z8r+Fdjc93HV4PN3Z6ZvEXozpD6gypM6TOkDpD6gypM6TOkDpja5f/2TVPZ9Zpzd7L+t5j9/CI9Wcy/6Tf9xejOkPqDKkzpM6QOkPqDKkzpM6QOuPQOzHHdnYDO/3mynv5iJ23gV7LVzuzc9oTozpD6gypM6TOkDpD6gypM6TOkDpjerZs52nAnXcAzH5vdj3Xa/JqT8euW7/umZmxJ0Z1htQZUmdInSF1htQZUmdInSF1xvRs2ZlZnNm9x8ZzXzs7nV0fe1vB0yqzsTP7m80yqjOkzpA6Q+oMqTOkzpA6Q+oMqTPeeCfm+jzNmdVjp1dn3ZPfG595/cnOM/8Hs+f7xajOkDpD6gypM6TOkDpD6gypM6TO+Mou/+Njn94GMD7fmZ3JXhvHrs/mra88W7+DMaM6Q+oMqTOkzpA6Q+oMqTOkzpA6Y2u27Iz1fcZmdwM7/YaAa+M5zTMr8tbfKfCLUZ0hdYbUGVJnSJ0hdYbUGVJnSJ3xB8yWje3MjK2vFLsnv3f6vZs7Z55lVGdInSF1htQZUmdInSF1htQZUmdszZbtzN2cWWG1fi/3w1l21oKtr2lbf5PA7JnHjOoMqTOkzpA6Q+oMqTOkzpA6Q+qMN2bLzrwd89rYrWx2JdbOdV8fmyObnfFaP2LMqM6QOkPqDKkzpM6QOkPqDKkzpM6Yficm/3VGdYbUGVJnSJ0hdYbUGVJnSJ0hdYbUGVJnSJ0hdYbUGVJnSJ0hdYbUGVJnSJ0hdYbUGVJnSJ0hdYbUGVJnSJ0hdYbUGVJnSJ0hdYbUGVJnSJ0hdYbUGVJfFX8DW5ub3FTRHW4AAAAASUVORK5CYII=","data:image/png;base64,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"]
 qrCodes.valec=testCodes[location.hostname==='laborator-mereni.retrodahlia256.chatgpt.site'?1:0]
+qrCodes.sila=["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeoAAAHqCAAAAADuBlLmAAAIRklEQVR4nO3dQY7bNgBAUbnI/a+sLgMUKkuatCfFf2+ZsWRlPjgLgqRe90XDXz/9AHyL1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ/ya/eDryNfdD/e7J79tfMLa+v1mn2rnzk+e7rxj9uQ5ozpD6gypM6TOkDpD6gypM6TOkDpjerbst/X3AszOfY3npWY/9/TT+z+f8d/vsv5818c+9/Qss4zqDKkzpM6QOkPqDKkzpM6QOkPqjDdmy9ZXbK1fu/65MyvFdpy5387vdMyozpA6Q+oMqTOkzpA6Q+oMqTOkztiaLTttvEdxPFO0vhrtNXnt+Dtm91WenptbZ1RnSJ0hdYbUGVJnSJ0hdYbUGVJn/FGzZTvneJ2Zq7qH9ztzzthPMaozpM6QOkPqDKkzpM6QOkPqDKkztmbL7i+sI3sd2ZM5NnvS2fpqtKen31kjt8OozpA6Q+oMqTOkzpA6Q+oMqTOkznhjtuzMCqvx3sgz55Gt/9uZNw6s/9++sWrNqM6QOkPqDKkzpM6QOkPqDKkzpM54/fx5Wjtniu3Mrz1ZPy/tzLXfYFRnSJ0hdYbUGVJnSJ0hdYbUGVJnTK8tm139dH9s/dXs987ufnwNf/q5ObLZp3qy844CozpD6gypM6TOkDpD6gypM6TOkDpjerZsZ05rZ/Zo/Lk/c93X6/DnzswnGtUZUmdInSF1htQZUmdInSF1htQZb5xbNrsianaG6sys1fr6tdfGna+PvQ3g6c7r93tiVGdInSF1htQZUmdInSF1htQZUmdsnfK/M1P0jb2R98fWab2Wn2p87ezvameNnFGdIXWG1BlSZ0idIXWG1BlSZ0idMX3K/5lz968jq6S++16AJzvzhDunuFlbxgR/wDOkzpA6Q+oMqTOkzpA6Q+qMrbVl18ZJYuP7Pd359Pn398SzrTzL7E93VrdZW8YEf8AzpM6QOkPqDKkzpM6QOkPqjDdO+b8m3z555m0A63def9Pk2DfOQVt/j+c6ozpD6gypM6TOkDpD6gypM6TOkDrjjbVls87sRxw7c0ramfVmO3st1+cY15/UqM6QOkPqDKkzpM6QOkPqDKkzpM7Ymi1bPyHs9En94yvOrHh7Td55bP2pzrwJ8zejOkPqDKkzpM6QOkPqDKkzpM6QOuP4OzGf7MwKrZ8QNut+uMuZubQz7wrd+b89MaozpM6QOkPqDKkzpM6QOkPqDKkzju/EHM+HXcszSmfWVV0bs3Snz/Z/srNqbZZRnSF1htQZUmdInSF1htQZUmdInfHr9H7E9b2WZ95rub4+7J58lnU7p5XNri1bn1UzqjOkzpA6Q+oMqTOkzpA6Q+oMqTMO7cRcX4m1Ps915kT/e/na9c/Nrq+bPZ3tzPlrRnWG1BlSZ0idIXWG1BlSZ0idIXXG9GzZmTVPZ1aUrc8U3cvPd+aK9ad6+ukZRnWG1BlSZ0idIXWG1BlSZ0idIXXG68xbKsdXnF4BNr7izFzatTxzt7MWbHZmcfapnhjVGVJnSJ0hdYbUGVJnSJ0hdYbUGVun/K+fa/+063J9pmhsfXbr+tjp/bP/y9k9mbN3fmJUZ0idIXWG1BlSZ0idIXWG1BlSZxw6t2z809m9m9fhfZo7uynXjb93/EaEnd/QLKM6Q+oMqTOkzpA6Q+oMqTOkzpA64/i5ZWdmt8Z2VntdG+evrb9389qYpVv/TY4Z1RlSZ0idIXWG1BlSZ0idIXWG1BnTs2U753PtzPbsrBSbdU8+wc4VO28/2HmW34zqDKkzpM6QOkPqDKkzpM6QOkPqjK+c8j87v7azw3LsXv628ROMv2N8xef2go4Z1RlSZ0idIXWG1BlSZ0idIXWG1BlvzJZdH3u7485bIM883z2835lz2r6xu/WJUZ0hdYbUGVJnSJ0hdYbUGVJnSJ3xxrll1xfOzj9zv/X5q9fGXWavXd9R6twylvgDniF1htQZUmdInSF1htQZUmcc2ol5enXW7LN8bp3b9UO7PT+3O9OozpA6Q+oMqTOkzpA6Q+oMqTOkzpieLXu8ePJzO+eRnTld7J6885kT/Z+ceUfBzm/IqM6QOkPqDKkzpM6QOkPqDKkzpM6Y3ol5ZpXZ/dWZrJ19kPfyE6z/dP3tnU93nmVUZ0idIXWG1BlSZ0idIXWG1BlSZ2ytLdv64uUrdlaZ3R/73tP7Tdef2doy/sEf8AypM6TOkDpD6gypM6TOkDrj+Dsxx86sRts5Je0be0vH99tZ8bbDqM6QOkPqDKkzpM6QOkPqDKkzpM44dMr/mWtPrwXbmY16bXzH+H5n1qqtM6ozpM6QOkPqDKkzpM6QOkPqDKkz3ji37Dq8Q3B2Hulz+xvv4bd9bt5s7PS6OaM6Q+oMqTOkzpA6Q+oMqTOkzpA6Y2u2bMfrCzNKT587M193el/q7DsAvBOTCf6AZ0idIXWG1BlSZ0idIXWG1Bk/Nlv2ZH0N1fp7KM/MtJ3ZxTl7v9k7jxnVGVJnSJ0hdYbUGVJnSJ0hdYbUGVuzZWfO01pfsbV+yv/rzWdbeYJr4wl2dorOMqozpM6QOkPqDKkzpM6QOkPqDKkz3pgt+9zM0+lZpln3D72lcvYJzjCqM6TOkDpD6gypM6TOkDpD6gypM6bficn/nVGdIXWG1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ0idIXWG1BlSZ0idIXWG1FfF33DUk/0kzFllAAAAAElFTkSuQmCC","data:image/png;base64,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"][location.hostname==='laborator-mereni.retrodahlia256.chatgpt.site'?1:0]
+qrCodes.silomer=["data:image/png;base64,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","data:image/png;base64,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"][location.hostname==='laborator-mereni.retrodahlia256.chatgpt.site'?1:0]
+qrCodes.delka=["data:image/png;base64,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","data:image/png;base64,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"][location.hostname==='laborator-mereni.retrodahlia256.chatgpt.site'?1:0]
+qrCodes.mince2=["data:image/png;base64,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","data:image/png;base64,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"][location.hostname==='laborator-mereni.retrodahlia256.chatgpt.site'?1:0]
+qrCodes.mikrometr=["data:image/png;base64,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","data:image/png;base64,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"][location.hostname==='laborator-mereni.retrodahlia256.chatgpt.site'?1:0]
 function showTests(locked){
+ $('testMenu').querySelector('.moreTest').hidden=chapter==='length'
+ const titles=$('testMenu').querySelectorAll('strong')
+ $('practiceMenu').hidden=chapter!=='length'
+ const menu=chapter==='length'?[['Test 1 · Délka a její měření',lengthQuestions.length+' otázek']]:chapter==='force'?[['Síla a její měření','11 otázek'],['Odečet ze siloměru','10 siloměrů']]:[['Pravidla měření v odměrném válci','12 otázek'],['Odečet z odměrných válců','10 válců']]
+ titles.forEach((title,i)=>{if(!menu[i])return;title.textContent=menu[i][0];title.nextElementSibling.textContent=menu[i][1]})
  $('testDialogTitle').textContent=locked?'Tajný box':'Testy'
  $('testLock').hidden=!locked;$('testMenu').hidden=locked
  $('boardTest').textContent=isStudent?'Spustit test':'Spustit na tabuli'
@@ -1514,16 +1744,17 @@ $('testLock').onsubmit=e=>{
  showTests(false)
 }
 qrCodes.stupnice=["data:image/png;base64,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","data:image/png;base64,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"][location.hostname==='laborator-mereni.retrodahlia256.chatgpt.site'?1:0]
-$('shareReading').onclick=()=>{testDialog.close();$('testFolder').focus({preventScroll:true});openQr('stupnice')}
-$('boardReading').onclick=()=>{testDialog.close();testOrigin='drawer';startReadingTest()}
+$('shareReading').onclick=()=>{testDialog.close();$('testFolder').focus({preventScroll:true});openQr(chapter==='force'?'silomer':'stupnice')}
+$('boardReading').onclick=()=>{testDialog.close();testOrigin='drawer';startReadingTest(chapter==='force')}
 $('shareTest').onclick=()=>{
- testDialog.close();$('testFolder').focus({preventScroll:true});openQr('valec')
+ testDialog.close();$('testFolder').focus({preventScroll:true});openQr(chapter==='length'?'delka':chapter==='force'?'sila':'valec')
 }
 $('boardTest').onclick=()=>{
- testDialog.close();testOrigin='drawer';startCylinderQuiz()
+ testDialog.close();testOrigin='drawer';startCylinderQuiz(chapter==='force',chapter==='length')
 }
 function leaveTest(){
  const origin=testOrigin;testOrigin=''
+ if(origin==='lengthDesk'){show('volumeScene');updateBooks();return}
  if(origin==='drawer'){show('volumeScene');showTests(false)}
  else home()
 }
@@ -1536,12 +1767,79 @@ const readBook='<svg viewBox="0 0 36 28" aria-hidden="true"><path fill="#28584b"
 let readRound=[],readIndex=0,readErrors=0,readDone=false,hintGroup=-1,hintStep=0
 const priorLevels=new Map()
 function readMl(n){return String(n/10).replace('.',',')}
-function startReadingTest(){
- readRound=shuffledCopy(readSpecs).map(([tick,min,max,gap])=>{
+// The interval is stored in tenths of a newton to keep decimal scales exact.
+const meterGroups=[
+ [[100,10,5],[100,12,3],[100,15,5],[100,20,5],[100,25,5]],
+ [[10,10,5],[10,15,5],[10,20,5]],
+ [[1,20,5],[1,30,5]]
+]
+const meterHistoryKey='laborator-silomery-v2'
+let previousMeters=read(meterHistoryKey,[])
+function newMeterRound(){
+ const used=new Set()
+ const previous=Array.isArray(previousMeters)?previousMeters:[]
+ const round=meterGroups.flatMap(group=>shuffledCopy(group)).map(([tick,max,gap],index)=>{
+  const prior=previous.find(m=>m?.tick===tick&&m?.max===max)
   const possible=[]
-  for(let k=min+2;k<max-1;k++)if(k%gap&&k!==priorLevels.get(tick))possible.push(k)
+  for(let k=1;k<max;k++){
+   const value=k*tick
+   if(k%gap===0||used.has(value)||prior?.level===k||previous[index]?.tick*previous[index]?.level===value)continue
+   if(index>=5&&index<8&&value%100===0)continue
+   if(index>=8&&value%10===0)continue
+   possible.push(k)
+  }
   const level=possible[Math.floor(Math.random()*possible.length)]
-  priorLevels.set(tick,level)
+  used.add(level*tick)
+  return {tick,min:0,max,gap,level}
+ })
+ previousMeters=round
+ save(meterHistoryKey,round)
+ return round
+}
+let readingForce=false
+const meterNames=['Rozsah siloměru','Gravitační síla','Hmotnost tělesa']
+function drawTestMeter(){
+ const {tick,max,gap,level}=readRound[readIndex]
+ const y=k=>83+299*k/max
+ const pointer=y(level),hook=415+level/max*24
+ const anchor=level-level%gap
+ let svg='<defs><linearGradient id="tBrass"><stop stop-color="#805026"/><stop offset=".43" stop-color="#ffe2a1"/><stop offset="1" stop-color="#965c29"/></linearGradient><linearGradient id="tWeight"><stop stop-color="#3c5454"/><stop offset=".38" stop-color="#e0eae4"/><stop offset="1" stop-color="#526667"/></linearGradient></defs>'
+ svg+='<rect x="28" y="4" width="154" height="13" rx="4" fill="url(#tBrass)" stroke="#75411b"/><circle cx="105" cy="24" r="13" fill="none" stroke="#674427" stroke-width="5"/><rect x="24" y="37" width="162" height="374" rx="10" fill="#fff6dc" stroke="#755028" stroke-width="3"/><rect x="32" y="59" width="56" height="338" rx="6" fill="#bfd4c9" stroke="#567269"/>'
+ svg+='<path d="M60 '+pointer+'V'+hook+'H105v10q0 15 13 5" fill="none" stroke="#455957" stroke-width="5"/>'
+ let coil='M60 56'
+ for(let i=1;i<=38;i++)coil+='L'+(i%2?40:80)+' '+(56+(pointer-56)*i/39)
+ svg+='<path d="'+coil+'L60 '+pointer+'" stroke="#75502e" stroke-width="2.6" fill="none" stroke-linejoin="round"/>'
+ for(const top of [34,400])svg+='<rect x="20" y="'+top+'" width="170" height="21" rx="4" fill="url(#tBrass)" stroke="#795123" stroke-width="2"/>'
+ svg+='<g font-family="Arial" font-weight="bold" font-size="21" fill="#173c39"><text x="146" y="52">N</text>'
+ for(let k=0;k<=max;k++){
+  const major=k%gap===0
+  const mark=hintGroup===0&&(k===0||k===max)||hintGroup===1&&k>=anchor&&k<=(hintStep===0?anchor+gap:level)
+  const color=mark?'#ad3714':'#193d3b'
+  svg+='<path d="M92 '+y(k)+'h'+(major?32:17)+'" stroke="'+color+'" stroke-width="'+(mark?3:major?2.3:1.6)+'"/>'
+  if(major)svg+='<text x="131" y="'+(y(k)+7)+'" fill="'+color+'">'+readMl(k*tick)+'</text>'
+  if(hintGroup===1&&hintStep>0&&k>=anchor&&k<level)svg+='<circle cx="102" cy="'+y(k+.5)+'" r="2.7" fill="#b63f1b"/>'
+ }
+ svg+='</g><path d="M33 '+(pointer-5)+'h43l16 5-16 5H33Z" fill="#be2d17"/>'
+ svg+='<circle cx="110" cy="'+(hook+24)+'" r="10" fill="none" stroke="#576254" stroke-width="4"/><rect x="62" y="'+(hook+31)+'" width="96" height="50" rx="9" stroke="#344c4b" stroke-width="2" fill="url(#tWeight)"/><text x="110" y="'+(hook+65)+'" font-size="26" text-anchor="middle" fill="#284c45" font-weight="bold">?</text>'
+ $('readSvg').innerHTML=svg
+}
+function meterGuide(tick,gap){
+ return [
+  ['Najdi první a poslední rysku stupnice. Jsou vyznačené červeně.','Menší hodnotu napiš do políčka „od“, větší do políčka „do“. Obě hodnoty jsou v newtonech.'],
+  ['Najdi dvě zvýrazněné očíslované rysky kolem ukazatele. Rozdíl jejich hodnot vyděl počtem mezer. Tím zjistíš velikost jednoho dílku.','Jeden dílek odpovídá '+readMl(tick*gap)+' N ÷ '+gap+' = '+readMl(tick)+' N. Od horní zvýrazněné rysky počítej mezery k červenému ukazateli. Pomohou ti tečky.','Vynásob počet teček velikostí dílku. Výsledek přičti k hodnotě horní zvýrazněné rysky.'],
+  ['Zavěšené těleso je v klidu. Na těleso o hmotnosti 1 kg působí na Zemi gravitační síla přibližně 10 N. Hmotnost tedy určíme, když gravitační sílu dělíme 10.','Použij vztah m = Fg ÷ g. Naměřenou sílu v newtonech vyděl deseti. Výsledkem je hmotnost v kilogramech.',(tick===100?'Například při síle 50 N vyjde 50 ÷ 10 = 5 kg.':tick===10?'Například při síle 5 N vyjde 5 ÷ 10 = 0,5 kg.':'Například při síle 3,5 N vyjde 3,5 ÷ 10 = 0,35 kg.')+' Stejně postupuj se svou hodnotou.']
+ ]
+}
+function startReadingTest(force=false){
+ readingForce=force
+ $('readSvg').setAttribute('aria-label',force?'Siloměr se zavěšeným tělesem a stupnicí v newtonech':'Odměrný válec s kapalinou a stupnicí v ml')
+ $('gravityRule').hidden=!force
+ readRound=force?newMeterRound():shuffledCopy(readSpecs).map(([tick,min,max,gap])=>{
+  const id='V'+tick+'-'+max
+  const possible=[]
+  for(let k=min+2;k<max-1;k++)if(k%gap&&k!==priorLevels.get(id))possible.push(k)
+  const level=possible[Math.floor(Math.random()*possible.length)]
+  priorLevels.set(id,level)
   return {tick,min,max,gap,level}
  })
  readIndex=readErrors=0
@@ -1551,6 +1849,7 @@ function startReadingTest(){
  show('readingTest');readPage()
 }
 function drawReading(){
+ if(readingForce)return drawTestMeter()
  const {tick,min,max,gap,level}=readRound[readIndex]
  const y=k=>470-406*k/max
  const width=72+readSpecs.findIndex(a=>a[0]===tick)*5,L=90-width/2,R=90+width/2
@@ -1573,7 +1872,7 @@ function drawReading(){
 function showReadingHint(group,step=0){
  hintGroup=group;hintStep=step
  const {tick,gap}=readRound[readIndex]
- const guides=[
+ const guides=readingForce?meterGuide(tick,gap):[
  ['Najdi nejnižší a nejvyšší rysku. Obě jsou zvýrazněné červeně.','Do políčka „od“ napiš hodnotu nejnižší rysky. Do políčka „do“ patří hodnota nejvyšší rysky.'],
  ['Podívej se na zvýrazněnou část stupnice. Odečti od sebe hodnoty krajních rysek.','Spočítej mezery mezi ryskami. V každé mezeře je tečka.','Rozdíl vyděl počtem mezer. ('+readMl(2*gap*tick)+' ml − '+readMl(gap*tick)+' ml) ÷ počet mezer = jeden dílek.'],
  ['Dívej se v úrovni hladiny. Najdi nejnižší bod jejího prohnutí. Červená čára ti ukáže, kam se dívat.','Najdi nejbližší očíslovanou rysku pod hladinou. Spočítej dílky od ní až k červené čáře.','Počet dílků vynásob velikostí jednoho dílku. Výsledek přičti k hodnotě očíslované rysky pod hladinou.']
@@ -1597,13 +1896,15 @@ function readPage(){
  $('readGroups').replaceChildren();$('readNotice').textContent=''
 
  $('readSubmit').textContent='Ověřit odpovědi'
- readNames.forEach((name,i)=>{
+ const names=readingForce?meterNames:readNames
+ names.forEach((name,i)=>{
+  const unit=readingForce?(i===2?'kg':'N'):'ml'
   const row=document.createElement('div');row.className='readGroup'
   row.innerHTML='<div class="readLabel">'+name+'<button type="button" class="readBook" aria-expanded="false" aria-label="Nápověda – '+name+'">'+readBook+'</button></div><div class="readFields"></div><div class="readHint" hidden></div><div class="readMark"></div>'
   row.querySelector('button').onclick=()=>showReadingHint(hintGroup===i?-1:i)
   for(const label of i===0?['od','do']:['']){
    const field=document.createElement('label')
-   field.innerHTML=label+'<input required inputmode="decimal" aria-label="'+name+' '+label+' v ml" maxlength="9"> ml'
+   field.innerHTML=label+'<input required inputmode="decimal" aria-label="'+name+' '+label+' v '+unit+'" maxlength="9"> '+unit
    row.querySelector('.readFields').append(field)
   }
   $('readGroups').append(row)
@@ -1618,14 +1919,18 @@ $('readForm').onsubmit=e=>{
   document.querySelector('.readLayout').hidden=true
   $('readEnd').hidden=false
   $('readEnd').innerHTML='<h2>Odečet z odměrných válců</h2><p>Počet chyb: <strong>'+readErrors+' z 30</strong></p><p>U každého válce se hodnotí rozsah, nejmenší dílek a objem kapaliny.</p><button class="primary" id="readAgain">Zopakovat test</button>'
-  $('readAgain').onclick=startReadingTest;window.scrollTo(0,0);return
+  if(readingForce){
+   $('readEnd').querySelector('h2').textContent='Odečet ze siloměru'
+   $('readEnd').querySelectorAll('p')[1].textContent='U každého siloměru se hodnotí rozsah, gravitační síla a hmotnost.'
+  }
+  $('readAgain').onclick=()=>startReadingTest(readingForce);window.scrollTo(0,0);return
  }
  const inputs=[...document.querySelectorAll('.readFields input')]
  const invalid=inputs.find(el=>!/^\d+(?:[.,]\d+)?$/.test(el.value.trim()))
- if(invalid){$('readNotice').textContent='Zadej číslo, například 2,5.';invalid.focus();return}
- const {tick,min,max,level}=readRound[readIndex],values=[min*tick,max*tick,tick,level*tick]
+ if(invalid){$('readNotice').textContent=readingForce&&readIndex<5?'Zadej celé číslo.':'Zadej číslo, například 2,5.';invalid.focus();return}
+ const {tick,min,max,level}=readRound[readIndex],values=readingForce?[0,max*tick/10,level*tick/10,level*tick/100]:[min*tick/10,max*tick/10,tick/10,level*tick/10]
  const ok=inputs.map((el,i)=>{
-  const good=Number(el.value.trim().replace(',','.'))===values[i]/10
+  const good=Number(el.value.trim().replace(',','.'))===values[i]
   el.readOnly=true;el.setAttribute('aria-invalid',String(!good));return good
  })
  showReadingHint(-1)
@@ -1633,10 +1938,11 @@ $('readForm').onsubmit=e=>{
   const good=i===0?ok[0]&&ok[1]:ok[i+1]
   if(!good)readErrors++
   label.classList.toggle('bad',!good)
-  label.textContent=good?'✓ Správně':'Správně je '+(i===0?readMl(values[0])+' ml až '+readMl(values[1]):readMl(values[i+1]))+' ml.'
+  const unit=readingForce?(i===2?'kg':'N'):'ml'
+  label.textContent=good?'✓ Správně':'Správně je '+(i===0?fnNumber(values[0])+' '+unit+' až '+fnNumber(values[1]):fnNumber(values[i+1]))+' '+unit+'.'
  })
  $('readNotice').textContent='';readDone=true
- $('readSubmit').textContent=readIndex===9?'Vyhodnotit test':'Další válec →'
+ $('readSubmit').textContent=readIndex===9?'Vyhodnotit test':readingForce?'Další siloměr →':'Další válec →'
 }
 
 let chosenKey=null,unlockTimer
@@ -2186,12 +2492,22 @@ function openPaper(){
  $('paperResult').hidden=!isLiquidStation();
  $('paperResult').textContent=journal[step]?.note||'V = ______ ml';
  $('paperContinue').textContent=isLiquidStation()&&sceneDone?'Zpět ke stolu':isLiquidStation()&&scenePoured&&!sceneSpill?'Zapsat výsledek':'Zpět k měření';
+ if(chapter==='force'){
+  $('paperResult').hidden=false
+  $('paperResult').textContent=journal[step]?.note||forceLessons[step].intro
+  $('paperContinue').textContent='Zpět ke stolu'
+ }
+ if(chapter==='length'){
+  $('paperResult').hidden=false
+  $('paperResult').innerText=journal.filter(Boolean).map(r=>r.note).join('\n')||'Vyber měřidlo v laboratoři.'
+  $('paperContinue').textContent='Zpět ke stolu'
+ }
  sceneModal('paperModal');
 }
 function updateBooks(){
  const ready=!!journal[step]
  $('deskBooks').classList.toggle('ready',ready)
- const name=ready&&isTube()?'Úkol 3 – test pravidel měření':ready&&step===sessions[chapter]?.length-1?'Závěrečný test':'Další úkol'
+ const name=chapter==='length'&&step===3&&ready?'Úkol 5 – test měření délky':(chapter==='force'&&step===2)?'Zpět do knihovny':ready&&isTube()?'Úkol 3 – test pravidel měření':ready&&step===sessions[chapter]?.length-1?'Závěrečný test':'Další úkol'
  $('deskBooks').title=name;$('deskBooks').setAttribute('aria-label','Knihy na stole – '+name)
 }
 $('deskBooks').onclick=()=>{
@@ -2200,6 +2516,14 @@ $('deskBooks').onclick=()=>{
  if(requestReturn())return;
 
  closeSceneModals();closeDrawers()
+ if(chapter==='force'){
+  if(step===2){home();return}
+  step++;newForceTask();showStationScene();frameTaskPaper();return
+ }
+ if(chapter==='length'){
+  if(step===3){testOrigin='lengthDesk';startCylinderQuiz(false,true);return}
+  step++;loadTask();showStationScene();frameTaskPaper();return
+ }
  if(isTube()){testOrigin='';startCylinderQuiz();return}
  if(step+1===sessions[chapter].length){startQuiz();return}
  step++;loadTask();showStationScene()
@@ -2351,7 +2675,7 @@ const instrumentDetails={
 };
 const draftStations={
  area:{prompt:'Vyber měřidlo k určení plochy desky stolu.',allowed:['ruler','tape']},
- force:{prompt:'Vyber měřidlo k měření síly.',allowed:['force']},
+ force:{allowed:['force']},
  mass:{prompt:'Vyber měřidlo k měření hmotnosti.',allowed:['scale']},
  time:{prompt:'Vyber měřidlo k měření doby trvání děje.',allowed:['clock']},
  temperature:{prompt:'Vyber měřidlo k měření teploty.',allowed:['thermo','labThermo']},
@@ -2368,11 +2692,671 @@ function bestCylinderInterval(volume){
 }
 function liquidVolume(){return isTube()?TUBE_VOLUME:TEA_VOLUME}
 function belowScale(){return scenePoured&&sceneAmount<sceneSpecs[sceneCap].min}
+let lengthWork,lenDrag,practice=null
+const caliperValues=[19.2,20.4,21.6,22.3,23.5,24.7,25.8,26.1]
+const microValues=[.62,.76,.83,1.08,1.24,1.37,1.58,1.73,1.86,2.14]
+function startPractice(n,origin){
+ practice={n,origin,saved:{step,journal,lengthWork},values:shuffledCopy(n===2?caliperValues:microValues).slice(0,7),index:0,errors:0}
+ step=n;journal=[]
+ nextPractice()
+}
+function nextPractice(){
+ const p=practice
+ p.missed=false
+ initLength()
+ lengthWork.values[step]=[p.values[p.index]]
+ openLength()
+}
+function exitPractice(){
+ const {origin,saved}=practice
+ step=saved.step;journal=saved.journal;lengthWork=saved.lengthWork
+ practice=null;lenDrag=null
+ if(origin==='drawer'){show('volumeScene');showTests(false)}
+ else home()
+}
+function practiceFinish(){
+ if(!practice||!journal[step]||practice.index>=6)return
+ practice.index++;journal=[]
+ nextPractice()
+}
+function recordPractice(){
+ const p=practice
+ journal[step]={note:lengthWork.records[0]}
+ if(p.index===6){
+  $('practiceTitle').textContent='Test '+p.n+' · '+instrumentDetails[lengthSeries[p.n].correct].name
+  $('practiceScore').textContent='Bez chyby: '+(7-p.errors)+' ze 7'
+  $('practiceErrors').textContent='Počet měření s chybou: '+p.errors
+  $('practiceExit').textContent=p.origin==='drawer'?'Zpět k testům':'Zpět do knihovny'
+  p.finished=true
+  const repeat=$('practiceRepeat')
+  repeat.disabled=true
+  // Druhé klepnutí při zápisu poslední hodnoty nesmí spustit novou sérii.
+  setTimeout(()=>{if(practice===p && p.finished)repeat.disabled=false},700)
+  show('practiceResults')
+  $('practiceTitle').focus()
+  return
+ }
+ lengthWork.help=-1;openLength()
+ lenSay('Správně.')
+ $('lenFinish').textContent='Další měření'
+}
+$('practiceExit').onclick=exitPractice
+$('practiceRepeat').onclick=()=>{
+ if(!practice?.finished||$('practiceResults').hidden)return
+ practice.finished=false
+ practice.index=0;practice.errors=0;journal=[]
+ practice.values=shuffledCopy(practice.n===2?caliperValues:microValues).slice(0,7)
+ nextPractice()
+}
+
+function lenPick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function initLength(){
+ const a=lenPick([12,13,14,15,16,17,18]),b=lenPick([6,7,8,9,10])
+ lengthWork={values:[[a,b],[lenPick([68,70,72,74,75,76,78])],[lenPick(caliperValues)],[lenPick(microValues)]],part:0,records:[]}
+ resetLengthTool()
+}
+function resetLengthTool(){
+ const w=lengthWork
+ lenDrag=null
+ w.angle=lenPick([-12,-8,-6,6,8,12])
+ w.vertical=step===1||step===0&&Math.random()<.5
+ w.x=w.vertical?lenPick([154,250,560,625]):lenPick([65,182,242,300])
+ w.y=w.vertical?lenPick([410,442,470]):lenPick([105,183,290,380])
+ w.wave=step===1;w.help=-1;w.zoom=false
+ w.gap=step===2?34:3.5
+}
+const lenDefs='<defs>'+[['steel','#526768','#f6f7eb','#819598'],['gold','#a26829','#ffe3a2','#bc762c'],['wood','#834625','#e5ad68','#934f29'],['teal','#183e3c','#4f8980','#163b38'],['tape','#e5b34a','#ffe8a0','#ecb644']].map(([id,a,b,c])=>'<linearGradient id="ld'+id+'" x2="0" y2="1"><stop stop-color="'+a+'"/><stop offset=".46" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>').join('')+'</defs>'
+const lrect=(x,y,w,h,fill,r=3,stroke='#394944')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+(fill.startsWith('#')?fill:'url(#ld'+fill+')')+'" stroke="'+stroke+'" stroke-width="1.7"/>'
+const lline=(x,y,u,v,c='#243e3c',t=2,d='')=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+t+'" '+d+'/>'
+const ltext=(x,y,v,size=18,c='#1b3738',angle=0)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="'+size+'" fill="'+c+'" transform="rotate('+angle+' '+x+' '+y+')">'+v+'</text>'
+function lengthGoal(){
+ const w=lengthWork
+ return step===1?[520,449]:[w.part?143+w.values[0][0]*21:143,351]
+}
+function basicMeasure(){
+ const w=lengthWork,tape=step===1,[x,y]=lengthGoal(),red='#bd411d'
+ let a=''
+ if(!tape){
+  const width=w.values[0][0]*21,h=w.values[0][1]*21
+  a+=lrect(143,351-h,width,h,'#faefd4',0,'#614f38')
+  a+=lline(143+width,351,143+width,351-h,w.part?red:'#614f38',w.part?4:2)+lline(143,351,143+width,351,w.part?'#614f38':red,w.part?2:4)
+  a+=ltext(143+width/2,351-h/2+6,w.part?'Strana b':'Strana a',24,'#814022')
+ }else{
+  const top=449-w.values[1][0]*4.5
+  a+=lrect(14,449,731,30,'wood')+lrect(111,top+18,20,431-top,'teal')+lrect(474,top+18,20,431-top,'teal')
+  a+=lrect(119,top+24,367,62,'wood')+lrect(78,top,442,25,'wood')+lline(78,top,520,top,red,3)+lline(520,top,635,top,red,2,'stroke-dasharray="6 5"')
+  for(const x of [98,462])a+=lrect(x,432,45,17,'steel')
+  for(const x of [140,465])a+='<circle cx="'+x+'" cy="'+(top+48)+'" r="5" fill="#584122"/>'
+ }
+ const angle=(w.vertical?-90:0)+w.angle
+ a+='<g data-move="scale" transform="translate('+w.x+' '+w.y+') rotate('+angle+')">'
+ if(!tape){
+  a+=lrect(-18,0,456,59,'gold',4,'#865627')
+  for(let n=0;n<=200;n++){
+   const X=2.1*n
+   a+=lline(X,0,X,n%10===0?21:n%5===0?15:8,n===0?red:'#3b2b1d',n%10===0?1.9:.85)
+   if(n%10===0)a+=ltext(X,39,n/10,15,n===0?red:'#301f10',w.vertical?90:0)
+  }
+  a+=ltext(380,54,'cm',13)
+ }else{
+  const wave=u=>w.wave?17*Math.sin(u/405*4*Math.PI):0
+  // Arc length calibration keeps the wavy tape the same length as the flat tape.
+  let pts=[{x:0,y:0}],u=0
+  for(let k=1;k<=90;k++){
+   for(let j=0;j<12;j++){const slope=(wave(u+.05)-wave(u))/.05;u+=.375/Math.hypot(1,slope)}
+   pts.push({x:u,y:wave(u)})
+  }
+  const path=pts.map(p=>p.x+','+p.y).join(' ')
+  a+='<polygon points="'+path+' '+pts.slice().reverse().map(p=>p.x+','+(p.y+45)).join(' ')+'" fill="url(#ldtape)" stroke="#704920" stroke-width="2"/>'
+  pts.forEach(({x,y},n)=>{
+   a+=lline(x,y,x,y+(n%10===0?21:n%5===0?15:8),n%10===0?red:'#44301c',n%5===0?2:1.3)
+   if(n%5===0&&n<90)a+=ltext(x,y+34,n,16,n%10===0?red:'#402a17',90)
+  })
+  a+=lrect(-4,-6,4,56,'steel')+lrect(u-3,-4,40,66,'teal',10)+ltext(u+12,29,'cm',14,'#fff8df',90)
+ }
+ return a+'</g>'
+}
+function caliperArt(){
+ const w=lengthWork,diam=w.values[2][0],r=diam*3.5,x=92+w.gap*7,closed=contact()
+ let a=lrect(48,42,665,53,'steel')+lrect(56,27,36,231,'steel',5)
+ for(let i=0;i<82;i++){
+  a+=lline(92+i*7,95,92+i*7,i%5?85:73)
+  if(i%5===0)a+=ltext(92+i*7,66,i,15)
+ }
+ a+='<circle cx="'+(92+r)+'" cy="193" r="'+r+'" fill="url(#ldgold)" stroke="#8c5a26" stroke-width="3"/><circle cx="'+(92+r)+'" cy="193" r="'+(r-10)+'" fill="none" stroke="#99652d" stroke-width="2" stroke-dasharray="3 4"/>'
+ a+=ltext(92+r,211,'1',56,'#925925')+ltext(92+r,236,'★  ★  ★',14,'#925925')
+ a+='<g data-move="jaw">'+lrect(x,97,36,161,'steel')+lrect(x-14,98,162,37,'steel',5)+lrect(x+72,102,72,28,'teal')+ltext(x+108,122,'0,1 mm',15,'#fff')+Array.from({length:11},(_,n)=>lline(x+6.3*n,98,x+6.3*n,n%5?111:120)).join('')+'</g>'
+ a+=ltext(588,180,closed?'Čelisti se dotýkají mince':'Posuň čelist doleva',20)+ltext(588,214,closed?'Odečti průměr.':'←',26,'#964624')
+ const offset=Math.max(0,Math.floor(w.gap)-3),sx=v=>55+(v-offset)*45
+ const start=sx(w.gap),digit=Math.round(w.gap*10)%10
+ a+=lrect(12,307,736,190,'#fcf7e6',9,'#817357')+ltext(380,334,'Hlavní stupnice · mm',18)
+ for(let k=offset;k<=offset+14;k++){
+  const X=sx(k),mark=closed&&w.help>=0&&k===Math.floor(w.gap)
+  a+=lline(X,393,X,369,mark?'#c73b16':'#273939',mark?4:2)+ltext(X,363,k,18,mark?'#c73b16':'#273939')
+ }
+ a+=lrect(start-21,394,449,94,'steel',4)
+ for(let i=0;i<=10;i++){
+  const X=start+i*40.5,mark=closed&&(w.help===0&&i===0||w.help===2&&i===digit)
+  a+=lline(X,394,X,421,mark?'#c73616':'#162f2d',mark?4:2)+ltext(X,443,i,17)
+  if(mark&&i===digit)a+=lline(X,370,X,394,'#c73616',4)
+ }
+ return a+ltext(start+202,472,'Nonius · 0,1 mm',18)
+}
+function microArt(){
+ const w=lengthWork,size=w.values[3][0],x=204+w.gap*42,closed=contact()
+ let a='<path d="M183 91V165C183 285 430 285 430 157V90" fill="none" stroke="#1b403e" stroke-width="57"/><path d="M183 91V165C183 285 430 285 430 157V90" fill="none" stroke="url(#ldteal)" stroke-width="47"/>'
+ a+=lrect(143,66,61,44,'steel')+lrect(204,24,size*42,155,'gold',2)+lrect(x,72,448-x,32,'steel')+lrect(415,55,184,66,'steel')
+ a+=ltext(84,97,'Plech',21)+lline(113,88,204,44,'#864827')
+ const drum=472+w.gap*42
+ a+=lline(458,88,drum,88)
+ for(let j=0;j<=w.gap*2;j++)a+=lline(472+j*21,88,472+j*21,j%2?109:66)
+ a+='<g data-move="jaw">'+lrect(drum,39,112,98,'steel',5)+lrect(drum+103,60,35,55,'gold') 
+ for(let k=0;k<8;k++)a+=lline(drum+48+k*7,46,drum+48+k*7,129,'#617476',2)
+ a+='</g>'+ltext(295,238,'0,01 mm',18,'#fff6df')+ltext(587,191,closed?'Lehký dotyk s plechem':'Přibliž vřeteno',20)
+ const edge=88+w.gap*116,div=Math.round(w.gap*100)%50
+ a+=lrect(20,290,719,209,'#fdf8e8',10,'#7c715d')+lrect(40,316,edge-40,158,'steel')
+ a+=lline(46,393,edge,393)
+ for(let k=0;k<=Math.floor((w.gap+1e-6)*2);k++){
+  const X=88+k*58,mark=closed&&w.help>=0&&k===Math.floor(w.gap*2)
+  a+=lline(X,393,X,k%2?428:355,mark?'#c73b16':'#273939',mark?4:2)
+  if(k%2===0)a+=ltext(X,347,k/2,20)
+ }
+ a+=lrect(edge,299,718-edge,190,'steel',4)
+ for(let i=-6;i<=6;i++){
+  const n=(50+div+i)%50,y=393-i*14,mark=closed&&w.help>=1&&i===0
+  a+=lline(edge,y,edge+(n%5?32:55),y,mark?'#c73b16':'#273939',mark?4:2)
+  if(n%5===0)a+=ltext(edge+75,y+6,n,18)
+ }
+ a+=ltext(620,367,'Bubínek',19)+ltext(620,396,'1 dílek',18)+ltext(620,421,'0,01 mm',19)
+ return a
+}
+function contact(){return lengthWork.gap===lengthWork.values[step][0]}
+function lenDraw(){
+ const w=lengthWork,svg=$('lenSvg')
+ let view='0 0 760 510'
+ if(w.zoom){
+  if(step>=2)view=step===2?'125 336 533 161':'45 304 '+Math.max(310,210+w.gap*116)+' 195'
+  else{
+   const [x,y]=lengthGoal(),d=w.values[step][w.part]*(step?4.5:21)
+   view=(x+(step||w.part?0:d)-145)+' '+(y-(step||w.part?d:0)-86)+' 290 195'
+  }
+ }
+ svg.setAttribute('viewBox',view)
+ svg.innerHTML=lenDefs+(step<2?basicMeasure():step===2?caliperArt():microArt())
+ $('lenZoom').textContent=w.zoom?'Celý obrázek':'Zvětšit odečet'
+}
+function lenSay(msg='',bad=false){$('lenMessage').textContent=msg;$('lenMessage').classList.toggle('error',bad)}
+function lenTarget(){
+ const w=lengthWork,[x,y]=lengthGoal()
+ return {x,y,turn:w.vertical===(step===1||w.part===1),flat:!w.angle&&!w.wave}
+}
+function moveLength(x,y,snap=false){
+ const w=lengthWork,t=lenTarget()
+ w.x=limit(x,22,w.vertical?680:520)
+ w.y=limit(y,30,478)
+ if(snap&&t.turn&&t.flat&&Math.abs(t.x-w.x)<=13&&Math.abs(t.y-w.y)<=13){w.x=t.x;w.y=t.y}
+ lenDraw()
+}
+function adjustGap(n){
+ const w=lengthWork
+ w.gap=limit(Math.round(n*100)/100,w.values[step][0],step===2?34:3.5)
+
+ lenSay();lenDraw()
+}
+function lenPoint(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform($('lenSvg').getScreenCTM().inverse())}
+$('lenSvg').addEventListener('pointerdown',e=>{
+ if(e.button!==0||lenDrag||journal[step]||!e.target.closest('[data-move]'))return
+ const w=lengthWork,p=lenPoint(e)
+ lenDrag={id:e.pointerId,x:p.x,y:p.y,left:w.x,top:w.y,gap:w.gap}
+ $('lenSvg').setPointerCapture(e.pointerId);lenSay();e.preventDefault()
+})
+$('lenSvg').addEventListener('pointermove',e=>{
+ const d=lenDrag;if(!d||d.id!==e.pointerId)return
+ const p=lenPoint(e),dx=p.x-d.x
+ if(step<2)moveLength(d.left+dx,d.top+p.y-d.y)
+ else adjustGap(d.gap+dx/(step===2?7:42))
+})
+function releaseLength(e){
+ if(!lenDrag||lenDrag.id!==e.pointerId)return
+ lenDrag=null
+ if(step<2)moveLength(lengthWork.x,lengthWork.y,true)
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])$('lenSvg').addEventListener(type,releaseLength)
+const measurementHints=[
+ [
+ 'Posuň pohyblivou čelist až k minci. V detailu najdi nulu na spodní stupnici, které říkáme nonius.',
+ 'Na horní stupnici přečti celé milimetry vlevo od nuly nonia. Poslední celý milimetr je označen červeně.',
+ 'Najdi rysku nonia, která přesně navazuje na horní rysku. Její číslo vynásob 0,1 mm a přičti k celým milimetrům. Například 18 mm + 4 × 0,1 mm = 18,4 mm.'
+ ],
+ [
+ 'Přibliž vřeteno k plechu. Na pevné stupnici vlevo od bubínku přečti celé milimetry nad vodorovnou čarou. Pokud za nimi vidíš ještě spodní rysku, přičti 0,5 mm.',
+ 'Na otočném bubínku najdi rysku v úrovni vodorovné čáry. Hodnoty rostou směrem nahoru. Každý dílek znamená 0,01 mm.',
+ 'Sečti údaj na pevné stupnici s údajem bubínku. Například 1 mm + 0,5 mm + 12 × 0,01 mm = 1,62 mm.'
+ ]
+]
+function lengthHint(n){
+ const w=lengthWork;w.help=n
+ $('lenHelp').hidden=n<0;$('lenBook').setAttribute('aria-expanded',String(n>=0))
+ if(n>=0){
+  $('lenHelpText').textContent=measurementHints[step-2][n]
+  $('lenHelpNext').textContent=n===2?'Zavřít nápovědu':'Další krok →'
+ }
+ lenDraw()
+}
+$('lenBook').innerHTML=readBook
+$('lenBook').onclick=()=>lengthHint(lengthWork.help<0?0:-1)
+$('lenHelpNext').onclick=()=>lengthHint(lengthWork.help===2?-1:lengthWork.help+1)
+function openLength(){
+ closeSceneModals();closeDrawers()
+ const w=lengthWork,l=lengthSeries[step],panel=$('lenControls')
+ const finished=!!journal[step]
+ $('lenBack').textContent=practice?(practice.origin==='drawer'?'← Zpět k testům':'← Zpět do knihovny'):'← Zpět ke stolu'
+ $('lenBook').setAttribute('aria-expanded',String(w.help>=0))
+ $('lenFinish').textContent='Zpět ke stolu'
+ $('lenOrder').textContent=practice?'Test '+step+' · Měření '+(practice.index+1)+' ze 7 · '+instrumentDetails[l.correct].name:'Úkol '+(step+1)+' z 5 · '+instrumentDetails[l.correct].name
+ $('lenTitle').textContent=l.title;$('lenBook').hidden=step<2
+ $('lenHelp').hidden=w.help<0
+ $('lenField').textContent=step===0?(w.part?'Délka strany b':'Délka strany a'):['','Výška lavice','Průměr mince','Tloušťka plechu'][step]
+ $('lenPrompt').textContent=[
+ 'Přetáhni pravítko k červené straně. Otoč ho a nastav sklon tak, aby s ní bylo rovnoběžné. Začni nulovou ryskou.',
+ 'Změř výšku od podlahy k horní straně desky. Přetáhni pás vedle pravého okraje lavice, vyrovnej sklon a napni ho.',
+ 'Sevři minci mezi vnějšími čelistmi. Táhni pohyblivou čelist doleva, až se dotkne mince. Dole je detail stupnice.',
+ 'Táhni bubínek doleva, až se vřeteno dotkne plechu. Dole je detail stupnice.'
+ ][step]
+ $('lenRecorded').textContent=w.records.join('\n')
+ $('lenForm').hidden=finished;$('lenFinish').hidden=!finished
+ $('lenValue').value='';$('lenUnit').textContent=l.unit
+ lenSay(finished?(step===3?'Úkol 5 otevřeš kliknutím na knihy na stole.':'Výsledek je zapsaný. Další úkol otevřeš přes knihy na stole.'):'')
+ panel.replaceChildren()
+ function button(text,action){
+  const b=document.createElement('button');b.textContent=text
+  b.onclick=()=>{action();lenDraw()};panel.append(b);return b
+ }
+ function rotate(d){
+  w.zoom=false;w.angle=limit(w.angle+d,-24,24);lenSay();moveLength(w.x,w.y,true)
+ }
+ if(!finished){
+  if(step<2){
+   if(!step)button('Otočit o 90°',()=>{w.vertical=!w.vertical;w.zoom=false;lenSay();moveLength(w.x,w.y,true)})
+   button('↶ 2°',()=>rotate(-2));button('↷ 2°',()=>rotate(2))
+   if(step===1){
+    const stretch=button(w.wave?'Napnout pás':'Povolit pás',()=>{w.wave=!w.wave;stretch.textContent=w.wave?'Napnout pás':'Povolit pás';w.zoom=false;lenSay();moveLength(w.x,w.y,true)})
+   }
+  }
+ }
+ button(w.zoom?'Celý obrázek':'Zvětšit odečet',()=>{w.zoom=!w.zoom}).id='lenZoom'
+ show('lengthLab');lenDraw()
+}
+$('lenForm').onsubmit=e=>{
+ e.preventDefault()
+ const w=lengthWork,l=lengthSeries[step]
+ if(journal[step])return
+ if(step<2){
+  const t=lenTarget()
+  if(!t.turn||w.angle)return lenSay(step===0?'Přilož pravítko rovnoběžně s červenou stranou.':'Metr je šikmo. Srovnej ho se svislou nohou lavice.',true)
+  if(w.wave)return lenSay('Pás je zvlněný. Napni ho a znovu ho přilož.',true)
+  const along=w.vertical?w.y-t.y:w.x-t.x,across=w.vertical?w.x-t.x:w.y-t.y
+  if(Math.abs(along)>1)return lenSay(step?'Nulová ryska musí být na úrovni podlahy.':'Srovnej nulovou rysku se začátkem červené strany.',true)
+  if(across<0||across>13)return lenSay('Přisuň stupnici těsně k měřené hraně.',true)
+ }else if(!contact())return lenSay(step===2?'Mezi čelistí a mincí je ještě mezera.':'Vřeteno se ještě nedotýká plechu.',true)
+ const value=w.values[step][w.part],raw=$('lenValue').value.trim().replace(',','.')
+ if(!/^\d+(?:\.\d+)?$/.test(raw)||Number(raw)!==value){
+  if(practice&&!practice.missed){practice.errors++;practice.missed=true}
+  return lenSay('Zkontroluj odečet stupnice a jednotku.',true)
+ }
+ w.records.push($('lenField').textContent+' = '+fnNumber(value)+' '+l.unit)
+ if(practice)return recordPractice()
+ if(step===0&&!w.part){
+  w.part=1;w.zoom=false
+  openLength();lenSay('Správně. Teď změř druhou stranu obdélníku.');return
+ }
+ journal[step]={note:w.records.join(' · ')}
+ w.help=-1;openLength()
+}
+function lengthToDesk(){
+ show('volumeScene');updateBooks()
+ if(journal[step]){
+  $('taskPaperNumber').textContent='Úkol '+(step+1)+' ✓'
+  sceneMessage(step===3?'Úkol 5 – test měření délky otevřeš kliknutím na knihy na stole.':'Další úkol otevřeš kliknutím na knihy na stole.','good')
+ }
+}
+$('lenFinish').onclick=()=>practice?practiceFinish():lengthToDesk()
+$('lenBack').onclick=()=>practice?exitPractice():lengthToDesk()
+
+const forceLessons=[
+ {title:'Gravitační síla',prompt:'Změř gravitační sílu působící na čokoládu a závaží.',max:20,
+ intro:'Kliknutím na čokoládu nebo závaží přidáš jeden kus. Kliknutím na zavěšený předmět ho sundáš. Sestav hmotnosti z tabulky a odečti sílu.',
+ head:['Předmět','m (g)','m (kg)','F<sub>g</sub> (N)'],
+ rows:[],
+ question:'Hmotnost m dosaď v kilogramech. Jak vypočítáš gravitační sílu v newtonech?',
+ answers:['F_g = m ÷ 10','F_g = m · 10','F_g = m + 10'],key:1,
+ help:'Vyděl naměřenou sílu hmotností v kilogramech. Jaký podíl vyjde v každém řádku?',
+ result:'F_g = m · g\nNa Zemi g ≈ 10 N/kg\nNapříklad 0,2 kg · 10 N/kg = 2 N\nDvojnásobné hmotnosti odpovídá dvojnásobná gravitační síla.'},
+ {title:'Třecí síla',prompt:'Změř třecí sílu při tažení kvádru.',max:10,
+ intro:'Vyber povrch a táhni kvádr. Odečti sílu při rovnoměrném pohybu. Na dřevě porovnej kvádr bez zátěže, na boku a nakonec se závažím.',
+ head:['Povrch','Kvádr','Fₜ (N)'],
+ rows:[['Sklo',0.1],['Koberec',0.5],['Smirkový papír',0.7],['Dřevo',0.3,'bez zátěže'],['Dřevo',0.3,'na boku'],['Dřevo',0.3,'+ 1 kg']],
+ question:'Porovnej tři pokusy na dřevě. Kdy byla třecí síla největší?',
+ answers:['Při otočení na bok','Ve všech případech byla stejná','Po přidání závaží'],key:2,
+ help:'Porovnej řádek Dřevo bez zátěže s posledními dvěma řádky.',
+ result:'Závěr: Při rovnoměrném pohybu je velikost tažné síly stejná jako velikost třecí síly. Třecí síla NEZÁVISÍ na velikosti styčné plochy, ale ZÁVISÍ na velikosti tlakové síly a druhu povrchů.'},
+ {title:'Magnetická síla',prompt:'Zjisti, jak se mění magnetická síla se vzdáleností.',max:5,
+ intro:'Nastav mezeru mezi magnetem a železným válečkem. Siloměr drží váleček na hladké vodorovné podložce. Odečti sílu při pěti různých vzdálenostech.',
+ head:['Mezera (cm)','Síla (N)'],rows:[[1,4.5],[2,2.5],[3,1.5],[4,0.75],[5,0.25]],
+ question:'Co se při tomto pokusu děje, když magnet vzdalujeme od železa?',
+ answers:['Přitažlivá síla slábne.','Přitažlivá síla roste.','Přitažlivá síla se změní v odpudivou.'],key:0,
+ help:'Porovnej údaj při mezeře 1 cm a při mezeře 5 cm.',
+ result:'Magnetická síla působí na dálku. Magnet přitahuje železo i bez dotyku. S rostoucí vzdáleností přitažlivá síla slábne.'}
+]
+let forceState,forceFrame
+function gravityRow(bars,n){
+ return bars?[n===1?'1 čokoláda':n+' '+(n<5?'čokolády':'čokolád'),100*n,n]:['Závaží',n,0]
+}
+const loadTypes=[100,100,200,500,1000,2000].map((grams,k)=>({
+ grams,name:k===0?'Čokoláda 100 g':grams>=1000?grams/1000+' kg':grams+' g'
+}))
+function pieceArt(k){
+ const text=(x,y,v,color,size)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+color+'" font-family="Georgia" font-size="'+size+'" font-weight="bold">'+v+'</text>'
+ if(!k)return '<rect x="14" y="2" width="52" height="72" rx="4" fill="#903d27" stroke="#502215" stroke-width="3"/><path d="M17 6h13v13H17zM33 6h14v13H33zM50 6h13v13H50z" fill="#4a2116"/><path d="M14 24h52v36H14z" fill="#ffe5aa"/>'+text(40,39,'ČOKO','#562814',14)+text(40,54,'100 g','#562814',13)
+ const w=46+k*6,x=40-w/2
+ return '<circle cx="40" cy="11" r="8" fill="none" stroke="#775228" stroke-width="4"/><rect x="27" y="15" width="26" height="12" rx="3" fill="#d2a35d" stroke="#542f15"/><rect x="'+x+'" y="24" width="'+w+'" height="49" rx="7" stroke="#354242" stroke-width="2.5" fill="#9ba8a6"/><path fill="#ffffff70" d="M'+(x+6)+' 27h9v42h-9z"/><path stroke="#495550" stroke-width="3" d="M'+x+' 66h'+w+'"/>'+text(40,55,loadTypes[k].name,'#172d2a',19)
+}
+loadTypes.forEach(({name},k)=>{
+ const b=document.createElement('button')
+ b.setAttribute('aria-label','Zavěsit '+(k?'závaží ':'')+name)
+ b.innerHTML='<svg viewBox="0 0 80 78" aria-hidden="true">'+pieceArt(k)+'</svg>'+(k?name:'100 g')
+ b.onclick=()=>changeLoad(k)
+ $('loadShelf').append(b)
+})
+function changeLoad(kind,remove=-1){
+ const l=forceLessons[0],s=forceState,items=s.items.slice()
+ if(remove<0)items.push(kind)
+ else{
+  const k=items.splice(remove,1)[0],button=$('loadShelf').children[k]
+  button.classList.remove('returned');void button.offsetWidth;button.classList.add('returned')
+ }
+ const grams=items.reduce((sum,k)=>sum+loadTypes[k].grams,0)
+ if(grams>l.max*100){
+  triggerAlarm('Překročils rozsah siloměru, siloměr je nenávratně zničen.')
+  return
+ }
+ s.previous=s.displayValue||0
+ s.items=items
+ $('loadList').replaceChildren()
+ items.forEach((k,j)=>{
+  const button=document.createElement('button')
+  button.textContent=loadTypes[k].name+' ×'
+  button.setAttribute('aria-label','Sundat '+loadTypes[k].name)
+  button.onclick=()=>changeLoad(null,j)
+  $('loadList').append(button)
+ })
+ const last=l.rows.length-1
+ if(last>=s.required&&!s.records[last])l.rows.pop()
+ if(!items.length){
+  cancelAnimationFrame(forceFrame);s.ready=s.busy=s.zoom=false;s.index=-1
+  forcePicture(0);forceControls();forceMessage('');return
+ }
+ const bars=items.filter(k=>k===0).length
+ const row=bars===items.length?gravityRow(true,bars):bars?['Čokoláda a závaží',grams,-bars]:gravityRow(false,grams)
+ let i=l.rows.findIndex(r=>r[1]===grams&&r[2]===row[2])
+ if(i<0){i=l.rows.length;l.rows.push(row)}
+ measureForce(i)
+}
+function removePiece(e){
+ const g=e.target.closest('[data-piece]')
+ if(!g)return
+ if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return
+ e.preventDefault();changeLoad(null,Number(g.dataset.piece))
+}
+$('forceArt').addEventListener('click',removePiece)
+$('forceArt').addEventListener('keydown',removePiece)
+function forceComplete(){
+ return forceLessons[step].rows.slice(0,forceState.required).every((_,i)=>forceState.records[i])
+}
+function newForceTask(){
+ cancelAnimationFrame(forceFrame)
+ if(step===0){
+  const pool=shuffledCopy(Array.from({length:19},(_,i)=>i+2))
+  forceLessons[0].rows=[gravityRow(true,1),gravityRow(true,pool[0]),...pool.slice(1,4).sort((a,b)=>a-b).map(n=>gravityRow(false,n*100))]
+  $('loadList').replaceChildren()
+ }
+ forceState={items:[],index:-1,records:[],busy:false,ready:false,solved:false,required:forceLessons[step].rows.length}
+}
+const fnNumber=n=>n.toLocaleString('cs-CZ',{maximumFractionDigits:3})
+function forceValue(i){
+ const row=forceLessons[step].rows[i]
+ return step===0?row[1]/100:step===1?row[1]*(row[2]==='+ 1 kg'?20:10):row[1]
+}
+function updateMeterZoom(){
+ const art=$('forceArt').querySelector('svg')
+ if(!art)return
+ const zoom=forceState.zoom
+ art.setAttribute('viewBox',zoom?art.dataset.detail:art.dataset.full)
+ $('meterZoom').textContent=zoom?'Zobrazit celý pokus':'Zvětšit stupnici'
+ $('meterZoom').setAttribute('aria-pressed',String(!!zoom))
+}
+$('meterZoom').onclick=()=>{forceState.zoom=!forceState.zoom;updateMeterZoom()}
+function forcePicture(value,travel=0){
+ let detail='105 23 146 290'
+ const {index:i}=forceState,lesson=forceLessons[step],row=lesson.rows[i],vertical=step===0
+ forceState.displayValue=value;const f=value/lesson.max,mark=70+200*f
+ const line=(x,y,a,b,color='#274642',w=2)=>'<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="'+color+'" stroke-width="'+w+'"/>'
+ const rect=(x,y,w,h,fill,r=4,stroke='#503c24')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.6"/>'
+ const label=(x,y,t,size=17,c='#263d38',rotate=0)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" fill="'+c+'" font-family="system-ui" font-weight="700" transform="rotate('+rotate+' '+x+' '+y+')">'+t+'</text>'
+ const brass='url(#fBrass)',iron='url(#fIron)',oak='url(#fOak)'
+ let svg='<svg class="'+(vertical?'vertical':'horizontal')+'" viewBox="'+(vertical?'0 0 360 550':'0 0 700 330')+'" role="img" aria-label="Pružinový siloměr se stupnicí v newtonech"><defs>'
+ for(const [id,a,b,c] of [['Brass','#78411f','#ffd78a','#9b5720'],['Iron','#526468','#f0f3e8','#5a7171'],['Oak','#733619','#cd8e4e','#834222']]){
+ svg+='<linearGradient id="f'+id+'"><stop stop-color="'+a+'"/><stop offset=".43" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>'}
+ svg+='</defs>'
+ // One spring and 20 scale divisions. Rotate the complete instrument for horizontal pulls.
+ let meter='<circle cx="0" cy="14" r="11" fill="none" stroke="#674222" stroke-width="5"/>'+line(0,24,0,42,'#58452b',5)
+ meter+=rect(-54,34,108,264,'#f8f2d9',10)+rect(-49,48,42,237,'#b7cbc2',6)+rect(-57,30,114,19,brass)+rect(-57,288,114,17,brass)
+ meter+=line(-28,mark,-28,320+f*72,'#536260',6)
+ let coil='M-28 50'
+ for(let k=1;k<=32;k++)coil+=' L'+(k%2?-42:-14)+' '+(50+(mark-50)*k/33)
+ meter+='<path d="'+coil+' L-28 '+mark+'" stroke="#684729" fill="none" stroke-width="2.2" stroke-linejoin="round"/>'
+ for(let k=0;k<=20;k++){
+  const y=70+k*10,big=k%(vertical?5:4)===0
+  meter+=line(-5,y,big?17:6,y,'#213d37',big?2.2:1.6)
+  if(big)meter+=label(34,y+5,k*lesson.max/20,vertical?17:22,'#193d39',vertical?0:-90)
+ }
+ meter+='<path d="M-49 '+(mark-4)+'h35l13 4-13 4h-35Z" fill="#c63320"/>'
+ meter+=label(0,45,'N',vertical?15:18,'#352613',vertical?0:-90)
+ const end=320+f*72
+ if(vertical){
+ svg+=rect(20,517,320,18,oak)+rect(28,22,12,495,iron)+rect(16,6,190,14,brass)+rect(19,499,30,20,brass)
+ svg+='<g transform="translate(178 0)">'+meter+'<path d="M-28 '+end+'v8a10 10 0 1 0 18-6" fill="none" stroke="#485855" stroke-width="5"/></g>'
+ if(row){
+  svg+=line(160,end+16,160,end+31,'#69502f',3)
+  const items=forceState.items,n=items.length,cols=Math.min(n,Math.ceil(Math.sqrt(n*2.7))),lines=Math.ceil(n/cols)
+  const size=Math.min(1,202/(cols*82),81/(lines*80)),width=cols*82*size
+  svg+=line(160,end+22,160-width/2,end+32,'#65432b',2)+line(160,end+22,160+width/2,end+32,'#65432b',2)
+  svg+=rect(160-width/2-3,end+31,width+6,lines*80*size+4,'#c59a62',3)
+  items.forEach((k,j)=>{
+   const count=Math.min(cols,n-Math.floor(j/cols)*cols)
+   const x=160-count*41*size+(j%cols)*82*size,y=end+33+Math.floor(j/cols)*80*size
+   svg+='<g data-piece="'+j+'" role="button" tabindex="0" aria-label="Sundat '+loadTypes[k].name+'" transform="translate('+x+' '+y+') scale('+size+')"><rect width="82" height="80" fill="transparent"/>'+pieceArt(k)+'</g>'
+  })
+ }
+ }else{
+ const dragging=step===1,front=dragging?148+travel*104:256,axis=145
+ const handle=front+end+12;detail=(handle-314)+' 103 300 142'
+ if(dragging){
+ const material=row?.[0],side=row?.[2]==='na boku'
+ const surface=({'Sklo':'#b5dfe6','Koberec':'#8e4d44','Smirkový papír':'#64544d'})[material]||oak
+ svg+=rect(10,233,680,38,surface)+rect(10,272,680,18,oak)
+ if(material==='Koberec'||material==='Smirkový papír')for(let k=15;k<685;k+=6)svg+=line(k,240,k+3,230,material==='Koberec'?'#a95b42':'#594437',3)
+ const width=side?110:132,top=side?100:122
+ svg+=rect(front-width,top,width,232-top,oak)+label(front-width/2,185,'1 kg',19,'#fff7dd')
+ if(row?.[2]==='+ 1 kg')svg+=rect(front-102,79,72,43,iron)+label(front-66,108,'1 kg',19)
+ svg+=label(350,313,row?row[0]:'Vyber povrch',20)
+ }else{
+ const gap=row?row[0]*22:110,x=front-60-gap
+ svg+=rect(6,234,688,15,oak)+rect(front-60,94,60,139,iron)+label(front-30,177,'Fe',22)
+ if(row)svg+=rect(x-78,86,78,147,'#295781')+rect(x-39,86,39,147,'#af392a')+label(x-59,169,'S',21,'white')+label(x-20,169,'N',21,'white')
+ if(row)svg+=line(x,269,front-60,269)+line(x,259,x,278)+line(front-60,259,front-60,278)+label(x+gap/2,302,gap/22+' cm',20)
+ }
+ svg+=line(front,axis,front+12,axis,'#485855',5)+'<g transform="translate('+handle+' '+(axis+28)+') rotate(90)">'+meter+'</g>'
+ if(!dragging)svg+=rect(handle-4,164,9,70,iron)+rect(handle-16,224,33,10,brass)
+ if(dragging)svg+=line(handle,axis+28,handle+32,axis+28,'#77481f',5)
+ }
+ $('forceArt').innerHTML=svg+'</svg>'
+ const art=$('forceArt').firstElementChild
+ if(vertical)art.setAttribute('role','group')
+ art.dataset.full=art.getAttribute('viewBox');art.dataset.detail=detail
+ updateMeterZoom()
+}
+
+function forceMessage(text,bad=false){
+ $('forceNote').textContent=text;$('forceNote').classList.toggle('error',bad)
+}
+function forceTable(){
+ const l=forceLessons[step],s=forceState
+ $('forceTable').innerHTML='<thead><tr>'+l.head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+l.rows.map((r,i)=>{
+ const cells=step===0?[(i>=s.required?'Navíc · ':'')+r[0],r[1],s.records[i]?fnNumber(r[1]/1000):'…']:step===1?[r[0],r[2]||'bez zátěže']:[r[0]]
+ cells.push(s.records[i]?fnNumber(step===0?s.records[i].reading:forceValue(i)):'…')
+ return '<tr class="'+(i===s.required?'bonus ':'')+(s.index===i?'current':'')+'">'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+ }).join('')+'</tbody>'
+}
+function forceControls(){
+ const s=forceState,l=forceLessons[step]
+ $('forceStrip').classList.toggle('frictionList',step===1)
+ $('forceStrip').replaceChildren();$('extraForce').replaceChildren()
+ $('gravityLoad').hidden=step!==0
+ if(step!==0)l.rows.forEach((r,i)=>{
+  const b=document.createElement('button')
+  b.textContent=step===1?r[0]+(r[2]?' '+r[2]:''):r[0]+' cm'
+  b.classList.toggle('measured',!!s.records[i])
+  b.setAttribute('aria-pressed',String(i===s.index))
+  b.onclick=()=>measureForce(i)
+  $('forceStrip').append(b)
+ })
+ if(step===1&&s.index>=0){
+  const b=document.createElement('button');b.className='primary';b.textContent='Táhnout kvádr →';b.disabled=s.busy
+  b.onclick=()=>measureForce(s.index,true);$('extraForce').append(b)
+ }
+ $('forceForm').hidden=!s.ready||!!s.records[s.index]
+ forceTable()
+}
+function measureForce(i,pull=false){
+ cancelAnimationFrame(forceFrame)
+ const s=forceState,l=forceLessons[step]
+ s.zoom=false;s.index=i;s.ready=false;s.busy=false
+ $('forceForm').reset()
+ if(step===1&&!pull){
+  forcePicture(0);forceMessage('Stiskni „Táhnout kvádr“ a sleduj červený ukazatel.');forceControls();return
+ }
+ const start=performance.now(),duration=step===1?2900:step===0?300:750,target=forceValue(i)
+ s.busy=true;forceControls()
+ forceMessage(step===1?'Kvádr se rozjíždí…':'Počkej, až se ukazatel ustálí.')
+ function animate(now){
+  const t=Math.min(1,(now-start)/duration)
+  if(step===1){
+   const ratio=t<.18?t/.18*1.25:t<.3?1.25-(t-.18)/.12*.25:1
+   forcePicture(target*ratio,Math.max(0,(t-.18)/.82))
+   if(t>.3)forceMessage('Kvádr se pohybuje rovnoměrně.')
+  }else forcePicture(target+((step===0?s.previous:0)-target)*Math.pow(1-t,3))
+  if(t<1){forceFrame=requestAnimationFrame(animate);return}
+  s.ready=true;s.busy=false;forceControls()
+  forceMessage(s.records[i]?'Toto měření už máš v tabulce.':step===1?'Záznam při rovnoměrném pohybu. Odečti sílu.':'Odečti sílu na stupnici.')
+ }
+ forceFrame=requestAnimationFrame(animate)
+}
+function forceConclusion(){
+ const s=forceState,l=forceLessons[step],box=$('forceEnd')
+ box.replaceChildren()
+ if(s.solved){
+  const text=document.createElement(step===1?'div':'strong')
+  if(step===0)text.className='gravitySummary'
+  if(step===1){
+   text.className='frictionSummary'
+   text.innerHTML='<h3>Závěr</h3><p>Při rovnoměrném pohybu je velikost tažné síly stejná jako velikost třecí síly.</p><section><b>Třecí síla ZÁVISÍ</b><ul><li>na velikosti tlakové síly</li><li>na druhu povrchů</li></ul></section><section><b>Třecí síla NEZÁVISÍ</b><ul><li>na velikosti styčné plochy</li></ul></section>'
+  }else text.innerHTML=l.result.replace('F_g = m · g','<span class="gravityFormula">F<sub>g</sub> = m · g</span>')
+  box.append(text)
+  const back=document.createElement('button');back.className='primary'
+  back.textContent=step===2?'Dokončit měření síly':'Zpět ke stolu'
+  back.onclick=returnForce
+  box.append(back);return
+ }
+ if(!forceComplete())return
+ const q=document.createElement('strong');q.textContent=l.question;box.append(q)
+ const correct=l.answers[l.key]
+ const options=step===0?mixForceAnswers(l.question,correct,l.answers):l.answers
+ options.forEach((a,i)=>{
+  const b=document.createElement('button');b.innerHTML='abc'[i]+') '+a.replace('F_g','F<sub>g</sub>')
+  b.onclick=()=>{
+   if(a!==correct){
+    if(step===0){forceConclusion();box.lastElementChild.textContent=l.help}
+    else{b.disabled=true;hint.textContent=l.help}
+    return
+   }
+   s.solved=true;journal[step]={note:l.result.replace('F_g','Fg')}
+
+   forceMessage(step===2?'Hotovo! Máš za sebou všechny tři pokusy.':'Správně! Další úkol otevřeš kliknutím na knihy na stole.')
+   forceConclusion()
+  }
+  box.append(b)
+ })
+ const hint=document.createElement('p');hint.setAttribute('role','status');box.append(hint)
+}
+$('forceForm').onsubmit=e=>{
+ e.preventDefault()
+ const s=forceState,i=s.index,l=forceLessons[step]
+ if(!s.ready||s.records[i])return
+ const read=id=>Number($(id).value.trim().replace(',','.'))
+ if(step===0&&read('forceKg')!==l.rows[i][1]/1000){forceMessage('Zkontroluj převod. Jeden kilogram má 1 000 gramů.',true);return}
+ const reading=read('forceN'),expected=forceValue(i)
+ const tolerance=step===0&&!Number.isInteger(expected)?0.50000001:0
+ if(!Number.isFinite(reading)||reading<0||reading>l.max||Math.abs(reading-expected)>tolerance){
+  forceMessage(step===0?'Zkontroluj odečet. Mezi dvěma očíslovanými ryskami je pět dílků.':'Zkontroluj odečet. Rozdíl mezi dvěma sousedními čísly na stupnici rozděl na čtyři stejné dílky.',true);return
+ }
+ s.records[i]=step===0?{reading}:true;forceControls()
+ const complete=forceComplete()
+ forceMessage(s.solved?'Další měření je zapsané.':complete?'Tabulka je hotová. Vyvoď závěr.':'Zapsáno. Vyber další měření.')
+ forceConclusion()
+ if(complete)$('forceEnd').scrollIntoView({block:'nearest'})
+}
+function openForce(){
+ closeSceneModals();closeDrawers()
+ if(step===0&&!forceState.introPassed){startForceIntro();return}
+ const s=forceState,l=forceLessons[step]
+ $('forceNum').textContent='Úkol '+(step+1)+' ze 3 · Siloměr 0–'+l.max+' N'
+ $('forceTitle').textContent=l.title;$('forceInstruction').textContent=l.intro
+ $('forceFields').innerHTML=(step===0?'<label>m = <input id="forceKg" inputmode="decimal" required> kg</label>':'')+'<label>F = <input id="forceN" inputmode="decimal" required> N</label>'
+ forcePicture(s.ready?forceValue(s.index):0,s.ready?1:0)
+ forceControls();forceConclusion();forceMessage('')
+ show('forceLab')
+}
+function returnForce(){
+ cancelAnimationFrame(forceFrame);if(step===0&&forceState.items.length)forceState.ready=true;forceState.busy=false
+ show('volumeScene');updateBooks()
+ if(forceState.solved){
+  $('taskPaperNumber').textContent='Úkol '+(step+1)+' ✓'
+  sceneMessage(step===2?'Měření síly je dokončené.':'Další úkol najdeš v knihách na stole.','good')
+ }
+}
+$('forceBack').onclick=returnForce
+
+qrCodes.force=["data:image/png;base64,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","data:image/png;base64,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"][location.hostname==='laborator-mereni.retrodahlia256.chatgpt.site'?1:0]
 function stationPrompt(){
- const prompts={length:['Změř šířku zápisníku.','Změř délku zápisníku.','Změř výšku židle.'],volume:['Změřit objem čaje v hrnku.','Změř objem kapaliny ve zkumavce.','Porovnej stupnice odměrných válců.','Zjisti počáteční objem vody.','Urči objem cínové figurky.','Změř objem mouky.']};
+ if(chapter==='length')return lengthSeries[step].prompt
+ if(chapter==='force')return forceLessons[step].prompt
+ const prompts={volume:['Změřit objem čaje v hrnku.','Změř objem kapaliny ve zkumavce.','Porovnej stupnice odměrných válců.','Zjisti počáteční objem vody.','Urči objem cínové figurky.','Změř objem mouky.']};
  return prompts[chapter]?.[step]||draftStations[chapter]?.prompt||'Vyber vhodné měřidlo.';
 }
 function showStationScene(){selectPart(null);
+ $('deskPlate').hidden=chapter!=='length'||step!==3
+ if(!$('deskPlate').hidden)$('plateEdge').setAttribute('transform','translate(0 '+(1+lengthWork.values[3][0]*1.6)+')')
+ $('deskCoin').hidden=chapter!=='length'||step!==2
+ if(!$('deskCoin').hidden)$('deskCoin').style.width=lengthWork.values[2][0]*.25+'%'
+ $('rectangleSheet').hidden=chapter!=='length'||step!==0
+ if(!$('rectangleSheet').hidden){
+  const [a,b]=lengthWork.values[0]
+  for(const [key,val] of Object.entries({x:(22-a)/2,y:(14-b)/2,width:a,height:b}))$('deskRectangle').setAttribute(key,val)
+ }
+ $('sceneQrBtn').setAttribute('aria-label','QR kód – '+topics.find(t=>t.id===chapter).title)
+ $('forceHotspot').setAttribute('aria-label',chapter==='force'?'Měřit siloměrem':'Prozkoumat siloměr')
+ $('volumeScene').setAttribute('aria-label',topics.find(t=>t.id===chapter).title)
  updateBooks();
  if(isTube())resetPads('volume')
  resetVolumeScene();const tea=isLiquidStation()
@@ -2527,6 +3511,8 @@ $('studyChoices').onclick=e=>{if(e.target.tagName==='BUTTON'&&study?.q===3)check
 $('studyFinish').onclick=()=>{if(study?.q===5)confirmInstrument()}
 function openInstrument(id,source='room',returnTo=null){
  if(!instrumentDetails[id]||sceneAnimating)return;
+ if(chapter==='length'&&id===lengthSeries[step].correct){openLength();return}
+ if(chapter==='force'&&id==='force'){openForce();return}
  if(source==='workbench'&&selected&&selected!==id&&(task.kind==='measure'?['ruler','tape'].includes(selected):cylinderSpec())){
   feedback('Nejdřív ukliď měřidlo dvojklikem nebo přetažením na jeho kartu pod stolem.')
   return
@@ -2563,7 +3549,7 @@ function cancelAlarm(){pendingAlarmAction=null;closeSceneModals()}
 function appropriateInstrument(id){
  if(draftStations[chapter])return draftStations[chapter].allowed.includes(id);
  if(!task)return false;
- if(chapter==='length'&&step<2&&id==='tape')return true;
+
  return task.correct===id;
 }
 function confirmInstrument(){
@@ -2584,10 +3570,12 @@ function confirmInstrument(){
 
   triggerAlarm(detail.name+' není vhodné měřidlo pro tento úkol. Zamysli se, jakou veličinu máš změřit.');return;
  }
+ if(chapter==='length'){openLength();return}
+ if(chapter==='force'){openForce();return}
  if(draftStations[chapter]){
   draftChosen.add(id);
   if(chapter==='density'&&!(draftChosen.has('scale')&&[...draftChosen].some(v=>v!=='scale'))){sceneMessage(id==='scale'?'Správně, potřebuješ hmotnost. Jak získáš i údaje pro objem?':'Správně, potřebuješ údaje pro objem. Jak ještě zjistíš hmotnost?','good');return}
-  sceneMessage('Správná volba měřidla. Praktický úkol tohoto stanoviště zatím připravujeme.','good');return;
+  sceneMessage('Správná volba měřidla.','good');return;
  }
  if(isLiquidStation()&&source==='room'){pickCylinder(detail.cap);return}
  // Existing interactive workbench is the close-up instrument view after choosing correctly.
@@ -2604,7 +3592,32 @@ const roomTools={
 Object.keys(roomTools).forEach(id=>$(id).onclick=()=>openInstrument(roomTools[id],'room'));
 
 $('quizBack').onclick=leaveTest
-if(params.get('test')==='stupnice'){testOrigin='link';startReadingTest()}
+{
+ const row=document.createElement('div')
+ row.className='moreTest'
+ row.innerHTML='<strong>Test 2 · Posuvné měřítko</strong><div>7 měření průměru mince</div><button id="practice2" class="primary"></button><button id="qrPractice2" class="secondary">QR kód pro žáky</button>'
+ $('practiceMenu').append(row)
+ $('practice2').textContent=isStudent?'Spustit test':'Spustit na tabuli'
+ $('practice2').onclick=()=>{testDialog.close();startPractice(2,'drawer')}
+ $('qrPractice2').hidden=isStudent
+ $('qrPractice2').onclick=()=>{testDialog.close();$('testFolder').focus({preventScroll:true});openQr('mince2')}
+}
+{
+ const row=document.createElement('div')
+ row.className='moreTest'
+ row.innerHTML='<strong>Test 3 · Mikrometr</strong><div>7 měření tloušťky plechu</div><button id="practice3" class="primary"></button><button id="qrPractice3" class="secondary">QR kód pro žáky</button>'
+ $('practiceMenu').append(row)
+ $('practice3').textContent=isStudent?'Spustit test':'Spustit na tabuli'
+ $('practice3').onclick=()=>{testDialog.close();startPractice(3,'drawer')}
+ $('qrPractice3').hidden=isStudent
+ $('qrPractice3').onclick=()=>{testDialog.close();$('testFolder').focus({preventScroll:true});openQr('mikrometr')}
+}
+if(params.get('test')==='mince2')startPractice(2,'link')
+else if(params.get('test')==='mikrometr')startPractice(3,'link')
+else if(params.get('test')==='delka'){testOrigin='link';startCylinderQuiz(false,true)}
+else if(params.get('test')==='sila'){testOrigin='link';startCylinderQuiz(true)}
+else if(params.get('test')==='silomer'){testOrigin='link';startReadingTest(true)}
+else if(params.get('test')==='stupnice'){testOrigin='link';startReadingTest()}
 else if(params.get('test')==='valec'){testOrigin='link';startCylinderQuiz()}
 else if(isStudent&&topics.some(t=>t.id===linkedChapter)){start(linkedChapter)}else{home()}
 </script>
