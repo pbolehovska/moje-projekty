@@ -489,7 +489,32 @@ body.library-mode:before{content:"";position:fixed;inset:-10px;z-index:-1;backgr
 #readEnd{text-align:center;padding:24px}
 #testMenu .moreTest{border-top:1px solid #c7ac7a;padding-top:14px;margin-top:15px}
 @media(max-width:600px){.readLayout{grid-template-columns:41% minmax(0,1fr);padding:7px;gap:7px}.readLabel{font-size:14px}.readFields input{width:4.15em}.readBook{width:33px;height:32px}.readFigure{top:8px}#readSvg{height:auto}.readHint{font-size:14px}.readFields label{font-size:14px}#readForm h2{font-size:17px}}
-#measuredTick{font-weight:750;color:#21423b;background:#e6efe2;border-left:3px solid #47755c;padding:7px 10px;border-radius:4px}#studyQuestion mark{background:#ffe29a;color:#53330c;font-weight:800;border-radius:.15em;padding:0 .09em}</style>
+#measuredTick{font-weight:750;color:#21423b;background:#e6efe2;border-left:3px solid #47755c;padding:7px 10px;border-radius:4px}#studyQuestion mark{background:#ffe29a;color:#53330c;font-weight:800;border-radius:.15em;padding:0 .09em}
+/* Keep the room and its percentage-based controls on one canvas. */
+@media (pointer:coarse), (max-width:900px), (max-height:520px){
+ body.scene-mode .page{display:block;width:100%;max-width:none;padding:0;min-height:0}
+ body.scene-mode #volumeScene{height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden}
+ body.scene-mode #roomScene{width:min(100vw,150vh);width:min(100vw,150dvh);border:0;border-radius:0;box-shadow:none}
+ #mobilePaper{display:none}
+}
+@media (orientation:landscape) and (max-height:520px){
+ .room-toolbar button{min-height:26px;padding:4px 8px;font-size:12px}
+ #taskPaper{padding:3px 5px}
+ #taskPaper strong{font-size:clamp(10px,3.2dvh,16px)}
+ #taskPaper #taskPaperText{font-size:clamp(9px,2.65dvh,14px)}
+}
+@media (orientation:portrait) and (pointer:coarse), (orientation:portrait) and (max-width:900px){
+ body.scene-mode #volumeScene{display:block;place-items:normal;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+ #volumeScene::-webkit-scrollbar{display:none}
+ body.scene-mode #roomScene{width:150vh;width:150dvh;height:100%;max-width:none}
+ #roomScene .room-toolbar{position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;right:8px;z-index:16}
+ #roomScene .room-toolbar button{font-size:13px;min-height:34px;padding:6px 10px}
+ #roomScene #sceneMessage{position:fixed;max-width:92vw;font-size:14px;z-index:17}
+ #roomScene #taskPaper{height:13%;width:26.5%;top:67.2%;padding:6px 10px}
+ #roomScene #taskPaper strong{font-size:clamp(15px,2.5dvh,24px)}
+ #roomScene #taskPaper #taskPaperText{font-size:clamp(14px,2.1dvh,21px);line-height:1.13}
+}
+</style>
 </head>
 <body>
 <header><div class="brand"><span class="mark">▧</span> Laboratoř měření</div><div class="headright"><span class="score" id="headerScore"></span><button class="headerbtn" id="homeBtn">Knihovna</button><button class="headerbtn" id="measurementQrBtn" hidden>Žák · QR</button><button class="headerbtn" id="teacherBtn">Pro učitele</button></div></header>
@@ -809,7 +834,14 @@ function updateLibrary(){
  $('shelf').replaceChildren();let shelfRow;topics.forEach((t,index)=>{if(index%4===0){shelfRow=document.createElement('div');shelfRow.className='shelf-row';$('shelf').append(shelfRow)}let b=document.createElement('button');b.className='book';b.style.setProperty('--book',t.color);b.innerHTML='<span class="spine-top">'+t.symbol+'</span><span class="spine-title">'+t.title+'</span><span class="spine-status">'+(qrMode?'QR kód':t.ready?(progress[t.id]?.complete?'✓ Hotovo':'Otevřít'):'Výběr')+'</span>';b.addEventListener('click',()=>{if(qrMode)openQr(t.id);else start(t.id)});shelfRow.append(b)})
 }
 function home(){updateLibrary();show('library')}
-function start(id){resetPads(id);resetDrawers();if(id==="volume")newMeasurement();chapter=id;step=0;journal=[];draftChosen=new Set();if(sessions[id])loadTask();else{task=null;done=false}showStationScene()}
+function frameTaskPaper(){
+ const viewport=$('volumeScene')
+ if(viewport.hidden||viewport.scrollWidth<=viewport.clientWidth)return
+ const paper=$('taskPaper')
+ viewport.scrollLeft=paper.offsetLeft+(paper.offsetWidth-viewport.clientWidth)/2
+}
+matchMedia('(orientation:portrait)').addEventListener?.('change',e=>{if(e.matches)requestAnimationFrame(frameTaskPaper)})
+function start(id){resetPads(id);resetDrawers();if(id==="volume")newMeasurement();chapter=id;step=0;journal=[];draftChosen=new Set();if(sessions[id])loadTask();else{task=null;done=false}showStationScene();frameTaskPaper()}
 function feedback(msg,type=''){const e=$('feedback');e.textContent=msg;e.className='message'+(type?' '+type:'')}
 function taskNumber(){return step+1+(chapter==='volume'&&step>=2?1:0)}
 function loadTask(){
