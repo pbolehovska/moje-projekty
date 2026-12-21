@@ -30,7 +30,7 @@ body.library-mode .page{max-width:none;min-height:100svh;display:grid;place-item
 #library .mode-btn:hover,#library .mode-btn[aria-pressed="true"]{background:#386359;border-color:#d9b685}
 #library .mode-btn small{display:block;color:#e3e5d5;font-size:12px;font-weight:500;line-height:1.2;margin-top:3px}
 #library .mode-symbol{font-size:27px;color:#edc58e;line-height:1}
-.classroom-mode .panel .primary,.classroom-mode .controls button,.classroom-mode .tool{min-height:44px}.classroom-mode #taskText{font-size:17px}.student-mode #teacherBtn,.student-mode #libraryModes,.student-mode #measurementQrBtn{display:none!important}.student-mode .headerbtn{min-height:40px}
+.classroom-mode .panel .primary,.classroom-mode .controls button,.classroom-mode .tool{min-height:44px}.classroom-mode #taskText{font-size:17px}.student-mode #libraryModes,.student-mode #measurementQrBtn{display:none!important}.student-mode .headerbtn{min-height:40px}
 @media(max-width:480px){#library .library-modes{gap:7px;margin-top:8px}#library .mode-btn{font-size:15px;padding:8px 7px;gap:6px}#library .mode-btn small{font-size:10px}#library .mode-symbol{font-size:22px}.qr-card{padding:18px!important}}
 
 /* The poster is native HTML, not an external or embedded picture. */
@@ -666,7 +666,7 @@ body.library-mode:before{content:"";position:fixed;inset:-10px;z-index:-1;backgr
 .tiltActions,.tiltActions label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:bold}
 .tiltActions{margin-top:10px}
 #tiltAngle{width:clamp(135px,28vw,250px);accent-color:#19685d}
-#tiltNote{font-weight:bold}
+
 #tiltText{background:#e2ebdb;border-left:3px solid #19685d;padding:10px}
 #roomScene .tiltOpen{position:absolute;white-space:nowrap;top:102%;right:0;font-size:clamp(11px,1vw,15px);touch-action:manipulation}
 #roomScene .xpHeld .tiltOpen{display:none}
@@ -720,7 +720,7 @@ body.library-mode:before{content:"";position:fixed;inset:-10px;z-index:-1;backgr
 #weighPanel>button{width:100%;margin:5px 0}
 #weighAnswer{width:8ch;text-align:right;padding:8px}
 #weightFeedback,#panState{font-weight:bold}
-#massLab.weighing .feet{display:none}
+
 #massLab.quizOpen .lenCard{display:none}
 #massQuiz{max-width:660px;margin:12px auto;padding:clamp(16px,4vw,36px);background:#fcf4df;border:2px solid #94591c;border-radius:14px;box-shadow:0 6px 22px #512e181f}
 #massOptions{display:grid;gap:10px}
@@ -731,10 +731,10 @@ body.library-mode:before{content:"";position:fixed;inset:-10px;z-index:-1;backgr
 #massLab .lenCard{grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr)}
 #massLab .lenStage{display:flex;flex-direction:column;justify-content:center}
 #massArt{display:block;width:100%;max-height:60dvh;filter:drop-shadow(1px 3px 2px #4020062b)}
-#massLab .feet{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:clamp(12px,1.45vw,16px)}
-#massLab .feet button{background:#fffaea;border:1px solid #a87b41;color:#4a290b;font-size:22px;min-width:49px;min-height:42px;padding:4px 10px;margin:6px 3px;touch-action:manipulation}
+
+
 #massLab button:disabled{opacity:.5;cursor:default}
-#massLock{width:100%;border:1px solid #967038;background:#f9e6bd}
+#massArt [data-foot],#massArt .lockPin{cursor:pointer;touch-action:manipulation}#massVerify[hidden],#weighHelp[hidden],#massHelp[hidden]{display:none}#massLock{width:100%;border:1px solid #967038;background:#f9e6bd}
 #massLock[aria-pressed=true]{background:#dcece3;border-color:#629682}
 #massLab h2{margin:8px 0 12px;font:700 clamp(22px,2.4vw,30px) Georgia}
 #massLab h3{margin:16px 0 4px;font-size:17px}
@@ -742,12 +742,12 @@ body.library-mode:before{content:"";position:fixed;inset:-10px;z-index:-1;backgr
 #massMessage:not(:empty){border-left:3px solid #ad6d23;padding:10px;background:#ffedc8;color:#743510}
 #massMessage.ok{border-color:#307967;background:#dfeedd;color:#17463c}
 @media(max-width:800px) and (orientation:portrait){#massLab .lenCard{grid-template-columns:1fr}#massArt{max-height:43dvh}}
-@media(max-height:540px) and (orientation:landscape){#massLab .lenCard{grid-template-columns:minmax(0,1.25fr) minmax(225px,1fr)}#massArt{max-height:58dvh}#massLab .feet button{min-width:38px;min-height:34px}}
+@media(max-height:540px) and (orientation:landscape){#massLab .lenCard{grid-template-columns:minmax(0,1.25fr) minmax(225px,1fr)}#massArt{max-height:58dvh}}
 #balanceHotspot>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="mark">▧</span> Laboratoř měření</div><div class="headright"><button class="headerbtn" id="homeBtn">Knihovna</button><button class="headerbtn" id="measurementQrBtn" hidden>Žák · QR</button><button class="headerbtn" id="teacherBtn">Pro učitele</button></div></header>
+<header><div class="brand"><span class="mark">▧</span> Laboratoř měření</div><div class="headright"><button class="headerbtn" id="homeBtn">Knihovna</button><button class="headerbtn" id="measurementQrBtn" hidden>Žák · QR</button></div></header>
 <main class="page">
 <section id="library" class="view">
 <div class="shelf-shell" aria-label="Knihovna fyziky"><aside class="physics-poster" id="physicsPoster" aria-label="Fyzikální plakát">
@@ -789,7 +789,7 @@ body.library-mode:before{content:"";position:fixed;inset:-10px;z-index:-1;backgr
 <button id="magnetDoor" class="room-hotspot" aria-label="Skříňka pod magnety" title="Pomůcky pro pokusy s magnety" style="left:45.4%;top:56.2%;width:9.4%;height:4.5%;padding:0;cursor:pointer"></button><button id="electroDoor" class="room-hotspot" aria-label="Skříňka pod generátorem" aria-haspopup="dialog" title="Skříňka s pomůckami pro elektrostatiku"></button>
 <button id="lowerDoor" class="room-hotspot" aria-label="Otevřít pravá dvířka pod vitrínou" title="Skříňka pod vitrínou" aria-haspopup="dialog"></button>
 <button id="deskBooks" class="room-hotspot" title="Knihy na stole – další úkol" aria-label="Knihy na stole – další úkol"></button><button class="room-hotspot" id="cabinetHotspot" aria-label="Prozkoumat prosklenou vitrínu" title="Vitrína"></button>
-<button class="room-hotspot" id="balanceHotspot" aria-label="Prozkoumat váhy"><svg viewBox="0 0 194 156" preserveAspectRatio="none" aria-hidden="true"><g fill="url(#xpGold)" stroke="#452309" stroke-width=".6"><rect x="39" y="127" width="18" height="6" rx="2"/><rect x="128" y="127" width="18" height="6" rx="2"/><circle cx="95" cy="144" r="6"/><path d="M89 144H101" stroke="#1b4338" stroke-width="3"/><path d="M95 44H116V47H95Z M116 47V101 M113 101H119V111L116 121L113 111Z" stroke="#573310" stroke-width="1"/><path d="M111 128L116 122L121 128Z" fill="#c83017"/></g></svg></button>
+<button class="room-hotspot" id="balanceHotspot" aria-label="Prozkoumat váhy"><svg viewBox="0 0 194 156" preserveAspectRatio="none" aria-hidden="true"><g fill="url(#xpGold)" stroke="#452309" stroke-width=".6"><rect x="39" y="154" width="18" height="3" rx="1"/><rect x="128" y="154" width="18" height="3" rx="1"/><circle cx="95" cy="144" r="6"/><path id="roomPin" d="M89 144H101" stroke="#1b4338" stroke-width="3"/><path d="M95 44H108V47H95Z M108 47V80 M105 80H111V88L108 96L105 88Z" stroke="#573310" stroke-width="1"/><path d="M104 102L108 96L112 102Z" fill="#c83017"/><path d="M84 105H106V118H84Z" fill="#ffeabc"/><path d="M87 117v-6m4 6v-4m4 4v-7m4 7v-4m4 4v-6M95 26V110" stroke="#312315" stroke-width="1.5"/></g></svg></button>
 <button class="room-hotspot" id="rulerHotspot" aria-label="Prozkoumat pravítko"></button>
 <button class="room-hotspot" id="clockHotspot" aria-label="Prozkoumat stopky"></button>
 <button class="room-hotspot" id="forceHotspot" aria-label="Prozkoumat siloměr"></button>
@@ -960,9 +960,23 @@ body.library-mode:before{content:"";position:fixed;inset:-10px;z-index:-1;backgr
 <path d="M0 0V-174L188 0ZM24 -23H129L24 -120Z" fill="#d58c25" fill-opacity=".62" fill-rule="evenodd"/>
 <path d="M0 -19H19V0" fill="none" stroke="#6b3010" stroke-width="2.4"/>
 <path id="tiltMarks" stroke="#583317" fill="none" stroke-width="1.4"/>
+</g>
+<g id="tiltDirections" visibility="hidden" pointer-events="none" font-family="Segoe UI, sans-serif" font-size="19" font-weight="700">
+<path d="M360 294V78M360 294H692" fill="none" stroke="#fff9ed" stroke-width="6"/>
+<path d="M360 294V78" stroke="#145492" stroke-width="3.5"/>
+
+<path d="M360 294H692" stroke="#006451" stroke-width="3.5"/>
+
+<rect x="216" y="126" width="133" height="32" rx="7" fill="#fff9ed"/>
+<text x="282" y="149" text-anchor="middle" fill="#145492">Svislý směr</text>
+<rect x="516" y="251" width="178" height="34" rx="7" fill="#fff9ed"/>
+<text x="605" y="275" text-anchor="middle" fill="#006451">Vodorovný směr</text>
+<path d="M360 275H379V294" fill="none" stroke="#a42c17" stroke-width="4"/>
+<rect x="385" y="240" width="55" height="30" rx="6" fill="#fff9ed"/>
+<text x="412" y="263" text-anchor="middle" font-size="22" fill="#a42c17">90°</text>
 </g></svg>
 <div class="tiltActions"><label>Sklon desky <input id="tiltAngle" type="range" min="-16" max="16" step="1" value="-11"></label><button id="tiltFit">Přiložit trojúhelník</button></div>
-<p id="tiltNote" aria-live="polite"></p>
+
 <p id="tiltText" hidden>Provázek ustálené olovnice ukazuje svislý směr. Když je bublina uprostřed mezi ryskami, je deska ve směru vodováhy vodorovná. Jedna odvěsna trojúhelníku pak sleduje provázek a druhá hranu desky. Svírají pravý úhel (90°). Nakloněním desky se směr provázku nezmění.</p>
 </dialog>
 <dialog id="lowerCupboard" aria-label="Skříňka pod vitrínou">
@@ -1059,21 +1073,21 @@ body.library-mode:before{content:"";position:fixed;inset:-10px;z-index:-1;backgr
 <div id="massQuiz" hidden><div class="eyebrow">Měření hmotnosti · Úkol 1</div><h2 id="massQTitle" aria-live="polite"></h2><div id="massOptions"></div><p id="massQNotice" role="status"></p></div>
 <div class="lenCard"><div class="lenStage">
 <svg id="massArt" viewBox="-42 -12 684 660" role="img" aria-label="Rovnoramenné váhy s olovničkou, červenou značkou a aretačním kolíkem"></svg>
-<svg id="massTray" viewBox="0 0 684 165" aria-label="Figurka a otevřená sada závaží"></svg><div class="feet"><div><strong>Levý stavěcí šroub</strong><div><button data-foot="left" data-shift="-1" aria-label="Snížit levou stranu">−</button><button data-foot="left" data-shift="1" aria-label="Zvednout levou stranu">+</button></div></div><div><strong>Pravý stavěcí šroub</strong><div><button data-foot="right" data-shift="-1" aria-label="Snížit pravou stranu">−</button><button data-foot="right" data-shift="1" aria-label="Zvednout pravou stranu">+</button></div></div></div>
+<svg id="massTray" viewBox="0 0 684 165" aria-label="Figurka a otevřená sada závaží"></svg>
 </div><div class="lenPanel">
-<div id="massPrep"><div class="eyebrow">Měření hmotnosti · Úkol 1</div>
-<h2>Příprava vah</h2>
-<p>Zajisti misky aretačním kolíkem a pomocí stavěcích šroubů vyrovnej váhy.</p>
-<h3>Aretační kolík</h3>
+<div id="massPrep"><div class="lenHead"><h2>Příprava vah před vážením</h2><button class="readBook" id="massBook" aria-label="Nápověda" aria-controls="massHelp" aria-expanded="false"></button></div>
+<div id="massHelp" class="readHint" hidden>
+<p>Klikni na aretační kolík uprostřed podstavce a zajisti misky. Červený kolík kolmý k desce znamená, že jsou misky zajištěné. Zelený kolík rovnoběžný s deskou znamená, že jsou volné.</p>
 <p id="massLockState" aria-live="polite"></p>
 <button id="massLock" class="secondary"></button>
-<h3>Olovnička</h3>
-<p>Hrot olovničky má mířit na červenou značku. Tlačítkem <b>+</b> příslušnou stranu zvedneš, tlačítkem <b>−</b> ji snížíš.</p>
+<p>Otáčej stavěcími šrouby pod deskou vah. Kliknutím na <b>pravou polovinu</b> šroubu danou stranu zvedneš, kliknutím na <b>levou polovinu</b> ji snížíš. Oba šrouby fungují stejně.</p>
+<p>Sleduj olovničku. Když její hrot míří na červenou značku, váhy stojí vodorovně.</p></div>
 <p id="massMessage" aria-live="polite"></p>
 <button id="massVerify" class="primary">Ověřit nastavení</button></div>
-<div id="weighPanel" hidden><div class="eyebrow">Měření hmotnosti · Úkol 1</div>
-<h2>Zjisti hmotnost figurky.</h2>
-<p>Přetáhni figurku na levou misku a závaží na pravou. Z misek je můžeš přetáhnout zpět.</p><p>Při nakládání nech misky zaaretované. Pak je uvolni a zkontroluj rovnováhu.</p><button class="secondary" id="weighLock"></button><p id="panState" aria-live="polite"></p>
+<div id="weighPanel" hidden>
+<div class="lenHead"><h2>Zjisti hmotnost figurky.</h2><button class="readBook" id="weighBook" aria-label="Nápověda" aria-controls="weighHelp" aria-expanded="false"></button></div>
+<div class="readHint" id="weighHelp" hidden>
+<p>Přetáhni figurku na levou misku a závaží na pravou. Z misek je můžeš přetáhnout zpět.</p><p>Při nakládání nech misky zaaretované. Pak je uvolni a zkontroluj rovnováhu.</p><button class="secondary" id="weighLock"></button><p>Když je kolík svisle a svítí červeně, jsou misky zaaretované. Kliknutím ho otočíš do vodorovné polohy. Kolík zezelená a misky se uvolní. Při rovnováze míří jazýček na prostřední rysku.</p><p id="panState" aria-live="polite"></p></div>
 <label>m = <input inputmode="numeric" id="weighAnswer" autocomplete="off" aria-label="Hmotnost figurky v gramech"> g</label>
 <button class="primary" id="checkWeight">Zapsat výsledek</button><p id="weightFeedback" role="status"></p></div></div></div></section>
 <section class="view" id="lengthLab" hidden>
@@ -1179,8 +1193,8 @@ const topics=[
  {id:'length',title:'Měření délky',color:'#227a74',symbol:'↔'},
  {id:'area',title:'Měření plochy',color:'#886eb0',symbol:'▦',desc:'Počítání čtverců, měření rozměrů a výpočet obsahu.'},
  {id:'volume',title:'Měření objemu',color:'#3275a5',symbol:'◒'},
- {id:'force',title:'Měření síly',color:'#a75848',symbol:'↕'},
  {id:'mass',title:'Měření hmotnosti',color:'#b38535',symbol:'⚖',desc:'Použití vah, vynulování a porovnávání hmotností.'},
+ {id:'force',title:'Měření síly',color:'#a75848',symbol:'↕'},
  {id:'time',title:'Měření času',color:'#526d97',symbol:'◷',desc:'Práce se stopkami a měření doby děje.'},
  {id:'temperature',title:'Měření teploty',color:'#527c4f',symbol:'°C',desc:'Volba teploměru a odečet teploty.'},
  {id:'density',title:'Určování hustoty',color:'#995e82',symbol:'ρ',desc:'Změření hmotnosti a objemu tělesa a výpočet hustoty.'},
@@ -1580,7 +1594,7 @@ function endQuiz(){
  }
  $('quizPlay').hidden=true;const el=$('quizEnd');el.hidden=false;el.innerHTML='<div class="quizresult">'+quizCorrect+' / '+quizData.length+'</div><div class="actions" style="justify-content:center"><button class="primary" id="finishHome">Zpět do knihovny</button><button class="secondary" id="repeatQuiz">Zopakovat test</button></div>';$('finishHome').onclick=home;$('repeatQuiz').onclick=startQuiz}
 function editLoad(){const id=$('editChapter').value;const data=customQuiz[id]?.length?customQuiz[id]:defaults[id];$('questions').value=data.map(r=>r[0]+' | '+(r[1]?'ano':'ne')+' | '+r[2]).join('\n')}
-$('teacherBtn').onclick=()=>{show('teacher');editLoad()};
+
 $('editChapter').onchange=editLoad;
 $('saveQuestions').onclick=()=>{let rows=$('questions').value.split(/\r?\n/).filter(x=>x.trim()).map(x=>x.split('|').map(v=>v.trim()));if(!rows.length||rows.length>30||rows.some(r=>r.length!==3||!r[0]||!r[2]||!['ano','ne'].includes(r[1].toLowerCase()))){$('teacherFeedback').textContent='Zkontrolujte formát: tvrzení | ano/ne | vysvětlení (1–30 otázek).';$('teacherFeedback').className='message wrong';return}customQuiz[$('editChapter').value]=rows.map(r=>[r[0],r[1].toLowerCase()==='ano',r[2]]);save('laborator-quiz-v1',customQuiz);$('teacherFeedback').textContent='Otázky byly uloženy pro tento prohlížeč.';$('teacherFeedback').className='message good'};
 $('defaultQuestions').onclick=()=>{delete customQuiz[$('editChapter').value];save('laborator-quiz-v1',customQuiz);editLoad();$('teacherFeedback').className='message good';$('teacherFeedback').textContent='Výchozí otázky obnoveny.'};
@@ -2654,7 +2668,7 @@ function drawTilt(){
  $('tiltSquare').setAttribute('transform','translate('+squareX+' '+squareY+')')
  const fit=squareX===360&&squareY===294
  $('tiltFit').textContent=fit?'Odsunout trojúhelník':'Přiložit trojúhelník'
- $('tiltNote').textContent=!fit?'':a===0?'Obě odvěsny přiléhají. Svislý a vodorovný směr svírají pravý úhel (90°).':'Jedna odvěsna sleduje provázek. Co pozoruješ u druhé?'
+ $('tiltDirections').setAttribute('visibility',fit?'visible':'hidden')
 }
 function openTilt(){paintTiltBob();
  squareX=477;squareY=219;tiltDrag=null
@@ -3719,6 +3733,17 @@ function lengthHint(n){
  lenDraw()
 }
 $('lenBook').innerHTML=readBook
+$('weighBook').innerHTML=readBook
+function showWeighHelp(open){
+ $('weighHelp').hidden=!open
+ $('weighBook').setAttribute('aria-expanded',String(open))
+}
+$('weighBook').onclick=()=>showWeighHelp($('weighHelp').hidden)
+$('massBook').innerHTML=readBook
+$('massBook').onclick=()=>{
+ $('massHelp').hidden=!$('massHelp').hidden
+ $('massBook').setAttribute('aria-expanded',String(!$('massHelp').hidden))
+}
 $('lenBook').onclick=()=>lengthHint(lengthWork.help<0?0:-1)
 $('lenHelpNext').onclick=()=>lengthHint(lengthWork.help===2?-1:lengthWork.help+1)
 function openLength(){
@@ -4160,7 +4185,7 @@ function showStationScene(){setScreen(false);selectPart(null);
  $('taskPaper').classList.toggle('tubePaper',isTube())
  $('taskPaper').setAttribute('aria-label','Přečíst úkol a zapsat výsledek');$('teaMug').hidden=!tea;$('taskPaperNumber').textContent=(chapter==='pokusy'?'Pokusy':'Úkol '+taskNumber());$('taskPaperText').textContent=stationPrompt();
  $('mobilePaper').textContent=(chapter==='pokusy'?'Pokusy':'Úkol '+taskNumber())+' · '+stationPrompt();$('paperResult').hidden=!tea;
- if(chapter==='mass'){massPaper();benchLab.take('knight',$('balanceHotspot'))}
+ syncRoomPin();if(chapter==='mass'){massPaper();benchLab.take('knight',$('balanceHotspot'))}
  $('roomScene').setAttribute('aria-label',topics.find(t=>t.id===chapter)?.title||'Fyzikální laboratoř');
  show('volumeScene');
 }
@@ -4312,7 +4337,7 @@ function knight(tag){
 function gramTotal(s){return gramSet.reduce((sum,g,i)=>sum+(s.used[i]?g:0),0)}
 function panCargo(s,prefix,beam,dy){
  if(!s.weigh)return ''
- const group=(x,art)=>'<g transform="translate(0 '+dy+') rotate('+beam+' 300 120) rotate('+(-beam)+' '+x+' 120) translate('+x+' 366)">'+art+'</g>'
+ const group=(x,art)=>'<g data-pan-load="'+x+'" transform="translate(0 '+dy+') rotate('+beam+' 300 120) rotate('+(-beam)+' '+x+' 120) translate('+x+' 366)">'+art+'</g>'
  const weights=gramSet.map((g,i)=>i).filter(i=>s.used[i])
  const size=Math.min(1.45,154/(weights.length*26))
  return group(127,s.onPan?'<g data-load="-1" transform="translate(-50 -118)">'+knight(prefix)+'</g>':'')+
@@ -4337,11 +4362,52 @@ function deskMass(){
  art.innerHTML=balanceArt(s,'deskBalance')
  document.querySelector('[data-tool="knight"]').hidden=s.onPan
 }
+let balanceFrame=0
+function stopBalanceMotion(){
+ cancelAnimationFrame(balanceFrame)
+ balanceFrame=0
+ $('checkWeight').disabled=false
+}
+function releaseBalance(){
+ const s=massSetup
+ if(s.locked)return
+ const svg=$('massArt'),needle=svg.querySelector('.balanceNeedle')
+ const part=id=>svg.querySelector('[clip-path="url(#mass'+id+')"]').parentNode
+ const beam=part('Beam')
+ const pans=[['L',127],['R',474]].map(([id,x])=>[x,[part(id),svg.querySelector('[data-pan-load="'+x+'"]')].filter(Boolean)])
+ const target=needle.transform.baseVal.getItem(1).angle
+ const start=Math.atan((s.left-s.right)*8/290)*180/Math.PI
+ const t0=performance.now(),message=$('panState').textContent
+ if(s.weigh){
+  $('panState').textContent='Počkej, až se misky ustálí.'
+  $('checkWeight').disabled=true
+ }
+ function frame(now){
+  const t=Math.max(0,(now-t0)/1000)
+  const offset=start-target
+  const amplitude=Math.abs(offset)<1?3.5:offset*.2
+  const angle=t>=2.6?target:target+Math.exp(-1.85*t)*(offset*Math.cos(8*t)+amplitude*Math.sin(8*t))
+  beam.transform.baseVal.getItem(1).setRotate(angle,300,120)
+  needle.transform.baseVal.getItem(1).setRotate(angle,0,0)
+  for(const [x,parts] of pans)for(const el of parts){
+   el.transform.baseVal.getItem(1).setRotate(angle,300,120)
+   el.transform.baseVal.getItem(2).setRotate(-angle,x,120)
+  }
+  if(t<2.6)balanceFrame=requestAnimationFrame(frame)
+  else{
+   stopBalanceMotion()
+   if(s.weigh)$('panState').textContent=message
+  }
+ }
+ frame(t0)
+}
 function drawWeigh(){
+ stopBalanceMotion()
+ syncRoomPin()
  const s=massSetup
  $('massArt').innerHTML=balanceArt(s,'mass')
  $('massLab').classList.add('weighing')
- $('massLab').querySelector('.feet').hidden=true
+ 
  $('massPrep').hidden=true;$('weighPanel').hidden=false
  massTray(s)
  $('weighLock').textContent=s.locked?'Uvolnit misky':'Zaaretovat misky'
@@ -4409,7 +4475,7 @@ function dragCargo(svg){
  svg.onkeydown=e=>{if(e.target.hasAttribute('data-load')&&['Enter',' '].includes(e.key)){e.preventDefault();moveCargo(+e.target.dataset.load)}}
 }
 dragCargo($('massArt'));dragCargo($('massTray'))
-$('weighLock').onclick=()=>{massSetup.locked=!massSetup.locked;drawWeigh()}
+$('weighLock').onclick=()=>{massSetup.locked=!massSetup.locked;drawWeigh();releaseBalance()}
 $('checkWeight').onclick=()=>{
  const s=massSetup,fail=t=>$('weightFeedback').textContent=t
  if(s.solved){$('massBack').click();return}
@@ -4425,13 +4491,17 @@ $('weighAnswer').onkeydown=e=>{if(e.key==='Enter')$('checkWeight').click()}
 
 let massSetup
 function resetMass(){
+ stopBalanceMotion()
  const low=Math.floor(Math.random()*3),high=low+3+Math.floor(Math.random()*2)
  const [left,right]=Math.random()<.5?[low,high]:[high,low]
  let grams=21+Math.floor(Math.random()*179)
  if(grams===massSetup?.grams)grams=grams===199?21:grams+1
- massSetup={left,right,grams,question:0,locked:false,done:false,weigh:false,used:gramSet.map(()=>false),onPan:false,solved:false}
+ const sequence=shuffledCopy(massQuestions.map((_,i)=>i))
+ if(sequence.join()===massSetup?.sequence.join())sequence.push(sequence.shift())
+ massSetup={left,right,grams,sequence,question:0,locked:false,done:false,weigh:false,used:gramSet.map(()=>false),onPan:false,solved:false}
+ syncRoomPin()
  $('massLab').classList.remove('weighing');$('massPrep').hidden=false;$('weighPanel').hidden=true
- $('massLab').querySelector('.feet').hidden=false;$('weighAnswer').value=''
+ $('weighAnswer').value=''
 }
 function balanceArt(s,prefix){
  const angle=Math.atan((s.left-s.right)*8/290)*180/Math.PI
@@ -4446,35 +4516,45 @@ function balanceArt(s,prefix){
  const brass='url(#'+prefix+'Brass)'
  const pan=(x,key,points)=>slice(key,points,'translate('+(x0-300)+' '+(y0-120)+') rotate('+beam+' 300 120) rotate('+(-beam)+' '+x+' 120)')
  const screw=x=>{
+  const side=x===155?'left':'right'
+  const controls=prefix==='mass'&&!s.weigh&&!s.done?[-1,1].map(d=>'<rect x="'+(d<0?-57:0)+'" y="578" width="57" height="68" fill="transparent" role="button" tabindex="0" aria-label="'+(d<0?'Snížit ':'Zvednout ')+(x===155?'levou':'pravou')+' stranu" data-foot="'+side+'" data-shift="'+d+'"/>').join(''):''
   const X=300+(x-300)*Math.cos(rad),Y=500+dy+(x-300)*Math.sin(rad)
   return '<g transform="translate('+X+' 0)"><rect x="-12" y="'+Y+'" width="24" height="'+(616-Y)+'" fill="'+brass+'" stroke="#543111"/>'+
    Array.from({length:14},(_,i)=>'<path d="M-12 '+(610-i*7)+'l24 -4" stroke="#432912" stroke-width="2"/>').slice(0,Math.floor((610-Y)/7)).join('')+
-   '<rect x="-30" y="601" width="60" height="17" rx="6" fill="'+brass+'" stroke="#562c11" stroke-width="2"/><rect x="-32" y="615" width="64" height="9" rx="4" fill="#392718"/></g>'
+   '<rect x="-42" y="623" width="84" height="10" rx="5" fill="#382012"/><rect x="-48" y="594" width="96" height="31" rx="6" fill="'+brass+'" stroke="#61360e" stroke-width="2"/><ellipse cy="595" rx="47" ry="6" fill="#dca65a" stroke="#764416"/>'+
+   Array.from({length:17},(_,j)=>'<path d="M'+(-40+j*5)+' 602v19" stroke="#63330e" stroke-width="2"/>').join('')+
+   '<circle class="turnMark" cx="'+((s[side]-3)*11)+'" cy="595" r="4" fill="#412317"/>'+controls+'</g>'
  }
- const wheels=[155,445].map((x,i)=>'<g transform="translate('+x+' 462)"><rect x="-12" y="-20" width="24" height="37" fill="'+brass+'"/><rect x="-37" y="-28" width="74" height="19" rx="4" fill="'+brass+'" stroke="#6b421b" stroke-width="2"/><ellipse cy="-28" rx="36" ry="6" fill="#deb064" stroke="#755028"/>'+
-  Array.from({length:13},(_,j)=>'<path d="M'+(-31+j*5)+' -24v12" stroke="#553412" stroke-width="2"/>').join('')+
-  '<circle cx="'+((i?s.right:s.left)-3)*8+'" cy="-28" r="3" fill="#412317"/></g>').join('')
- const pin='<g transform="translate(300 516)"><ellipse rx="39" ry="26" fill="#321b0d" stroke="#e1ae61" stroke-width="3"/><g transform="rotate('+(s.locked?0:90)+')"><circle r="22" fill="'+brass+'" stroke="#512d12" stroke-width="3"/><rect x="-31" y="-7" width="62" height="14" rx="6" fill="'+(s.locked?'#215349':'#883521')+'" stroke="#fdd888" stroke-width="2"/><circle r="5" fill="#f3d9a8"/></g></g>'
+ const pin='<g class="lockPin" transform="translate(300 516)"><rect x="-50" y="-38" width="100" height="76" fill="transparent"/><ellipse rx="39" ry="26" fill="#321b0d" stroke="#e1ae61" stroke-width="3"/><g transform="rotate('+(s.locked?90:0)+')"><circle r="22" fill="'+brass+'" stroke="#512d12" stroke-width="3"/><rect x="-31" y="-7" width="62" height="14" rx="6" fill="'+(s.locked?'#b32c20':'#196749')+'" stroke="#fdd888" stroke-width="2"/><circle r="5" fill="#f3d9a8"/></g></g>'
  return '<defs><linearGradient id="'+prefix+'Brass"><stop stop-color="#6c370f"/><stop offset=".24" stop-color="#d69744"/><stop offset=".38" stop-color="#fff5c3"/><stop offset=".65" stop-color="#c3893e"/><stop offset=".9" stop-color="#67300b"/><stop offset="1" stop-color="#da9e45"/></linearGradient></defs>'+
- screw(155)+screw(445)+slice('Stand','64,574 64,430 243,430 261,156 338,156 354,430 533,430 533,574',pillar)+
+ screw(155)+screw(445)+slice('Stand','232,459 243,430 261,156 338,156 354,430 368,459',pillar)+
+ '<g transform="'+pillar+'"><svg x="4" y="458" width="592" height="104" viewBox="70 458 458 104" preserveAspectRatio="none">'+art+'</svg>'+
+ [68,440].map(x=>'<svg x="'+x+'" y="458" width="94" height="37" viewBox="201 458 19 37" preserveAspectRatio="none">'+art+'</svg>').join('')+pin+'</g>'+
  pan(127,'L','10,129 118,129 118,125 138,125 138,146 246,385 246,428 10,428')+
  pan(474,'R','355,383 457,144 461,126 488,126 589,375 589,427 355,427')+
  panCargo(s,prefix,beam,dy)+slice('Beam','89,0 505,0 505,137 340,143 334,166 262,166 260,143 89,137','translate('+(x0-300)+' '+(y0-120)+') rotate('+beam+' 300 120)')+
- '<g transform="'+pillar+'">'+wheels+pin+
- '<rect x="304" y="189" width="59" height="12" rx="4" fill="'+brass+'" stroke="#57320e"/><rect x="323" y="418" width="78" height="13" rx="3" fill="'+brass+'" stroke="#57320e"/><path d="M353 430L362 413L371 430Z" fill="#a82112" stroke="#fff4c9" stroke-width="2"/>'+
- '<g transform="rotate('+(-angle)+' 362 195)"><path d="M362 195V349" stroke="#362316" stroke-width="3"/><circle cx="362" cy="195" r="7" fill="'+brass+'" stroke="#613216"/><path d="M355 343H369V352L377 357V380L362 408L347 380V357L355 352Z" fill="'+brass+'" stroke="#5d3212" stroke-width="2"/><path d="M347 379H377M348 359H376" stroke="#60340b" stroke-width="2"/></g></g>'
+ '<g transform="'+pillar+'">'+
+ '<rect x="310" y="182" width="34" height="10" rx="4" fill="'+brass+'" stroke="#57320e"/><rect x="322" y="328" width="46" height="11" rx="3" fill="'+brass+'" stroke="#57320e"/><path d="M338 338L345 325L352 338Z" fill="#b32914" stroke="#fff4c9" stroke-width="2"/>'+
+ '<g transform="rotate('+(-angle)+' 345 187)"><path d="M345 187V280" stroke="#362316" stroke-width="2.5"/><circle cx="345" cy="187" r="6" fill="'+brass+'" stroke="#613216"/><path d="M340 274H350V281L357 286V301L345 321L333 301V286L340 281Z" fill="'+brass+'" stroke="#5d3212" stroke-width="2"/><path d="M333 300H357M334 287H356" stroke="#60340b" stroke-width="2"/></g>'+
+ '<path d="M260 358Q300 365 340 358L347 401Q300 410 253 401Z" fill="#fff1c8" stroke="#71431b" stroke-width="4"/>'+
+ Array.from({length:17},(_,j)=>{const a=j-8;return '<path transform="rotate('+a+' 300 120)" d="M300 398v-'+(a===0?20:a%2?7:13)+'" stroke="'+(a?'#332614':'#b42a17')+'" stroke-width="'+(a?1.8:3)+'"/>'}).join('')+'</g>'+
+ '<g class="balanceNeedle" transform="translate('+x0+' '+y0+') rotate('+beam+')"><path d="M-5 18H5L3 232L0 259L-3 232Z" fill="#203936" stroke="#ffe0a2" stroke-width="1.5"/><path d="M-4 231H4L0 259Z" fill="#ba2716"/><circle r="12" fill="'+brass+'" stroke="#693511" stroke-width="3"/></g>'
+}
+function syncRoomPin(){
+ const locked=chapter!=='mass'||massSetup?.locked
+ $('roomPin').setAttribute('transform',locked?'rotate(90 95 144)':'')
+ $('roomPin').setAttribute('stroke',locked?'#b32c20':'#196749')
 }
 function massDraw(){
+ stopBalanceMotion()
+ syncRoomPin()
  const s=massSetup
  $('massArt').innerHTML=balanceArt(s,'mass')
  $('massLock').setAttribute('aria-pressed',String(s.locked))
  $('massLock').textContent=s.locked?'Uvolnit misky':'Zaaretovat misky'
  $('massLockState').textContent=s.locked?'Misky jsou zaaretované.':'Misky jsou volné.'
+ $('massVerify').hidden=!s.locked||s.left!==s.right
  $('massVerify').textContent=s.done?'Zpět ke stolu':'Ověřit nastavení'
- for(const b of document.querySelectorAll('#massLab [data-foot]')){
-  const n=s[b.dataset.foot]+Number(b.dataset.shift)
-  b.disabled=s.done||n<0||n>6
- }
  $('massLock').disabled=s.done
 }
 function massSay(txt,ok=false){
@@ -4483,34 +4563,39 @@ function massSay(txt,ok=false){
 }
 const massQuestions=[
  ['K čemu slouží stavěcí šrouby?',['K nastavení vah do vodorovné polohy.','K zajištění misek při přidávání závaží.','Ke změně délky ramen vah.']],
- ['K čemu slouží aretační kolík?',['K zajištění misek při nakládání a sundávání předmětů.','K nastavení vah do vodorovné polohy.','K odečtení hmotnosti předmětu.']],
+ ['K čemu slouží aretační kolík?',['K zajištění misek při přidávání a odebírání závaží či těles.','K nastavení vah do vodorovné polohy.','K odečtení hmotnosti předmětu.']],
  ['Co potřebujeme mít ještě k rovnoramenným vahám, abychom mohli vážit?',['Sadu závaží.','Siloměr.','Odměrný válec.']]
 ]
 function bringWeights(){
  if(!roomElectroItem('weightSpot'))benchLab.take('weightSpot',$('lowerDoor'))
 }
 function askMass(){
- const s=massSetup,i=s.question,[question,answers]=massQuestions[i]
+ const s=massSetup,i=s.sequence[s.question],[question,answers]=massQuestions[i]
  $('massQTitle').textContent=question
  $('massQNotice').textContent=''
  const panel=$('massOptions')
  panel.replaceChildren()
- s.order??=shuffledCopy([0,1,2])
+ s.order??=mixForceAnswers(question,0,[0,1,2])
  s.order.forEach((value,k)=>{
   const button=document.createElement('button')
   button.textContent='abc'[k]+') '+answers[value]
   button.onclick=()=>{
-   if(value!==0){$('massQNotice').textContent='Zkus to ještě jednou.';return}
-   s.order=null;s.question++
+   if(!button.isConnected||s!==massSetup)return
+   s.order=null
+   if(value!==0){askMass();$('massQNotice').textContent='Zkus to ještě jednou.';return}
+   if(i===2)bringWeights()
+   s.question++
    if(s.question<massQuestions.length){askMass();return}
-   const ready=!!roomElectroItem('weightSpot')
-   bringWeights();openMass()
-   massSay(ready?'Sadu závaží už máš na stole.':'Sada závaží je teď na stole.',true)
+   openMass()
+   
   }
   panel.append(button)
  })
 }
 function openMass(){
+ showWeighHelp(false)
+ $('massHelp').hidden=true
+ $('massBook').setAttribute('aria-expanded','false')
  closeSceneModals();closeDrawers()
  const asking=massSetup.question<massQuestions.length
  $('massQuiz').hidden=!asking
@@ -4526,14 +4611,25 @@ function adjustMass(side,change){
  s[side]=limit(s[side]+change,0,6)
  massSay('');massDraw()
 }
-for(const btn of document.querySelectorAll('#massLab [data-foot]'))btn.onclick=()=>adjustMass(btn.dataset.foot,+btn.dataset.shift)
+$('massArt').onkeydown=e=>{
+ if(e.target.dataset.foot&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+}
 $('massLock').onclick=()=>{
  if(massSetup.done)return
- massSetup.locked=!massSetup.locked;massSay('');massDraw()
+ massSetup.locked=!massSetup.locked;massSay('');massDraw();releaseBalance()
 }
 $('massArt').onclick=e=>{
+ const {foot,shift}=e.target.dataset
+ if(foot){
+  const old=massSetup[foot],keyboard=document.activeElement===e.target
+  adjustMass(foot,+shift)
+  const half=$('massArt').querySelector('[data-foot="'+foot+'"][data-shift="'+shift+'"]')
+  if(keyboard)half.focus({preventScroll:true})
+  half.parentNode.querySelector('.turnMark').animate([{transform:'translateX('+((old-massSetup[foot])*11)+'px)'},{transform:'translateX(0)'}],180)
+  return
+ }
  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform($('massArt').getScreenCTM().inverse())
- if(Math.abs(pt.x-300)<54&&Math.abs(pt.y-516)<53)$(massSetup.weigh?'weighLock':'massLock').click()
+ if(e.target.closest('.lockPin'))$(massSetup.weigh?'weighLock':'massLock').click()
 }
 $('massBack').onclick=()=>{
  show('volumeScene')
@@ -4541,11 +4637,12 @@ $('massBack').onclick=()=>{
 }
 $('massVerify').onclick=()=>{
  const s=massSetup
- if(s.done){$('massBack').click();return}
+ if(s.done)return
  if(!s.locked){massSay('Misky jsou ještě volné. Zajisti je aretačním kolíkem.');return}
  if(s.left!==s.right){massSay('Hrot olovničky ještě nemíří na červenou značku. Zkus upravit výšku jedné strany.');return}
  s.done=true
- massDraw();massSay('Váhy jsou připravené. Teď můžeš zvážit figurku.',true);$('massVerify').textContent='Zpět ke stolu'
+ s.weigh=true
+ drawWeigh()
 }
 
 
@@ -5262,7 +5359,7 @@ const benchLab=(()=>{
    if(!d.moved&&Math.hypot(dx,dy)<6)return
    if(p.id==='drawer1')items.get('stand')?.node.classList.toggle('mountReady',!mountedMagnet&&bobTarget(e))
    d.moved=true;wasDragged=true;last=0
-   p.node.classList.add('xpHeld');p.origin.classList.add('xpOrigin')
+   p.node.classList.add('xpHeld');if(chapter==='pokusy')p.origin.classList.add('xpOrigin')
    d.X=d.a+100*dx/room.clientWidth;d.Y=d.b+100*dy/room.clientHeight
    if(p.id==='drawer2'||p.id==='drawer6'){p.motion={x:d.X,y:d.Y};compassUpdate()}
    rub(p,d.X,d.Y)
