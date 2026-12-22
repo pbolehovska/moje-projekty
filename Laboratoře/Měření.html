@@ -3625,7 +3625,7 @@ function joinedArt(id){
 $('pascalSpot').innerHTML='<svg viewBox="0 0 280 270">'+pascalArt('shelfPascal')+'</svg>'
 $('joinedSpot').innerHTML='<svg viewBox="0 0 300 270">'+joinedArt('shelfJoined')+'</svg>'
 const supplies={
- metalStrip:['Bimetalový pásek ve stojanu','Dvě spojené vrstvy kovu se při zahřívání různě prodlouží.'],
+ metalStrip:['Bimetalový pásek ve stojanu','Bimetalový pásek je tvořen 2 pevně spojenými kovy. Díky různé teplotní roztažnosti kovů se při zahřívání ohýbá.'],
  pascalSpot:['Pascalův ježek','Dutá koule s otvory a pístem pro pokus s tlakem v kapalině.'],
  joinedSpot:['Spojené nádoby','Skleněné nádoby různých tvarů jsou dole propojené. V knize Pokusy můžeš nádoby naklánět.'],
  swingSpot:['Vztlaková houpačka','Na jednom konci je velký dutý balónek s pevnou stěnou, na druhém malá kovová kulička. Ve vzduchu je houpačka vyvážená.'],
@@ -5418,6 +5418,7 @@ const benchLab=(()=>{
  const glass=(d)=>path(d,C,'#f8ffff',1.8)
  const tube=(w,h)=>glass('M0 0H'+w+'V'+h+'Q'+w+' '+(h+9)+' '+w/2+' '+(h+9)+'T0 '+h+'Z')+oval(w/2,0,w/2+1,2.4,'#c7e8ef66','#fff')+line(4,4,4,h-1,'#fffa',2)
  function draw(id,key){
+  if(id==='labThermo'||id==='thermo')return [39,274,3.2,glassProbe()]
   if(id==='wallDial')return [300,250,13,dialArt(20).replace('<svg ','<svg width="300" height="250" ')]
   if(heatKit.includes(id))return [...heatSizes[heatKit.indexOf(id)],hotArt(id)]
   const mat=(w,h,size,art)=>[w,h,size,art]
@@ -6000,7 +6001,7 @@ const benchLab=(()=>{
   if(p){selectPart(null);p.node.classList.add('xpTop')}
  }
  function place(p,x,y){
-  p.motion=null;p.y=limit(y,66,81)
+  p.motion=null;p.y=limit(y,(p.id==='labThermo'||p.id==='thermo')&&probeAtFlame(p.node,roomElectroItem('spiritLamp'))?51:66,81)
   const edge=p.size/2+Math.max(1,11-(p.y-66)*.7)
   p.x=limit(x,edge,100-edge)
   p.node.style.left=p.x+'%';p.node.style.top=p.y+'%'
@@ -6123,6 +6124,7 @@ const benchLab=(()=>{
   node.lastElementChild.onclick=()=>{select(p);explain(p)}
   if(chapter==='mass'&&['scale','knight'].includes(id))node.lastElementChild.hidden=true
   findSpace(p);select(p);reveal(p);drag(p,node.firstElementChild)
+  if(id==='labThermo'||id==='thermo')watchProbe(node)
   if(id==='metalStrip'){
    const screw=document.createElement('button')
    screw.className='stripScrew'
@@ -6232,7 +6234,7 @@ function hotArt(id,bend=0,flipped=false){
  const silver=edge(0,false)+edge(10,true)+'Z'
  return `<ellipse cx="53" cy="204" rx="51" ry="6" fill="#1e0a0688"/><rect x="4" y="189" width="98" height="17" rx="6" fill="url(#htWalnut)" stroke="#210c06"/><rect x="6" y="186" width="94" height="9" rx="5" fill="#5c2c19" stroke="#301009"/><path d="M9 195H97M8 203H98" stroke="#e2aa79" opacity=".6"/><g fill="${heatGold}" stroke="#64360f"><rect x="39" y="9" width="14" height="185" rx="4"/><path d="M38 157H54Q54 181 70 181V188H22V181Q38 181 38 157"/><rect x="21" y="183" width="50" height="7" rx="3"/><rect x="34" y="157" width="24" height="6" rx="3"/><rect x="34" y="71" width="24" height="5" rx="2"/><rect x="35" y="18" width="22" height="5" rx="2"/><rect x="30" y="7" width="31" height="6" rx="3"/></g><g class="stripLayers" transform="${flipped?'translate(0 92) scale(1 -1)':'scale(1)'}" stroke="#483222" stroke-width=".85" stroke-linejoin="round"><path d="${bronze}" fill="url(#htBronze)"/><path d="${silver}" fill="url(#htSilver)"/></g><rect x="26" y="27" width="46" height="39" rx="5" fill="${heatGold}" stroke="#582609"/><path d="M29 31H69M29 62H69" stroke="#67310a"/><circle cx="46" cy="46" r="15" fill="url(#htRim)" stroke="#633205"/><circle cx="46" cy="46" r="12" fill="${heatGold}" stroke="#431d08"/><path transform="rotate(${flipped?90:0} 46 46)" d="M40 52L52 40" stroke="#411904" stroke-width="3"/>`
 }
-const heatSizes=[[80,100,8],[50,100,4.7],[265,210,22]]
+const heatSizes=[[80,100,6.5],[50,100,3.8],[265,210,22]]
 function heatIcon(i){return '<svg viewBox="0 0 '+heatSizes[i].slice(0,2).join(' ')+'">'+hotArt(heatKit[i])+'</svg>'}
 const heatDialog=$('heatDialog')
 let heatFrame,heatIndex,heatT,heatPlaced,heatLit,heatMax,heatMin,heatRead,heatFree
@@ -6321,6 +6323,39 @@ let freeHeatFrame=0
 function paintStrip(node,bend){
  node.dataset.bend=bend
  node.querySelector('.xpGrip svg>g').innerHTML=hotArt('metalStrip',bend,node.dataset.flip==='1')
+}
+function glassProbe(){
+ let ticks=''
+ for(let i=0;i<=40;i++)ticks+='<path d="M25 '+(24+5*i)+'h'+(i%5?5:10)+'" stroke="#392715" stroke-width="1.5"/>'
+ return `<rect x="4" y="2" width="32" height="253" rx="16" fill="url(#htGlass)" stroke="#d4ecdf" stroke-width="2"/><rect x="13" y="9" width="11" height="243" rx="5" fill="#f3e7c9"/>${ticks}<circle cx="19" cy="254" r="17" fill="url(#htGlass)" stroke="#e5eee1" stroke-width="2"/><circle cx="19" cy="254" r="12" fill="#a92713"/><rect class="probeColumn" x="15" y="190" width="7" height="64" fill="#b12d16"/><path d="M9 18V230" stroke="#fffa" stroke-width="3"/><g class="probeCrack" visibility="hidden"><g stroke="#32170a"><path id="probeSplit" d="M5 216L22 230L12 240L25 252L16 264L20 271M22 230L34 222M12 240L2 252M25 252L35 258" fill="none" stroke-width="4"/></g><use href="#probeSplit" transform="translate(2 -1)" stroke="white"/></g>`
+}
+function probeAtFlame(node,lamp){
+ if(!lamp?.dataset.lit)return false
+ const a=lamp.getBoundingClientRect(),b=node.getBoundingClientRect()
+ return Math.abs(a.left+a.width*.5-b.left-b.width*.5)<a.width*.21+b.width*.35&&Math.abs(a.top-a.height*.09-b.top-b.height*.93)<a.height*.24+b.width*.3
+}
+function watchProbe(node){
+ let last=performance.now(),v=0
+ function frame(now){
+  if(!node.isConnected||node.dataset.broken)return
+  const dt=Math.min(.1,(now-last)/1000);last=now
+  const heating=probeAtFlame(node,roomElectroItem('spiritLamp'))
+  const next=limit(v+dt*(heating ? .48 : -.32),0,1)
+  if(next!==v){
+   v=next
+   const c=node.querySelector('.probeColumn')
+   c.setAttribute('y',190-178*v);c.setAttribute('height',64+178*v)
+   if(v>=1){
+    node.dataset.broken='1'
+    node.querySelector('.probeCrack').setAttribute('visibility','visible')
+    node.animate([{filter:'brightness(2)'},{filter:'none'}],350)
+    sceneMessage('Teploměr se přehřál a praskl.')
+    return
+   }
+  }
+  requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
 }
 function tableIgnite(e){
  const lamp=roomElectroItem('spiritLamp'),lighter=roomElectroItem('sparkTool')
